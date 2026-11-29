@@ -36,6 +36,7 @@ Short notes on AI terms and techniques. Each note is written in Simplified Chine
 | AI-22 | Reranking | Reranking | 2026-11-26 | [重排序（Reranking）](AI-22-重排序(Reranking).md) (in Chinese) |
 | AI-23 | Hybrid search | Hybrid Search | 2026-11-27 | [混合检索（Hybrid Search）](AI-23-混合检索(Hybrid-Search).md) (in Chinese) |
 | AI-24 | Chunking | Chunking | 2026-11-28 | [文档切块（Chunking）](AI-24-文档切块(Chunking).md) (in Chinese) |
+| AI-25 | Prompt caching | Prompt Caching | 2026-11-29 | [提示缓存（Prompt Caching）](AI-25-提示缓存(Prompt-Caching).md) (in Chinese) |
 
 <a id="conventions"></a>
 

@@ -36,6 +36,7 @@
 | AI-22 | 重排序 | Reranking | 2026-11-26 | [重排序（Reranking）](AI-22-重排序(Reranking).md) |
 | AI-23 | 混合检索 | Hybrid Search | 2026-11-27 | [混合检索（Hybrid Search）](AI-23-混合检索(Hybrid-Search).md) |
 | AI-24 | 文档切块 | Chunking | 2026-11-28 | [文档切块（Chunking）](AI-24-文档切块(Chunking).md) |
+| AI-25 | 提示缓存 | Prompt Caching | 2026-11-29 | [提示缓存（Prompt Caching）](AI-25-提示缓存(Prompt-Caching).md) |
 
 <a id="conventions"></a>
 
