@@ -119,4 +119,4 @@ $$h = W_0 x + \frac{\alpha}{r} B A x$$
 
 </details>
 
-上一篇：[LLM 评估（ALG-17）](ALG-17-LLM评估(LLM-Evaluation).md) · 下一篇预告：Agent 与工具调用 · [回到索引](README.md)
+上一篇：[LLM 评估（ALG-17）](ALG-17-LLM评估(LLM-Evaluation).md) · 下一篇：[Agent 与工具调用（ALG-19）](ALG-19-Agent与工具调用(Agents-and-Tool-Calling).md) · [回到索引](README.md)
