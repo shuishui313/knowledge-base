@@ -296,6 +296,7 @@ const CURATED_RELATED: Record<string, string[]> = {
   'ALG-17': ['ALG-16', 'ALG-15'],
   'ALG-18': ['ALG-17', 'ALG-12'],
   'ALG-19': ['ALG-18', 'ALG-16'],
+  'ALG-20': ['ALG-07', 'ALG-12'],
 }
 
 const topicHits = new Map<string, string[]>()

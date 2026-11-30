@@ -121,4 +121,4 @@
 
 </details>
 
-上一篇：[LoRA 微调（ALG-18）](ALG-18-LoRA微调(LoRA-Fine-Tuning).md) · 下一篇预告：XGBoost · [回到索引](README.md)
+上一篇：[LoRA 微调（ALG-18）](ALG-18-LoRA微调(LoRA-Fine-Tuning).md) · 下一篇：[XGBoost（ALG-20）](ALG-20-XGBoost(XGBoost).md) · [回到索引](README.md)

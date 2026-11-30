@@ -33,18 +33,17 @@ Lesson bodies are in Simplified Chinese. This page is the bilingual index. Examp
 | ALG-17 | LLM applications / evaluation (LLM deployment) | Intermediate | High: Hong Kong LLM-deployment FDE interviews often ask how you know it is good enough and how you accept it; hand-writing an eval framework is rare | Pre-launch acceptance; confirming a prompt or model change did not regress. In-house bank/insurer: money questions must be all correct, keep records. AI product company: regression tests and judge-model calibration | [LLM Evaluation](ALG-17-LLM评估(LLM-Evaluation).md) (in Chinese) |
 | ALG-18 | LLM applications / fine-tuning (LLM deployment) | Upper intermediate | Medium-high: Hong Kong LLM-deployment FDE interviews often ask when to fine-tune versus use RAG or prompts; hand-deriving low-rank decomposition is rare | Unstable output format or style with clean examples. In-house bank/insurer: data stays in, auditable. AI product company: small model plus adapter, regression tests | [LoRA Fine-Tuning](ALG-18-LoRA微调(LoRA-Fine-Tuning).md) (in Chinese) |
 | ALG-19 | LLM applications / agents (LLM deployment) | Upper intermediate | Medium-high: Hong Kong LLM-deployment FDE interviews often ask when to use an agent and how to stop it acting wrongly; hand-writing an agent framework is rare | Multi-step requests where the next step depends on system results. In-house bank/insurer: read-only first, human confirms writes, auditable logs. AI product company: step-level evaluation and loop limits | [Agents and Tool Calling](ALG-19-Agent与工具调用(Agents-and-Tool-Calling).md) (in Chinese) |
+| ALG-20 | Classification / regression (ensemble, tabular data) | Upper intermediate | Medium: FDE interviews on tabular data ask why not just use an LLM, and how it differs from random forest and gradient boosting; hand-deriving formulas is rare | Churn, default, fraud and other tabular prediction. In-house bank/insurer: time-based split, leakage checks, explainability and audit. AI product company: baseline first, then compare | [XGBoost](ALG-20-XGBoost(XGBoost).md) (in Chinese) |
 
 <a id="order"></a>
 
 ## Study order
 
-ALG-01 linear regression, ALG-02 logistic regression, ALG-03 decision tree, ALG-04 k-nearest neighbors, ALG-05 K-Means, ALG-06 random forest, ALG-07 gradient boosting, ALG-08 naive Bayes, ALG-09 support vector machine, ALG-10 principal component analysis, ALG-11 neural networks and backpropagation, ALG-12 overfitting and regularization, ALG-13 convolutional neural networks, ALG-14 attention and Transformer, ALG-15 embeddings and vector search, ALG-16 retrieval-augmented generation, ALG-17 LLM evaluation, ALG-18 LoRA fine-tuning, and ALG-19 agents and tool calling are written.
+ALG-01 linear regression, ALG-02 logistic regression, ALG-03 decision tree, ALG-04 k-nearest neighbors, ALG-05 K-Means, ALG-06 random forest, ALG-07 gradient boosting, ALG-08 naive Bayes, ALG-09 support vector machine, ALG-10 principal component analysis, ALG-11 neural networks and backpropagation, ALG-12 overfitting and regularization, ALG-13 convolutional neural networks, ALG-14 attention and Transformer, ALG-15 embeddings and vector search, ALG-16 retrieval-augmented generation, ALG-17 LLM evaluation, ALG-18 LoRA fine-tuning, ALG-19 agents and tool calling, and ALG-20 XGBoost are written.
 
-Second batch (confirmed 2026-11-25, LLM deployment for Hong Kong FDE), planned in order:
+Second batch (confirmed 2026-11-25, LLM deployment for Hong Kong FDE): all six notes are written.
 
-- XGBoost
-
-Serials after ALG-19 are assigned when those notes are written, in lesson order. An assigned serial is not reused or renumbered.
+Serials after ALG-20 are assigned when those notes are written, in lesson order. An assigned serial is not reused or renumbered.
 
 <a id="conventions"></a>
 
