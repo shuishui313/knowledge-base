@@ -123,4 +123,4 @@ flowchart TD
 ## 延伸观看
 - [LLM Observability, Evaluation, Experimentation Platform](https://www.youtube.com/watch?v=JsCCrBF7F1g)（Dat Ngo，Arize，AI Engineer Europe）：把追踪讲成「智能体实际做了什么」的审计记录，并和评测、改完防回归连在一起。不必绑定这个平台。
 
-系列：上一篇 · [护栏与人工在环：防幻觉、防越权操作](FDE-26-2026-11-28-LLM应用-护栏与人工在环防幻觉防越权.md) · [回到索引](README.md)
+系列：上一篇 · [护栏与人工在环：防幻觉、防越权操作](FDE-26-2026-11-28-LLM应用-护栏与人工在环防幻觉防越权.md) · 下一篇 · [语音与对话式 AI：粤语场景不只是加一层语音识别](FDE-28-2026-11-30-LLM应用-语音对话式AI与粤语场景.md) · [回到索引](README.md)
