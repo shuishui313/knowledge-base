@@ -37,6 +37,7 @@
 | AI-23 | 混合检索 | Hybrid Search | 2026-11-27 | [混合检索（Hybrid Search）](AI-23-混合检索(Hybrid-Search).md) |
 | AI-24 | 文档切块 | Chunking | 2026-11-28 | [文档切块（Chunking）](AI-24-文档切块(Chunking).md) |
 | AI-25 | 提示缓存 | Prompt Caching | 2026-11-29 | [提示缓存（Prompt Caching）](AI-25-提示缓存(Prompt-Caching).md) |
+| AI-26 | 个人资料脱敏 | PII Redaction | 2026-11-30 | [个人资料脱敏（PII Redaction）](AI-26-个人资料脱敏(PII-Redaction).md) |
 
 <a id="conventions"></a>
 
