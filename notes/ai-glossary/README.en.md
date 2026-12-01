@@ -38,6 +38,7 @@ Short notes on AI terms and techniques. Each note is written in Simplified Chine
 | AI-24 | Chunking | Chunking | 2026-11-28 | [文档切块（Chunking）](AI-24-文档切块(Chunking).md) (in Chinese) |
 | AI-25 | Prompt caching | Prompt Caching | 2026-11-29 | [提示缓存（Prompt Caching）](AI-25-提示缓存(Prompt-Caching).md) (in Chinese) |
 | AI-26 | PII redaction | PII Redaction | 2026-11-30 | [个人资料脱敏（PII Redaction）](AI-26-个人资料脱敏(PII-Redaction).md) (in Chinese) |
+| AI-27 | Data residency | Data Residency | 2026-12-01 | [数据驻留（Data Residency）](AI-27-数据驻留(Data-Residency).md) (in Chinese) |
 
 <a id="conventions"></a>
 
