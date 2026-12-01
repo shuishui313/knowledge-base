@@ -42,6 +42,7 @@ Each lesson takes 5–8 minutes and explains one idea properly. Examples are fic
 | FDE-26 | 2026-11-28 | 26 | LLM applications | Intro to intermediate | [Guardrails and human-in-the-loop: stopping hallucinations and unauthorized actions](FDE-26-2026-11-28-LLM应用-护栏与人工在环防幻觉防越权.md) (in Chinese) |
 | FDE-27 | 2026-11-29 | 27 | LLM applications | Intro to intermediate | [Observability: traces, logs, and token-cost monitoring](FDE-27-2026-11-29-LLM应用-可观测性trace日志token成本监控.md) (in Chinese) |
 | FDE-28 | 2026-11-30 | 28 | LLM applications | Intro to intermediate | [Voice and conversational AI: Cantonese scenarios are not just an STT add-on](FDE-28-2026-11-30-LLM应用-语音对话式AI与粤语场景.md) (in Chinese) |
+| FDE-29 | 2026-12-01 | 29 | Deployment | Beginner | [Docker: images, containers, and why delivery depends on them](FDE-29-2026-12-01-部署-Docker镜像容器为什么交付离不开它.md) (in Chinese) |
 
 <a id="conventions"></a>
 
