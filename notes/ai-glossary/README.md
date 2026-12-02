@@ -39,6 +39,7 @@
 | AI-25 | 提示缓存 | Prompt Caching | 2026-11-29 | [提示缓存（Prompt Caching）](AI-25-提示缓存(Prompt-Caching).md) |
 | AI-26 | 个人资料脱敏 | PII Redaction | 2026-11-30 | [个人资料脱敏（PII Redaction）](AI-26-个人资料脱敏(PII-Redaction).md) |
 | AI-27 | 数据驻留 | Data Residency | 2026-12-01 | [数据驻留（Data Residency）](AI-27-数据驻留(Data-Residency).md) |
+| AI-28 | 租户隔离 | Tenant Isolation | 2026-12-02 | [租户隔离（Tenant Isolation）](AI-28-租户隔离(Tenant-Isolation).md) |
 
 <a id="conventions"></a>
 
