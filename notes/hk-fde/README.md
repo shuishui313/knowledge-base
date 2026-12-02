@@ -43,6 +43,7 @@
 | FDE-27 | 2026-11-29 | 27 | LLM 应用 | 入门到进阶 | [可观测性：trace、日志、token 成本监控](FDE-27-2026-11-29-LLM应用-可观测性trace日志token成本监控.md) |
 | FDE-28 | 2026-11-30 | 28 | LLM 应用 | 入门到进阶 | [语音与对话式 AI：粤语场景不只是加一层语音识别](FDE-28-2026-11-30-LLM应用-语音对话式AI与粤语场景.md) |
 | FDE-29 | 2026-12-01 | 29 | 部署 | 入门 | [Docker：镜像、容器，为什么交付离不开它](FDE-29-2026-12-01-部署-Docker镜像容器为什么交付离不开它.md) |
+| FDE-30 | 2026-12-02 | 30 | 部署 | 入门 | [Kubernetes 入门：Pod、Deployment、Service，用 FDE 视角看](FDE-30-2026-12-02-部署-Kubernetes入门Pod-Deployment-Service.md) |
 
 <a id="conventions"></a>
 
