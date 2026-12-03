@@ -40,6 +40,7 @@
 | AI-26 | 个人资料脱敏 | PII Redaction | 2026-11-30 | [个人资料脱敏（PII Redaction）](AI-26-个人资料脱敏(PII-Redaction).md) |
 | AI-27 | 数据驻留 | Data Residency | 2026-12-01 | [数据驻留（Data Residency）](AI-27-数据驻留(Data-Residency).md) |
 | AI-28 | 租户隔离 | Tenant Isolation | 2026-12-02 | [租户隔离（Tenant Isolation）](AI-28-租户隔离(Tenant-Isolation).md) |
+| AI-29 | 审计追踪 | Audit Trail | 2026-12-03 | [审计追踪（Audit Trail）](AI-29-审计追踪(Audit-Trail).md) |
 
 <a id="conventions"></a>
 
