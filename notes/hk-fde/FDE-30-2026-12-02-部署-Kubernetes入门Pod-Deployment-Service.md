@@ -125,4 +125,4 @@ flowchart TD
 - [Kubernetes Explained in 100 Seconds](https://www.youtube.com/watch?v=PziYflu8cB8)（Fireship）：用很短的时间建立集群、节点、Pod 和「用 YAML 声明期望状态」的直觉。看完对照本课的三个对象即可，不必跟着搭集群。
 - [Kubernetes Explained](https://www.youtube.com/watch?v=aSrqRSk43lY)（Sai Vennam / IBM）：从一次部署讲 Pod 怎样变成可伸缩的工作负载，以及 Service 为什么要用稳定地址对到会变化的 Pod。用来把三个对象连起来看，不必绑定某一家托管集群。
 
-系列：上一篇 · [Docker：镜像、容器，为什么交付离不开它](FDE-29-2026-12-01-部署-Docker镜像容器为什么交付离不开它.md) · [回到索引](README.md)
+系列：上一篇 · [Docker：镜像、容器，为什么交付离不开它](FDE-29-2026-12-01-部署-Docker镜像容器为什么交付离不开它.md) · 下一篇 · [Linux 排障常用命令：先看现场，再动手](FDE-31-2026-12-03-部署-Linux排障常用命令.md) · [回到索引](README.md)

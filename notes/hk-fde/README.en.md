@@ -44,6 +44,7 @@ Each lesson takes 5–8 minutes and explains one idea properly. Examples are fic
 | FDE-28 | 2026-11-30 | 28 | LLM applications | Intro to intermediate | [Voice and conversational AI: Cantonese scenarios are not just an STT add-on](FDE-28-2026-11-30-LLM应用-语音对话式AI与粤语场景.md) (in Chinese) |
 | FDE-29 | 2026-12-01 | 29 | Deployment | Beginner | [Docker: images, containers, and why delivery depends on them](FDE-29-2026-12-01-部署-Docker镜像容器为什么交付离不开它.md) (in Chinese) |
 | FDE-30 | 2026-12-02 | 30 | Deployment | Beginner | [Kubernetes intro: Pods, Deployments, and Services, from an FDE's point of view](FDE-30-2026-12-02-部署-Kubernetes入门Pod-Deployment-Service.md) (in Chinese) |
+| FDE-31 | 2026-12-03 | 31 | Deployment | Beginner | [Linux troubleshooting commands: look before you change](FDE-31-2026-12-03-部署-Linux排障常用命令.md) (in Chinese) |
 
 <a id="conventions"></a>
 
