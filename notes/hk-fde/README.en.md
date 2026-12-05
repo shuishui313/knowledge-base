@@ -46,6 +46,7 @@ Each lesson takes 5–8 minutes and explains one idea properly. Examples are fic
 | FDE-30 | 2026-12-02 | 30 | Deployment | Beginner | [Kubernetes intro: Pods, Deployments, and Services, from an FDE's point of view](FDE-30-2026-12-02-部署-Kubernetes入门Pod-Deployment-Service.md) (in Chinese) |
 | FDE-31 | 2026-12-03 | 31 | Deployment | Beginner | [Linux troubleshooting commands: look before you change](FDE-31-2026-12-03-部署-Linux排障常用命令.md) (in Chinese) |
 | FDE-32 | 2026-12-04 | 32 | Deployment | Intro to intermediate | [CI/CD and testing: keeping releases controllable in the client's environment](FDE-32-2026-12-04-部署-CICD与测试让发布可控.md) (in Chinese) |
+| FDE-33 | 2026-12-05 | 33 | Deployment | Beginner | [Cloud platform basics: IAM, VPC, S3, Lambda, and managed LLMs (AWS as the example)](FDE-33-2026-12-05-部署-云平台基础IAM-VPC-S3-Lambda与托管LLM.md) (in Chinese) |
 
 <a id="conventions"></a>
 

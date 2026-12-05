@@ -46,6 +46,7 @@
 | FDE-30 | 2026-12-02 | 30 | 部署 | 入门 | [Kubernetes 入门：Pod、Deployment、Service，用 FDE 视角看](FDE-30-2026-12-02-部署-Kubernetes入门Pod-Deployment-Service.md) |
 | FDE-31 | 2026-12-03 | 31 | 部署 | 入门 | [Linux 排障常用命令：先看现场，再动手](FDE-31-2026-12-03-部署-Linux排障常用命令.md) |
 | FDE-32 | 2026-12-04 | 32 | 部署 | 入门到进阶 | [CI/CD 与测试：让客户环境里的发布可控](FDE-32-2026-12-04-部署-CICD与测试让发布可控.md) |
+| FDE-33 | 2026-12-05 | 33 | 部署 | 入门 | [云平台基础：IAM、VPC、S3、Lambda 与托管 LLM（以 AWS 为例）](FDE-33-2026-12-05-部署-云平台基础IAM-VPC-S3-Lambda与托管LLM.md) |
 
 <a id="conventions"></a>
 
