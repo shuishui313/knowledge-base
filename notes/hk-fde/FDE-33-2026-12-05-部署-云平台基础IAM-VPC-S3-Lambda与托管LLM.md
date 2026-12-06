@@ -114,4 +114,4 @@ flowchart TB
 ## 延伸观看
 - [Top 50+ AWS Services Explained in 10 Minutes](https://www.youtube.com/watch?v=JIbIYCM48to)（Fireship）：用十来分钟扫一眼常见服务各在哪一类。看完对照本课即可，不必背名单；能指出 IAM、VPC、S3、Lambda 各自管什么，就算达到本课的要求。
 
-系列：上一篇 · [CI/CD 与测试：让客户环境里的发布可控](FDE-32-2026-12-04-部署-CICD与测试让发布可控.md) · [回到索引](README.md)
+系列：上一篇 · [CI/CD 与测试：让客户环境里的发布可控](FDE-32-2026-12-04-部署-CICD与测试让发布可控.md) · 下一篇 · [在客户环境部署：私有化、内网、VPC 部署的取舍](FDE-34-2026-12-06-部署-客户环境私有化内网与VPC部署取舍.md) · [回到索引](README.md)
