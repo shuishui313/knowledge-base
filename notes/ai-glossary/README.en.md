@@ -43,6 +43,7 @@ Short notes on AI terms and techniques. Each note is written in Simplified Chine
 | AI-29 | Audit trail | Audit Trail | 2026-12-03 | [审计追踪（Audit Trail）](AI-29-审计追踪(Audit-Trail).md) (in Chinese) |
 | AI-30 | Retention and erasure | Retention and Erasure | 2026-12-04 | [数据保留与删除（Retention and Erasure）](AI-30-数据保留与删除(Retention-and-Erasure).md) (in Chinese) |
 | AI-31 | LLM gateway | LLM Gateway | 2026-12-05 | [大模型网关（LLM Gateway）](AI-31-大模型网关(LLM-Gateway).md) (in Chinese) |
+| AI-32 | Fallback and graceful degradation | Fallback / Graceful Degradation | 2026-12-06 | [降级与兜底（Fallback / Graceful Degradation）](AI-32-降级与兜底(Fallback-and-Graceful-Degradation).md) (in Chinese) |
 
 <a id="conventions"></a>
 

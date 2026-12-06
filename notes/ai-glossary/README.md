@@ -43,6 +43,7 @@
 | AI-29 | 审计追踪 | Audit Trail | 2026-12-03 | [审计追踪（Audit Trail）](AI-29-审计追踪(Audit-Trail).md) |
 | AI-30 | 数据保留与删除 | Retention and Erasure | 2026-12-04 | [数据保留与删除（Retention and Erasure）](AI-30-数据保留与删除(Retention-and-Erasure).md) |
 | AI-31 | 大模型网关 | LLM Gateway | 2026-12-05 | [大模型网关（LLM Gateway）](AI-31-大模型网关(LLM-Gateway).md) |
+| AI-32 | 降级与兜底 | Fallback / Graceful Degradation | 2026-12-06 | [降级与兜底（Fallback / Graceful Degradation）](AI-32-降级与兜底(Fallback-and-Graceful-Degradation).md) |
 
 <a id="conventions"></a>
 
