@@ -1,5 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro'
+import LessonAudioPlayer from '../../components/LessonAudioPlayer.astro'
+import LessonVideoPlayer from '../../components/LessonVideoPlayer.astro'
 import YoutubePipShell from '../../components/YoutubePipShell.astro'
 import TocGlassPopover from '../../components/glass/TocGlassPopover'
 import { allLessons, getTrack, type Lesson } from '../../lib/content'
@@ -106,32 +108,22 @@ const tocSections = lesson.sections.map((s) => ({ id: s.id, title: s.title }))
 
         {
           lesson.audio && (
-            <div class="lesson-media-band">
-              <div class="lesson-media-inner">
-                <div class="lesson-media-frame">
-                  <audio controls preload="none" src={lesson.audio} class="w-full" />
-                </div>
-              </div>
-            </div>
+            <LessonAudioPlayer
+              src={lesson.audio}
+              serial={lesson.serial}
+              title={lesson.pageTitle}
+              href={lesson.href}
+            />
           )
         }
 
         {
           lesson.video && (
-            <div class="lesson-media-band">
-              <div class="lesson-media-inner">
-                <div class="lesson-media-frame">
-                  <video
-                    controls
-                    playsinline
-                    preload="metadata"
-                    poster={sitePath('/og-cover.svg')}
-                    src={lesson.video}
-                    class="w-full rounded-[var(--radius-sm)]"
-                  />
-                </div>
-              </div>
-            </div>
+            <LessonVideoPlayer
+              src={lesson.video}
+              poster={lesson.videoPoster ?? sitePath('/og-cover.svg')}
+              serial={lesson.serial}
+            />
           )
         }
 

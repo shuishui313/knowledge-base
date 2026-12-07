@@ -10,6 +10,32 @@ import { extractYoutubeRefs, type VideoNoteEntry, type YoutubeVideoRef } from '.
 
 const NOTES_ROOT = fileURLToPath(new URL('../../../notes', import.meta.url))
 const REPO_ROOT = dirname(NOTES_ROOT)
+const PUBLIC_ROOT = fileURLToPath(new URL('../../public', import.meta.url))
+
+function resolveMediaUrl(raw: string | undefined): string | null {
+  const trimmed = (raw ?? '').trim()
+  if (!trimmed) return null
+  if (/^https?:\/\//i.test(trimmed)) return trimmed
+  if (trimmed.startsWith('/knowledge-base/')) return trimmed
+  const cleanRel = trimmed.replace(/^\/+/, '')
+  return `/knowledge-base/${cleanRel}`
+}
+
+function resolveVideoPoster(videoUrl: string | null): string | null {
+  if (!videoUrl) return null
+  const prefix = '/knowledge-base/'
+  if (videoUrl.startsWith(prefix)) {
+    const rel = videoUrl.slice(prefix.length)
+    const stem = rel.replace(/\.[a-z0-9]+$/i, '')
+    for (const ext of ['webp', 'jpg', 'png', 'svg']) {
+      const candidate = `${stem}-poster.${ext}`
+      if (existsSync(join(PUBLIC_ROOT, candidate))) {
+        return `${prefix}${candidate}`
+      }
+    }
+  }
+  return sitePath('/og-cover.svg')
+}
 
 export interface LessonLink {
   serial: string
@@ -45,6 +71,7 @@ export interface Lesson {
   youtube: YoutubeVideoRef[]
   audio: string | null
   video: string | null
+  videoPoster: string | null
   featured: boolean
   lang: 'zh' | 'en'
   hasFrontmatter: boolean
@@ -84,6 +111,7 @@ export interface ArticleNoteEntry {
   youtube: YoutubeVideoRef[]
   audio: string | null
   video: string | null
+  videoPoster: string | null
   href: string
   githubUrl: string
   date: string | null
@@ -526,6 +554,9 @@ function loadTrack(id: TrackId, topicHits: Map<string, string[]>): Track {
     const derivedTags = [theme, difficulty, term].filter((v): v is string => Boolean(v))
     const tags = fm.tags.length > 0 ? fm.tags : [...new Set(derivedTags)]
 
+    const audioUrl = resolveMediaUrl(fm.audio)
+    const videoUrl = resolveMediaUrl(fm.video)
+
     lessons.push({
       track: id,
       serial,
@@ -552,8 +583,9 @@ function loadTrack(id: TrackId, topicHits: Map<string, string[]>): Track {
       showToc: wantsToc(id, rendered.sections.length),
       hasQuizAnswer: rendered.hasQuizAnswer,
       youtube,
-      audio: fm.audio ?? null,
-      video: fm.video ?? null,
+      audio: audioUrl,
+      video: videoUrl,
+      videoPoster: resolveVideoPoster(videoUrl),
       featured: fm.featured,
       lang: fm.lang ?? 'zh',
       hasFrontmatter,
@@ -615,6 +647,9 @@ function scanStandaloneArticles(): ArticleNoteEntry[] {
       const rendered = renderMarkdown(doc.body, { module: 'notes', sourceDir: relDir })
       const timestamps = getFileTimestamps(REPO_ROOT, full)
 
+      const audioUrl = resolveMediaUrl(fm.audio)
+      const videoUrl = resolveMediaUrl(fm.video)
+
       articles.push({
         id: slug,
         slug,
@@ -627,8 +662,9 @@ function scanStandaloneArticles(): ArticleNoteEntry[] {
         html: rendered.html,
         sections: rendered.sections,
         youtube,
-        audio: fm.audio ?? null,
-        video: fm.video ?? null,
+        audio: audioUrl,
+        video: videoUrl,
+        videoPoster: resolveVideoPoster(videoUrl),
         href: sitePath(`/notes/${slug}`),
         githubUrl: githubBlob(`${relDir}/${entry}`),
         date: fm.date ?? timestamps.createdAt.slice(0, 10),

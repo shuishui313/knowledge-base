@@ -1,0 +1,119 @@
+---
+// Persistent cross-page bottom-right audio dock (survives Astro View Transitions uninterrupted)
+---
+
+<aside
+  class="kb-audio-dock"
+  data-audio-dock
+  data-pagefind-ignore="all"
+  transition:persist="kb-audio-dock"
+  hidden
+  aria-label="音频播放器"
+>
+  <audio id="kb-global-audio" preload="metadata"></audio>
+
+  <div class="kb-audio-dock-top">
+    <button
+      type="button"
+      class="kb-audio-play-btn is-sm"
+      data-dock-toggle
+      aria-label="播放或暂停"
+    >
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        aria-hidden="true"
+        class="kb-icon-play"
+      >
+        <polygon points="7 4 20 12 7 20 7 4"></polygon>
+      </svg>
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        aria-hidden="true"
+        class="kb-icon-pause"
+      >
+        <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+        <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+      </svg>
+    </button>
+
+    <div class="kb-audio-dock-info">
+      <a href="/knowledge-base/" class="kb-audio-dock-title" data-dock-link>
+        <span class="font-mono text-xs text-[var(--accent)] tabular-nums shrink-0 whitespace-nowrap" data-dock-serial></span>
+        <span class="truncate" data-dock-title></span>
+      </a>
+      <span class="kb-audio-time tabular-nums" data-dock-time>00:00 / 00:00</span>
+    </div>
+
+    <div class="kb-audio-dock-actions">
+      <button
+        type="button"
+        class="kb-audio-rate-btn tabular-nums"
+        data-dock-rate
+        aria-label="切换播放倍速"
+      >
+        1×
+      </button>
+      <button
+        type="button"
+        class="kb-audio-icon-btn"
+        data-dock-expand
+        aria-label="展开播放器"
+      >
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <polyline points="15 3 21 3 21 9"></polyline>
+          <polyline points="9 21 3 21 3 15"></polyline>
+          <line x1="21" y1="3" x2="14" y2="10"></line>
+          <line x1="3" y1="21" x2="10" y2="14"></line>
+        </svg>
+      </button>
+      <button
+        type="button"
+        class="kb-audio-icon-btn"
+        data-dock-close
+        aria-label="关闭音频"
+      >
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <input
+    type="range"
+    min="0"
+    max="1000"
+    value="0"
+    step="1"
+    class="kb-audio-range is-dock"
+    data-dock-seek
+    aria-label="播放进度"
+  />
+</aside>

@@ -1,0 +1,55 @@
+---
+interface Props {
+  src: string
+  poster: string
+  serial: string
+}
+
+const { src, poster, serial } = Astro.props
+---
+
+<div class="lesson-media-band" data-pagefind-ignore="all" data-video-band>
+  <div class="lesson-media-inner">
+    <div class="kb-video-box" data-video-box>
+      <div class="kb-video-bar">
+        <span class="font-mono text-xs text-[var(--accent)] tabular-nums">{serial}</span>
+        <button
+          type="button"
+          class="kb-video-toggle-btn"
+          data-video-collapse
+          aria-expanded="true"
+        >
+          <span data-video-collapse-label data-zh-open="收起" data-zh-closed="展开" data-en-open="Collapse" data-en-closed="Expand">
+            收起
+          </span>
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            class="kb-video-chevron"
+          >
+            <polyline points="18 15 12 9 6 15"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <div class="kb-video-stage-wrap" data-video-stage-wrap>
+        <video
+          controls
+          playsinline
+          preload="metadata"
+          poster={poster}
+          src={src}
+          class="kb-video-el"
+          data-video-el
+        ></video>
+      </div>
+    </div>
+  </div>
+</div>

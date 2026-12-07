@@ -1,3 +1,5 @@
+import { navigate } from 'astro:transitions/client'
+
 const NOTES_KEY = 'qxk:v1:notes'
 const LAST_READ_KEY = 'kb:v2:last-read'
 const SCHEME_KEY = 'color-scheme'
@@ -41,7 +43,7 @@ function applySchemeMeta(value: string | null) {
 }
 
 /** Two-state system-aware toggle per Modern Web Guidance (dark-mode-toggle) */
-function wireThemeToggle() {
+function wireThemeToggle(signal: AbortSignal) {
   const buttons = document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]')
   const media = window.matchMedia('(prefers-color-scheme: dark)')
 
@@ -54,9 +56,13 @@ function wireThemeToggle() {
   }
 
   syncDarkClass(readStored())
-  media.addEventListener('change', () => {
-    if (!readStored()) syncDarkClass(null)
-  })
+  media.addEventListener(
+    'change',
+    () => {
+      if (!readStored()) syncDarkClass(null)
+    },
+    { signal },
+  )
 
   const toggle = () => {
     const stored = readStored()
@@ -78,12 +84,16 @@ function wireThemeToggle() {
   }
 
   for (const btn of buttons) {
-    btn.addEventListener('click', toggle)
+    btn.addEventListener('click', toggle, { signal })
   }
 
-  window.addEventListener('storage', (event) => {
-    if (event.key === SCHEME_KEY) applySchemeMeta(event.newValue)
-  })
+  window.addEventListener(
+    'storage',
+    (event) => {
+      if (event.key === SCHEME_KEY) applySchemeMeta(event.newValue)
+    },
+    { signal },
+  )
 }
 
 function readLang(): 'zh' | 'en' {
@@ -124,7 +134,7 @@ function wireLangToggle() {
 }
 
 /** Morphing Floating Island Navbar + circular reading progress ring fallback */
-function wireMorphNav() {
+function wireMorphNav(signal: AbortSignal) {
   const header = document.querySelector<HTMLElement>('[data-morph-nav]')
   if (!header) return
 
@@ -155,7 +165,7 @@ function wireMorphNav() {
         requestAnimationFrame(update)
       }
     },
-    { passive: true },
+    { passive: true, signal },
   )
 }
 
@@ -442,7 +452,7 @@ function isTypingTarget(target: EventTarget | null): boolean {
 }
 
 /** Track directory pages (/fde/, /ai/, /algorithms/): instant filter + mercury tracker + sticky preview + J/K/Enter */
-function wireTrackWorkspace() {
+function wireTrackWorkspace(signal: AbortSignal) {
   const root = document.querySelector<HTMLElement>('[data-track-workspace]')
   const dataNode = document.querySelector<HTMLScriptElement>('#kb-track-preview-data')
   if (!root || !dataNode?.textContent) return
@@ -635,32 +645,36 @@ function wireTrackWorkspace() {
     syncMercury(activeRow)
   })
 
-  window.addEventListener('keydown', (event) => {
-    if (event.isComposing || event.keyCode === 229) return
-    if (event.metaKey || event.ctrlKey || event.altKey) return
-    if (isTypingTarget(event.target) || isTypingTarget(document.activeElement)) return
+  window.addEventListener(
+    'keydown',
+    (event) => {
+      if (event.isComposing || event.keyCode === 229) return
+      if (event.metaKey || event.ctrlKey || event.altKey) return
+      if (isTypingTarget(event.target) || isTypingTarget(document.activeElement)) return
 
-    const key = event.key
-    if (key === 'j' || key === 'J' || key === 'k' || key === 'K') {
-      const visible = visibleRows()
-      if (!visible.length) return
-      event.preventDefault()
-      const idx = visible.findIndex((r) => r.dataset.serial === activeSerial)
-      const delta = key === 'j' || key === 'J' ? 1 : -1
-      const nextIdx = idx < 0 ? 0 : Math.min(visible.length - 1, Math.max(0, idx + delta))
-      const nextRow = visible[nextIdx] ?? null
-      setActiveRow(nextRow, { scroll: true })
-    } else if (key === 'Enter') {
-      const activeEl = document.activeElement
-      if (activeEl instanceof HTMLAnchorElement || activeEl instanceof HTMLButtonElement) return
-      const currentRow = visibleRows().find((r) => r.dataset.serial === activeSerial)
-      const href = currentRow?.dataset.href
-      if (href) {
+      const key = event.key
+      if (key === 'j' || key === 'J' || key === 'k' || key === 'K') {
+        const visible = visibleRows()
+        if (!visible.length) return
         event.preventDefault()
-        window.location.href = href
+        const idx = visible.findIndex((r) => r.dataset.serial === activeSerial)
+        const delta = key === 'j' || key === 'J' ? 1 : -1
+        const nextIdx = idx < 0 ? 0 : Math.min(visible.length - 1, Math.max(0, idx + delta))
+        const nextRow = visible[nextIdx] ?? null
+        setActiveRow(nextRow, { scroll: true })
+      } else if (key === 'Enter') {
+        const activeEl = document.activeElement
+        if (activeEl instanceof HTMLAnchorElement || activeEl instanceof HTMLButtonElement) return
+        const currentRow = visibleRows().find((r) => r.dataset.serial === activeSerial)
+        const href = currentRow?.dataset.href
+        if (href) {
+          event.preventDefault()
+          void navigate(href)
+        }
       }
-    }
-  })
+    },
+    { signal },
+  )
 
   window.addEventListener(
     'resize',
@@ -668,7 +682,7 @@ function wireTrackWorkspace() {
       const activeRow = visibleRows().find((r) => r.dataset.serial === activeSerial) ?? null
       syncMercury(activeRow)
     },
-    { passive: true },
+    { passive: true, signal },
   )
 
   requestAnimationFrame(() => {
@@ -677,7 +691,7 @@ function wireTrackWorkspace() {
   })
 }
 
-function wireNotesFilter() {
+function wireNotesFilter(signal: AbortSignal) {
   const panels = document.querySelectorAll<HTMLElement>('[data-note-group]')
   if (!panels.length) return
 
@@ -688,19 +702,23 @@ function wireNotesFilter() {
     }
   }
 
-  window.addEventListener('kb:notesfilter', (event) => {
-    const detail = (event as CustomEvent<{ filter?: string }>).detail
-    setFilter(detail?.filter || 'all')
-  })
+  window.addEventListener(
+    'kb:notesfilter',
+    (event) => {
+      const detail = (event as CustomEvent<{ filter?: string }>).detail
+      setFilter(detail?.filter || 'all')
+    },
+    { signal },
+  )
 
   const buttons = document.querySelectorAll<HTMLButtonElement>('[data-note-filter]')
   for (const btn of buttons) {
-    btn.addEventListener('click', () => setFilter(btn.dataset.noteFilter || 'all'))
+    btn.addEventListener('click', () => setFilter(btn.dataset.noteFilter || 'all'), { signal })
   }
 }
 
 /** YouTube Lite Embed (in-place dynamic iframe + draggable bottom-right PiP + strict teardown) */
-function wireYoutubeLite() {
+function wireYoutubeLite(signal: AbortSignal) {
   const cards = [...document.querySelectorAll<HTMLElement>('[data-yt-card]')]
   if (!cards.length) return
 
@@ -805,11 +823,16 @@ function wireYoutubeLite() {
   pipReturnBtn?.addEventListener('click', returnFromPip)
   pipCloseBtn?.addEventListener('click', teardownActive)
 
-  window.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && active?.mode === 'pip' && !document.querySelector('dialog[open]')) {
-      teardownActive()
-    }
-  })
+  window.addEventListener(
+    'keydown',
+    (event) => {
+      if (event.key === 'Escape' && active?.mode === 'pip' && !document.querySelector('dialog[open]')) {
+        teardownActive()
+      }
+    },
+    { signal },
+  )
+  signal.addEventListener('abort', teardownActive, { once: true })
 
   // 60fps pointer-capture dragging on PiP shell clamped strictly inside viewport
   if (pipShell && pipHandle) {
@@ -988,7 +1011,7 @@ function wirePromptWorkspace() {
 }
 
 /** Level 3 top 2px liquid-prism reading progress line (GPU transform scaleX) */
-function wireReadingProgress() {
+function wireReadingProgress(signal: AbortSignal) {
   const bar = document.querySelector<HTMLElement>('[data-reading-progress]')
   if (!bar) return
 
@@ -1009,32 +1032,305 @@ function wireReadingProgress() {
         requestAnimationFrame(update)
       }
     },
-    { passive: true },
+    { passive: true, signal },
   )
-  window.addEventListener('resize', update, { passive: true })
+  window.addEventListener('resize', update, { passive: true, signal })
 }
 
 /** Level 3 [ / ] keyboard shortcuts for previous / next lesson (with input & IME guard) */
-function wireReadingShortcuts() {
+function wireReadingShortcuts(signal: AbortSignal) {
   const article = document.querySelector<HTMLElement>('[data-lesson-record]')
   if (!article) return
   const prevHref = article.dataset.prevHref || ''
   const nextHref = article.dataset.nextHref || ''
   if (!prevHref && !nextHref) return
 
-  window.addEventListener('keydown', (event) => {
-    if (event.isComposing || event.keyCode === 229) return
-    if (event.metaKey || event.ctrlKey || event.altKey) return
-    if (isTypingTarget(event.target) || isTypingTarget(document.activeElement)) return
+  window.addEventListener(
+    'keydown',
+    (event) => {
+      if (event.isComposing || event.keyCode === 229) return
+      if (event.metaKey || event.ctrlKey || event.altKey) return
+      if (isTypingTarget(event.target) || isTypingTarget(document.activeElement)) return
 
-    if (event.key === '[' && prevHref) {
-      event.preventDefault()
-      window.location.href = prevHref
-    } else if (event.key === ']' && nextHref) {
-      event.preventDefault()
-      window.location.href = nextHref
+      if (event.key === '[' && prevHref) {
+        event.preventDefault()
+        void navigate(prevHref)
+      } else if (event.key === ']' && nextHref) {
+        event.preventDefault()
+        void navigate(nextHref)
+      }
+    },
+    { signal },
+  )
+}
+
+interface ActiveAudioTrack {
+  src: string
+  serial: string
+  title: string
+  href: string
+}
+
+const AUDIO_RATES = [1, 1.25, 1.5, 1.75, 2] as const
+let audioDockBound = false
+let activeAudioTrack: ActiveAudioTrack | null = null
+let audioMinimized = false
+let audioRateIdx = 0
+
+function formatClock(seconds: number): string {
+  if (!Number.isFinite(seconds) || seconds < 0) return '--:--'
+  const total = Math.floor(seconds)
+  const hrs = Math.floor(total / 3600)
+  const mins = Math.floor((total % 3600) / 60)
+  const secs = total % 60
+  const mm = String(mins).padStart(2, '0')
+  const ss = String(secs).padStart(2, '0')
+  return hrs > 0 ? `${hrs}:${mm}:${ss}` : `${mm}:${ss}`
+}
+
+function syncPersistentAudioUi() {
+  const dock = document.querySelector<HTMLElement>('[data-audio-dock]')
+  const audio = document.querySelector<HTMLAudioElement>('#kb-global-audio')
+  if (!dock || !audio) return
+
+  const inline = document.querySelector<HTMLElement>('[data-audio-inline]')
+  const inlineBand = document.querySelector<HTMLElement>('[data-audio-band]')
+  const inlineSrc = inline?.dataset.audioSrc ?? ''
+  const isSameTrackOnPage = Boolean(inline && activeAudioTrack && inlineSrc === activeAudioTrack.src)
+  const isProbeOnPage = Boolean(inline && !activeAudioTrack && audio.getAttribute('src') === inlineSrc)
+
+  const rate = AUDIO_RATES[audioRateIdx] ?? 1
+  const rateText = `${rate}×`
+  const cur = audio.currentTime || 0
+  const dur = audio.duration
+  const hasDur = Number.isFinite(dur) && dur > 0
+  const sliderVal = hasDur ? String(Math.round((cur / dur) * 1000)) : '0'
+  const timeText = `${formatClock(cur)} / ${hasDur ? formatClock(dur) : '--:--'}`
+  const playing = !audio.paused && !audio.ended
+
+  // Sync inline lesson controller (if present on current page)
+  if (inline && inlineBand) {
+    inlineBand.hidden = isSameTrackOnPage && audioMinimized
+    const inlineRate = inline.querySelector<HTMLElement>('[data-audio-rate]')
+    if (inlineRate) inlineRate.textContent = rateText
+
+    if (isSameTrackOnPage || isProbeOnPage) {
+      inline.classList.toggle('is-playing', isSameTrackOnPage && playing)
+      const inlineTime = inline.querySelector<HTMLElement>('[data-audio-time]')
+      const inlineSeek = inline.querySelector<HTMLInputElement>('[data-audio-seek]')
+      if (inlineTime) inlineTime.textContent = timeText
+      if (inlineSeek && document.activeElement !== inlineSeek) inlineSeek.value = sliderVal
+    } else {
+      inline.classList.remove('is-playing')
+      const inlineTime = inline.querySelector<HTMLElement>('[data-audio-time]')
+      const inlineSeek = inline.querySelector<HTMLInputElement>('[data-audio-seek]')
+      if (inlineTime) inlineTime.textContent = '00:00 / --:--'
+      if (inlineSeek) inlineSeek.value = '0'
+    }
+  }
+
+  // Sync persistent bottom-right mini-player dock
+  const showDock = Boolean(activeAudioTrack && (audioMinimized || !isSameTrackOnPage))
+  dock.hidden = !showDock
+  dock.classList.toggle('is-playing', playing)
+
+  if (activeAudioTrack) {
+    const dSerial = dock.querySelector<HTMLElement>('[data-dock-serial]')
+    const dTitle = dock.querySelector<HTMLElement>('[data-dock-title]')
+    const dLink = dock.querySelector<HTMLAnchorElement>('[data-dock-link]')
+    const dTime = dock.querySelector<HTMLElement>('[data-dock-time]')
+    const dRate = dock.querySelector<HTMLElement>('[data-dock-rate]')
+    const dSeek = dock.querySelector<HTMLInputElement>('[data-dock-seek]')
+
+    if (dSerial) dSerial.textContent = activeAudioTrack.serial
+    if (dTitle) dTitle.textContent = activeAudioTrack.title
+    if (dLink) dLink.href = activeAudioTrack.href
+    if (dTime) dTime.textContent = timeText
+    if (dRate) dRate.textContent = rateText
+    if (dSeek && document.activeElement !== dSeek) dSeek.value = sliderVal
+  }
+}
+
+function cycleAudioRate() {
+  const audio = document.querySelector<HTMLAudioElement>('#kb-global-audio')
+  audioRateIdx = (audioRateIdx + 1) % AUDIO_RATES.length
+  const nextRate = AUDIO_RATES[audioRateIdx] ?? 1
+  if (audio) audio.playbackRate = nextRate
+  syncPersistentAudioUi()
+}
+
+function ensurePersistentAudioDock() {
+  if (audioDockBound) return
+  const dock = document.querySelector<HTMLElement>('[data-audio-dock]')
+  const audio = document.querySelector<HTMLAudioElement>('#kb-global-audio')
+  if (!dock || !audio) return
+  audioDockBound = true
+
+  for (const ev of ['play', 'pause', 'timeupdate', 'loadedmetadata', 'durationchange', 'ratechange', 'ended']) {
+    audio.addEventListener(ev, syncPersistentAudioUi)
+  }
+
+  dock.querySelector<HTMLButtonElement>('[data-dock-toggle]')?.addEventListener('click', () => {
+    if (!activeAudioTrack) return
+    if (audio.paused) {
+      audio.playbackRate = AUDIO_RATES[audioRateIdx] ?? 1
+      void audio.play().catch(() => {})
+    } else {
+      audio.pause()
     }
   })
+
+  dock.querySelector<HTMLButtonElement>('[data-dock-rate]')?.addEventListener('click', cycleAudioRate)
+
+  dock.querySelector<HTMLInputElement>('[data-dock-seek]')?.addEventListener('input', (event) => {
+    const input = event.currentTarget as HTMLInputElement
+    const dur = audio.duration
+    if (!Number.isFinite(dur) || dur <= 0) return
+    audio.currentTime = (Number(input.value) / 1000) * dur
+    syncPersistentAudioUi()
+  })
+
+  dock.querySelector<HTMLButtonElement>('[data-dock-expand]')?.addEventListener('click', () => {
+    if (!activeAudioTrack) return
+    audioMinimized = false
+    const inline = document.querySelector<HTMLElement>('[data-audio-inline]')
+    if (inline && inline.dataset.audioSrc === activeAudioTrack.src) {
+      syncPersistentAudioUi()
+    } else {
+      void navigate(activeAudioTrack.href)
+    }
+  })
+
+  dock.querySelector<HTMLAnchorElement>('[data-dock-link]')?.addEventListener('click', () => {
+    audioMinimized = false
+  })
+
+  dock.querySelector<HTMLButtonElement>('[data-dock-close]')?.addEventListener('click', () => {
+    audio.pause()
+    activeAudioTrack = null
+    audioMinimized = false
+    syncPersistentAudioUi()
+  })
+}
+
+function wireInlineAudioPage(signal: AbortSignal) {
+  ensurePersistentAudioDock()
+  const audio = document.querySelector<HTMLAudioElement>('#kb-global-audio')
+  const inline = document.querySelector<HTMLElement>('[data-audio-inline]')
+
+  if (inline && audio) {
+    const src = inline.dataset.audioSrc ?? ''
+    const serial = inline.dataset.audioSerial ?? ''
+    const title = inline.dataset.audioTitle ?? ''
+    const href = inline.dataset.audioHref ?? window.location.pathname
+
+    // Preload metadata quietly when idle so total duration (e.g. 22:55) shows immediately
+    if (!activeAudioTrack && src && audio.getAttribute('src') !== src) {
+      audio.src = src
+      audio.load()
+    }
+
+    const activateThisTrack = () => {
+      const switched = !activeAudioTrack || activeAudioTrack.src !== src
+      activeAudioTrack = { src, serial, title, href }
+      if (switched && audio.getAttribute('src') !== src) {
+        audio.src = src
+        audio.load()
+      }
+      audio.playbackRate = AUDIO_RATES[audioRateIdx] ?? 1
+    }
+
+    inline.querySelector<HTMLButtonElement>('[data-audio-toggle]')?.addEventListener(
+      'click',
+      () => {
+        const isCurrent = Boolean(activeAudioTrack && activeAudioTrack.src === src)
+        activateThisTrack()
+        audioMinimized = false
+        if (isCurrent && !audio.paused) {
+          audio.pause()
+        } else {
+          void audio.play().catch(() => {})
+        }
+        syncPersistentAudioUi()
+      },
+      { signal },
+    )
+
+    inline.querySelector<HTMLButtonElement>('[data-audio-rate]')?.addEventListener('click', cycleAudioRate, { signal })
+
+    inline.querySelector<HTMLInputElement>('[data-audio-seek]')?.addEventListener(
+      'input',
+      (event) => {
+        const input = event.currentTarget as HTMLInputElement
+        if (!activeAudioTrack || activeAudioTrack.src !== src) {
+          activateThisTrack()
+        }
+        const dur = audio.duration
+        if (Number.isFinite(dur) && dur > 0) {
+          audio.currentTime = (Number(input.value) / 1000) * dur
+        }
+        syncPersistentAudioUi()
+      },
+      { signal },
+    )
+
+    inline.querySelector<HTMLButtonElement>('[data-audio-minimize]')?.addEventListener(
+      'click',
+      () => {
+        activateThisTrack()
+        audioMinimized = true
+        syncPersistentAudioUi()
+      },
+      { signal },
+    )
+  }
+
+  syncPersistentAudioUi()
+}
+
+/** Collapsible top video player (e.g. ALG-03 explainer video) */
+function wireCollapsibleVideo(signal: AbortSignal) {
+  const box = document.querySelector<HTMLElement>('[data-video-box]')
+  const btn = box?.querySelector<HTMLButtonElement>('[data-video-collapse]')
+  const label = box?.querySelector<HTMLElement>('[data-video-collapse-label]')
+  const stageWrap = box?.querySelector<HTMLElement>('[data-video-stage-wrap]')
+  const videoEl = box?.querySelector<HTMLVideoElement>('[data-video-el]')
+  if (!box || !btn || !stageWrap) return
+  if (videoEl && videoEl.readyState === 0) {
+    videoEl.load()
+  }
+
+  let collapsed = false
+  const updateLabel = () => {
+    if (!label) return
+    const isEn = readLang() === 'en'
+    label.textContent = collapsed
+      ? isEn
+        ? label.dataset.enClosed ?? 'Expand'
+        : label.dataset.zhClosed ?? '展开'
+      : isEn
+        ? label.dataset.enOpen ?? 'Collapse'
+        : label.dataset.zhOpen ?? '收起'
+  }
+
+  updateLabel()
+
+  btn.addEventListener(
+    'click',
+    () => {
+      collapsed = !collapsed
+      if (collapsed && videoEl && !videoEl.paused) {
+        videoEl.pause()
+      }
+      box.classList.toggle('is-collapsed', collapsed)
+      stageWrap.hidden = collapsed
+      btn.setAttribute('aria-expanded', String(!collapsed))
+      updateLabel()
+    },
+    { signal },
+  )
+
+  window.addEventListener('kb:langchange', updateLabel, { signal })
 }
 
 function wireCopyPrompt() {
@@ -1075,18 +1371,28 @@ async function bootDiagrams() {
   await mermaid.run({ nodes: [...nodes] })
 }
 
-export function bootClient() {
-  wireThemeToggle()
+let lifecycleRegistered = false
+let pageAbortController: AbortController | null = null
+
+function mountCurrentPage() {
+  pageAbortController?.abort()
+  const controller = new AbortController()
+  pageAbortController = controller
+  const { signal } = controller
+
+  wireThemeToggle(signal)
   wireLangToggle()
-  wireMorphNav()
+  wireMorphNav(signal)
   wireReadingMemory()
-  wireReadingProgress()
-  wireReadingShortcuts()
+  wireReadingProgress(signal)
+  wireReadingShortcuts(signal)
+  wireInlineAudioPage(signal)
+  wireCollapsibleVideo(signal)
   wireLivingCards()
   wireRecentMercury()
-  wireTrackWorkspace()
-  wireNotesFilter()
-  wireYoutubeLite()
+  wireTrackWorkspace(signal)
+  wireNotesFilter(signal)
+  wireYoutubeLite(signal)
   wirePromptWorkspace()
   wireCopyPrompt()
   try {
@@ -1094,4 +1400,23 @@ export function bootClient() {
     wireLocalReflections()
   } catch {}
   void bootDiagrams().catch(() => {})
+}
+
+export function bootClient() {
+  if (lifecycleRegistered) return
+  lifecycleRegistered = true
+
+  document.addEventListener('astro:before-swap', () => {
+    pageAbortController?.abort()
+    pageAbortController = null
+  })
+
+  document.addEventListener('astro:page-load', () => {
+    mountCurrentPage()
+  })
+
+  // Fallback if astro:page-load already fired prior to module execution
+  if (!pageAbortController) {
+    mountCurrentPage()
+  }
 }

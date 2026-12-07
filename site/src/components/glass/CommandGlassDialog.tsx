@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { navigate } from 'astro:transitions/client'
 import {
   GlassDialog,
   GlassDialogClose,
@@ -250,7 +251,7 @@ export default function CommandGlassDialog({ items, baseUrl = '/knowledge-base/'
       if (targetUrl) {
         event.preventDefault()
         setOpen(false)
-        window.location.href = targetUrl
+        void navigate(targetUrl)
       }
     }
   }

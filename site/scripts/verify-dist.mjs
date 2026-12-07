@@ -120,6 +120,7 @@ const fde01 = read('fde/FDE-01/index.html')
 const fde02 = read('fde/FDE-02/index.html')
 const ai01 = read('ai/AI-01/index.html')
 const alg01 = read('algorithms/ALG-01/index.html')
+const alg03 = read('algorithms/ALG-03/index.html')
 
 assert(!fde01.includes('ceramic-grain'), 'Level 3 reading page should strip ceramic micro-grain')
 assert(fde01.includes('data-reading-progress'), 'Level 3 reading page should include 2px scroll progress line')
@@ -136,7 +137,47 @@ assert(fde02.includes('data-meta-line'), 'Level 3 reading page should use border
 assert(fde02.includes('上一篇') && fde02.includes('下一篇'), 'FDE-02 should include prev and next navigation')
 assert(fde01.includes('<summary>参考答案</summary>'), 'FDE-01 quiz summary missing')
 assert(!/<details[^>]*\sopen[\s=>]/i.test(fde01), 'FDE-01 quiz answer should stay collapsed')
-assert(!fde01.includes('<audio') && !fde01.includes('<video'), 'FDE-01 must not render empty audio/video shells')
+assert(
+  fde01.includes('data-audio-inline') &&
+    fde01.includes('/knowledge-base/media/fde-01-overview.m4a') &&
+    !fde01.includes('data-video-box'),
+  'FDE-01 should mount podcast audio player without video shell',
+)
+assert(
+  alg03.includes('data-video-box') &&
+    alg03.includes('/knowledge-base/media/alg-03-overview.mp4') &&
+    alg03.includes('/knowledge-base/media/alg-03-overview-poster.webp') &&
+    !alg03.includes('data-audio-inline'),
+  'ALG-03 should mount collapsible video player with WebP poster and without audio shell',
+)
+assert(
+  !fde02.includes('data-audio-inline') && !fde02.includes('data-video-box'),
+  'FDE-02 must not render empty audio/video shells',
+)
+assert(
+  !alg01.includes('data-audio-inline') && !alg01.includes('data-video-box'),
+  'ALG-01 must not render empty audio/video shells',
+)
+assert(exists('media/fde-01-overview.m4a'), 'transcoded media/fde-01-overview.m4a missing in dist')
+assert(exists('media/alg-03-overview.mp4'), 'transcoded media/alg-03-overview.mp4 missing in dist')
+
+// Verify FDE-01 & ALG-03 preserved 100% fallback metadata, headings, and formulas after minimal Frontmatter
+assert(fde01.includes('FDE 是什么：和 SWE、售前、顾问差在哪'), 'FDE-01 fallback H1 title lost')
+assert(fde01.includes('What an FDE is'), 'FDE-01 English subtitle lost')
+assert(fde01.includes('入门') && fde01.includes('岗位本身') && fde01.includes('Day 1'), 'FDE-01 metadata line lost')
+assert(alg03.includes('决策树：把判断写成一条条'), 'ALG-03 fallback H1 title lost')
+assert(alg03.includes('面试频率') && alg03.includes('class="katex"'), 'ALG-03 metadata or KaTeX formulas lost')
+
+// Verify remaining 94 content pages have ZERO empty audio/video shells
+let audioMountedPages = 0
+let videoMountedPages = 0
+for (const file of htmlFiles) {
+  const html = readFileSync(file, 'utf8')
+  if (html.includes('data-audio-inline')) audioMountedPages++
+  if (html.includes('data-video-box')) videoMountedPages++
+}
+assert(audioMountedPages === 1, `expected exactly 1 page with inline audio player, found ${audioMountedPages}`)
+assert(videoMountedPages === 1, `expected exactly 1 page with top video player, found ${videoMountedPages}`)
 assert(ai01.includes('<summary>参考答案</summary>'), 'AI-01 quiz summary missing')
 assert(alg01.includes('class="katex"'), 'ALG-01 KaTeX did not render')
 assert(alg01.includes('katex-display'), 'ALG-01 display math missing')

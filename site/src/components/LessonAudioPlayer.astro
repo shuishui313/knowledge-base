@@ -1,0 +1,109 @@
+---
+interface Props {
+  src: string
+  serial: string
+  title: string
+  href: string
+}
+
+const { src, serial, title, href } = Astro.props
+---
+
+<div
+  class="lesson-media-band"
+  data-pagefind-ignore="all"
+  data-audio-band
+>
+  <div class="lesson-media-inner">
+    <div
+      class="kb-audio-inline"
+      data-audio-inline
+      data-audio-src={src}
+      data-audio-serial={serial}
+      data-audio-title={title}
+      data-audio-href={href}
+    >
+      <button
+        type="button"
+        class="kb-audio-play-btn"
+        data-audio-toggle
+        aria-label={`播放 ${serial}`}
+      >
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          aria-hidden="true"
+          class="kb-icon-play"
+        >
+          <polygon points="7 4 20 12 7 20 7 4"></polygon>
+        </svg>
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          aria-hidden="true"
+          class="kb-icon-pause"
+        >
+          <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+          <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+        </svg>
+      </button>
+
+      <div class="kb-audio-main">
+        <div class="kb-audio-meta">
+          <span class="font-mono text-xs text-[var(--accent)] tabular-nums">{serial}</span>
+          <span class="kb-audio-time tabular-nums" data-audio-time>00:00 / --:--</span>
+        </div>
+        <input
+          type="range"
+          min="0"
+          max="1000"
+          value="0"
+          step="1"
+          class="kb-audio-range"
+          data-audio-seek
+          aria-label="播放进度"
+        />
+      </div>
+
+      <div class="kb-audio-controls">
+        <button
+          type="button"
+          class="kb-audio-rate-btn tabular-nums"
+          data-audio-rate
+          aria-label="切换播放倍速"
+        >
+          1×
+        </button>
+        <button
+          type="button"
+          class="kb-audio-icon-btn"
+          data-audio-minimize
+          aria-label="最小化至右下角"
+        >
+          <svg
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <rect x="12" y="11" width="8" height="6" rx="1"></rect>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <noscript>
+      <audio controls preload="none" src={src} class="w-full mt-3"></audio>
+    </noscript>
+  </div>
+</div>

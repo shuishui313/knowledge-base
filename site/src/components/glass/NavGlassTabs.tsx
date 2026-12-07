@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { navigate } from 'astro:transitions/client'
 import { GlassTabs } from '@/components/liquid-glass/glass-tabs'
 
 export interface NavTabItem {
@@ -34,8 +35,8 @@ export default function NavGlassTabs({ items, current }: Props) {
     if (window.location.pathname === target.href) return
     // Let the glass lens start gliding briefly before navigating
     window.setTimeout(() => {
-      window.location.href = target.href
-    }, 110)
+      void navigate(target.href)
+    }, 90)
   }
 
   return (

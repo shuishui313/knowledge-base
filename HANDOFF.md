@@ -1,6 +1,6 @@
 # Knowledge Base 维护交接单（HANDOFF.md · v1.0 已上线维护态）
 
-> 当前状态：**v1.0 已上线维护态**（线上地址：`https://shuishui313.github.io/knowledge-base/`）。
+> 当前状态：**v1.0 已上线维护态**（线上地址：`https://shuishui313.github.io/knowledge-base/`，已集成 `FDE-01` 跨页续听播客与 `ALG-03` 可折叠视频多模态样板）。
 
 ---
 
@@ -58,14 +58,21 @@
 - 也可在可选 YAML Frontmatter 中声明 `youtube` 字段（字符串或 `{ url, title, channel, note }` 数组）。
 
 ### 3.3 为单篇笔记接入播客音频（Podcast）或自托管视频
-- 阅读页遵循「无真实资源绝不渲染空壳播放器」原则；当某篇课节配有双人播客音频或自托管讲解视频时，在该 Markdown 文件顶部添加可选 YAML Frontmatter：
+- 阅读页遵循「无真实资源绝不渲染空壳播放器」原则；当某篇课节配有双人播客音频或自托管讲解视频时，在该 Markdown 文件顶部添加最小可选 YAML Frontmatter（无需补写其他字段，标题、摘要、标签、Git 时间与公式 100% 自动回退）：
   ```yaml
   ---
-  audio: /knowledge-base/media/fde-01-podcast.mp3   # 或完整 https:// 音频 URL
-  video: /knowledge-base/media/fde-01-walkthrough.mp4 # 可选，自托管视频路径或 URL
+  audio: /knowledge-base/media/fde-01-overview.m4a
   ---
   ```
-- 若静态音频/视频托管在本仓库，将文件放入 `site/public/media/`，Frontmatter 路径写 `/knowledge-base/media/<文件名>` 即可在文章抬头下方自动渲染建筑风原生播放器。
+  或：
+  ```yaml
+  ---
+  video: /knowledge-base/media/alg-03-overview.mp4
+  ---
+  ```
+- **已上线多模态样板**：
+  1. **FDE-01 播客（`site/public/media/fde-01-overview.m4a`）**：源自 NotebookLM `FDE打通AI落地最后一公里.m4a`（原文件 `15.99 MB`，时长 `22:55`），经 Apple `afconvert` HE-AAC + `ffmpeg -movflags +faststart` 压缩至 **`5.9 MB`**（`< 6 MB`）；支持原位播放、倍速切换（`1× / 1.25× / 1.5× / 1.75× / 2×`）、最小化至右下角悬浮迷你坞（`AudioPersistDock.astro`），并通过 Astro `<ClientRouter />` + `transition:persist` 实现**跨页面切换零断流续听**。
+  2. **ALG-03 决策树说明视频（`site/public/media/alg-03-overview.mp4` + `alg-03-overview-poster.webp`）**：源自 NotebookLM `决策树：高密度算法概览.mp4`（原文件 `24.23 MB`，`1280×720`，时长 `04:52`），经 `ffmpeg libx264 -crf 25 -tune stillimage -movflags +faststart` 压缩至 **`7.1 MB`**（`< 15 MB`，配 `56 KB` 首帧 WebP 海报）；位于文章抬头下方建筑容器内，支持一键平滑收起/展开（收起自动暂停），其余 94 篇无资源笔记保持 100% 零空壳。
 
 ---
 

@@ -6,9 +6,11 @@ import '@fontsource/instrument-serif/400.css'
 import '@fontsource/instrument-serif/400-italic.css'
 import '@fontsource-variable/jetbrains-mono'
 import 'katex/dist/katex.min.css'
+import { ClientRouter } from 'astro:transitions'
 import Seo from '../components/Seo.astro'
 import Nav from '../components/Nav.astro'
 import Footer from '../components/Footer.astro'
+import AudioPersistDock from '../components/AudioPersistDock.astro'
 import type { ModuleId } from '../lib/paths'
 
 interface Props {
@@ -33,24 +35,29 @@ const showGrain = level === 1 || level === 2
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <script is:inline>
-      try {
-        var savedScheme = localStorage.getItem('color-scheme')
-        var meta = document.querySelector('meta[name="color-scheme"]')
-        if (savedScheme === 'light' || savedScheme === 'dark') {
-          if (meta) meta.setAttribute('content', savedScheme)
-          document.documentElement.classList.toggle('dark', savedScheme === 'dark')
-        } else {
-          document.documentElement.classList.toggle(
-            'dark',
-            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches,
-          )
-        }
-        var savedLang = localStorage.getItem('kb:v2:lang')
-        if (savedLang === 'en' || savedLang === 'zh') {
-          document.documentElement.dataset.uiLang = savedLang
-        }
-      } catch (e) {}
+      function kbApplySavedPrefs() {
+        try {
+          var savedScheme = localStorage.getItem('color-scheme')
+          var meta = document.querySelector('meta[name="color-scheme"]')
+          if (savedScheme === 'light' || savedScheme === 'dark') {
+            if (meta) meta.setAttribute('content', savedScheme)
+            document.documentElement.classList.toggle('dark', savedScheme === 'dark')
+          } else {
+            document.documentElement.classList.toggle(
+              'dark',
+              window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches,
+            )
+          }
+          var savedLang = localStorage.getItem('kb:v2:lang')
+          if (savedLang === 'en' || savedLang === 'zh') {
+            document.documentElement.dataset.uiLang = savedLang
+          }
+        } catch (e) {}
+      }
+      kbApplySavedPrefs()
+      document.addEventListener('astro:after-swap', kbApplySavedPrefs)
     </script>
+    <ClientRouter />
     <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`} type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -75,6 +82,7 @@ const showGrain = level === 1 || level === 2
       <slot />
     </main>
     <Footer />
+    <AudioPersistDock />
     <script>
       import { bootClient } from '../scripts/client'
       bootClient()

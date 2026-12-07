@@ -2531,6 +2531,284 @@
 }
 
 /* ==========================================================================
+   Multimodal Architectural Players: Persistent Audio Dock & Collapsible Video
+   ========================================================================== */
+.kb-audio-inline {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  max-width: var(--measure-reading);
+  padding-block: var(--space-3);
+  padding-inline: var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--surface-elevated);
+}
+
+.kb-audio-play-btn {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface-canvas);
+  color: var(--ink-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.kb-audio-play-btn.is-sm {
+  width: 2rem;
+  height: 2rem;
+}
+
+.kb-audio-play-btn:hover {
+  border-color: var(--accent);
+  background-color: var(--accent);
+  color: var(--ink-on-accent);
+}
+
+.kb-audio-play-btn:active {
+  transform: scale(0.96);
+}
+
+.kb-icon-play {
+  transform: translateX(1px);
+}
+
+.kb-icon-pause {
+  display: none;
+}
+
+.kb-audio-inline.is-playing .kb-icon-play,
+.kb-audio-dock.is-playing .kb-icon-play {
+  display: none;
+}
+
+.kb-audio-inline.is-playing .kb-icon-pause,
+.kb-audio-dock.is-playing .kb-icon-pause {
+  display: block;
+}
+
+.kb-audio-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.kb-audio-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.kb-audio-time {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.kb-audio-range {
+  width: 100%;
+  height: 0.375rem;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.kb-audio-range.is-dock {
+  margin-top: var(--space-2);
+}
+
+.kb-audio-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+.kb-audio-rate-btn {
+  height: 1.875rem;
+  min-width: 2.75rem;
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--surface-canvas);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.kb-audio-rate-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.kb-audio-icon-btn {
+  width: 1.875rem;
+  height: 1.875rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.kb-audio-icon-btn:hover {
+  color: var(--ink-primary);
+  background-color: var(--surface-subtle);
+}
+
+/* Persistent Cross-Page Bottom-Right Floating Podcast Mini-Player */
+.kb-audio-dock {
+  position: fixed;
+  right: var(--space-6);
+  bottom: var(--space-6);
+  width: min(23rem, calc(100% - var(--space-8)));
+  z-index: 75;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface-frosted);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+}
+
+.kb-audio-dock[hidden],
+.lesson-media-band[hidden] {
+  display: none;
+}
+
+.kb-audio-dock-top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.kb-audio-dock-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.kb-audio-dock-title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  min-width: 0;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.kb-audio-dock-title:hover {
+  color: var(--accent);
+}
+
+.kb-audio-dock-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex-shrink: 0;
+}
+
+/* Collapsible Top Video Container (ALG-03) */
+.kb-video-box {
+  max-width: 56rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--surface-elevated);
+  overflow: hidden;
+}
+
+.kb-video-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-2);
+  padding-inline: var(--space-4);
+  background-color: var(--surface-band-muted);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.kb-video-box.is-collapsed .kb-video-bar {
+  border-bottom: 0;
+}
+
+.kb-video-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding-block: var(--space-1);
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-sm);
+  border: 0;
+  background: transparent;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.kb-video-toggle-btn:hover {
+  color: var(--ink-primary);
+  background-color: var(--surface-subtle);
+}
+
+.kb-video-chevron {
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.kb-video-box.is-collapsed .kb-video-chevron {
+  transform: rotate(180deg);
+}
+
+.kb-video-stage-wrap {
+  aspect-ratio: 16 / 9;
+  background-color: var(--surface-code);
+}
+
+.kb-video-stage-wrap[hidden] {
+  display: none;
+}
+
+.kb-video-el {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+/* ==========================================================================
    Stage 4: Command Search Input + Cross-Document Native View Transitions
    ========================================================================== */
 .kb-cmd-input-wrap {
