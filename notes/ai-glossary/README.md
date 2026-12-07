@@ -44,6 +44,7 @@
 | AI-30 | 数据保留与删除 | Retention and Erasure | 2026-12-04 | [数据保留与删除（Retention and Erasure）](AI-30-数据保留与删除(Retention-and-Erasure).md) |
 | AI-31 | 大模型网关 | LLM Gateway | 2026-12-05 | [大模型网关（LLM Gateway）](AI-31-大模型网关(LLM-Gateway).md) |
 | AI-32 | 降级与兜底 | Fallback / Graceful Degradation | 2026-12-06 | [降级与兜底（Fallback / Graceful Degradation）](AI-32-降级与兜底(Fallback-and-Graceful-Degradation).md) |
+| AI-33 | 流式输出 | Streaming | 2026-12-07 | [流式输出（Streaming）](AI-33-流式输出(Streaming).md) |
 
 <a id="conventions"></a>
 
