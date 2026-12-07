@@ -6,13 +6,25 @@ const home = sitePath('/')
 const description = '这个地址没有对应的笔记。'
 ---
 
-<Base title="页面不存在" description={description} path={`${import.meta.env.BASE_URL}404.html`} current="home" robots="noindex">
-  <div class="wrap">
-    <section class="notfound">
-      <p class="notfound-num">404</p>
-      <h1>这一页不在课程里</h1>
-      <p>编号或路径没有对应的笔记。</p>
-      <a class="btn btn-primary" href={home}>回到首页</a>
-    </section>
-  </div>
+<Base
+  title="页面不存在"
+  description={description}
+  path={`${import.meta.env.BASE_URL}404.html`}
+  current="home"
+  level={2}
+  robots="noindex"
+>
+  <section class="py-24">
+    <div class="kb-container max-w-xl">
+      <p class="font-mono text-sm text-[var(--ink-muted)] tabular-nums">404</p>
+      <h1 class="mt-2 text-3xl font-semibold text-[var(--ink-primary)]">这一页不在知识库里</h1>
+      <p class="mt-3 text-base text-[var(--ink-secondary)]">路径或编号没有对应的公开页面。</p>
+      <a
+        href={home}
+        class="mt-8 inline-flex items-center justify-center px-5 py-2.5 rounded-[var(--radius-sm)] bg-[var(--accent)] text-[var(--ink-on-accent)] text-sm font-medium hover:bg-[var(--accent-hover)] transition-colors duration-[var(--dur-fast)]"
+      >
+        回到首页
+      </a>
+    </div>
+  </section>
 </Base>

@@ -1,0 +1,63 @@
+---
+// Shared draggable bottom-right Picture-in-Picture shell (zero static iframe; mounted dynamically on play)
+---
+
+<aside class="yt-pip-shell" data-yt-pip-shell hidden aria-label="悬浮视频播放器">
+  <div class="yt-pip-bar" data-yt-pip-handle>
+    <div class="yt-pip-drag-title">
+      <svg
+        width="12"
+        height="12"
+        viewBox="0 0 16 16"
+        fill="currentColor"
+        aria-hidden="true"
+        class="text-[var(--ink-muted)] shrink-0"
+      >
+        <circle cx="5" cy="4" r="1.2"></circle>
+        <circle cx="11" cy="4" r="1.2"></circle>
+        <circle cx="5" cy="8" r="1.2"></circle>
+        <circle cx="11" cy="8" r="1.2"></circle>
+        <circle cx="5" cy="12" r="1.2"></circle>
+        <circle cx="11" cy="12" r="1.2"></circle>
+      </svg>
+      <span class="truncate" data-yt-pip-title></span>
+    </div>
+    <div class="yt-pip-actions">
+      <button type="button" class="yt-pip-icon-btn" data-yt-pip-return aria-label="回到原位">
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <polyline points="15 3 21 3 21 9"></polyline>
+          <polyline points="9 21 3 21 3 15"></polyline>
+          <line x1="21" y1="3" x2="14" y2="10"></line>
+          <line x1="3" y1="21" x2="10" y2="14"></line>
+        </svg>
+      </button>
+      <button type="button" class="yt-pip-icon-btn" data-yt-pip-close aria-label="关闭播放">
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <div class="yt-pip-stage" data-yt-pip-stage></div>
+</aside>

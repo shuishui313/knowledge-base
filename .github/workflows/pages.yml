@@ -20,6 +20,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -32,7 +34,7 @@ jobs:
         working-directory: site
         run: npm ci
 
-      - name: Build
+      - name: Build Astro, Pagefind & Verify
         working-directory: site
         env:
           ASTRO_TELEMETRY_DISABLED: 1

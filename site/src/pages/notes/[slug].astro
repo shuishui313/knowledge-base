@@ -1,0 +1,165 @@
+---
+import Base from '../../layouts/Base.astro'
+import YoutubePipShell from '../../components/YoutubePipShell.astro'
+import TocGlassPopover from '../../components/glass/TocGlassPopover'
+import { allArticleNotes, allPrompts, type ArticleNoteEntry } from '../../lib/content'
+import { sitePath } from '../../lib/paths'
+import type { PromptTemplateEntry } from '../../lib/prompts'
+
+type NoteDetailProps =
+  | { kind: 'prompt'; entry: PromptTemplateEntry }
+  | { kind: 'article'; entry: ArticleNoteEntry }
+
+export function getStaticPaths() {
+  const promptPaths = allPrompts().map((entry) => ({
+    params: { slug: entry.slug },
+    props: { kind: 'prompt', entry } satisfies NoteDetailProps,
+  }))
+  const articlePaths = allArticleNotes().map((entry) => ({
+    params: { slug: entry.slug },
+    props: { kind: 'article', entry } satisfies NoteDetailProps,
+  }))
+  return [...promptPaths, ...articlePaths]
+}
+
+const props = Astro.props as NoteDetailProps
+const { kind, entry } = props
+const notesHref = sitePath('/notes')
+const tocSections = entry.sections.map((s) => ({ id: s.id, title: s.title }))
+---
+
+<Base title={entry.title} description={entry.summary} path={entry.href} current="notes" level={3} ogType="article">
+  <div class="reading-progress-line" data-reading-progress aria-hidden="true"></div>
+
+  <article
+    class="kb-section"
+    data-pagefind-body
+    data-pagefind-meta={`module:${kind === 'prompt' ? 'Prompt' : '随记'}`}
+  >
+    <div class="kb-container">
+      <div class="arch-frame">
+        <header class="lesson-header">
+          <span class="arch-crosshair -bottom-[5px] -left-[5px]" aria-hidden="true"></span>
+          <span class="arch-crosshair -bottom-[5px] -right-[5px]" aria-hidden="true"></span>
+
+          <div class="lesson-header-inner">
+            <div class="flex items-center justify-between gap-4" data-pagefind-ignore="all">
+              <nav aria-label="面包屑" class="text-sm text-[var(--ink-muted)] flex items-center gap-2">
+                <a href={notesHref} class="hover:text-[var(--ink-primary)]" data-zh="笔记" data-en="Notes">笔记</a>
+                <span aria-hidden="true">/</span>
+                <span>{kind === 'prompt' ? 'Prompt' : '随记'}</span>
+              </nav>
+
+              {
+                tocSections.length > 0 && (
+                  <div class="shrink-0">
+                    <TocGlassPopover client:load sections={tocSections} />
+                  </div>
+                )
+              }
+            </div>
+
+            <h1
+              class="mt-6 text-3xl sm:text-4xl font-semibold text-[var(--ink-primary)] leading-[1.2]"
+              data-pagefind-meta="title"
+            >
+              {entry.title}
+            </h1>
+            {kind === 'prompt' && entry.titleEn && <p class="mt-2.5 text-base text-[var(--ink-muted)]">{entry.titleEn}</p>}
+            <p class="mt-3 text-base text-[var(--ink-secondary)]">{entry.summary}</p>
+
+            {
+              kind === 'prompt' && (
+                <div class="mt-6 flex flex-wrap items-center gap-4">
+                  <button
+                    type="button"
+                    data-copy-prompt={entry.copyTemplate}
+                    class="prompt-copy-btn"
+                  >
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      class="prompt-copy-svg"
+                    >
+                      <g class="prompt-copy-board">
+                        <rect x="9" y="9" width="11" height="11" rx="2"></rect>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                      </g>
+                      <path class="prompt-copy-check" d="M5 13l4.5 4.5L19 7"></path>
+                    </svg>
+                    <span data-copy-label>复制 Prompt</span>
+                  </button>
+                  {entry.variables.length > 0 && (
+                    <p class="font-mono text-xs text-[var(--ink-muted)]">
+                      {entry.variables.map((v) => v.token).join('  ')}
+                    </p>
+                  )}
+                </div>
+              )
+            }
+          </div>
+        </header>
+
+        {
+          kind === 'article' && entry.audio && (
+            <div class="lesson-media-band">
+              <div class="lesson-media-inner">
+                <div class="lesson-media-frame">
+                  <audio controls preload="none" src={entry.audio} class="w-full" />
+                </div>
+              </div>
+            </div>
+          )
+        }
+
+        {
+          kind === 'article' && entry.video && (
+            <div class="lesson-media-band">
+              <div class="lesson-media-inner">
+                <div class="lesson-media-frame">
+                  <video
+                    controls
+                    playsinline
+                    preload="metadata"
+                    poster={sitePath('/og-cover.svg')}
+                    src={entry.video}
+                    class="w-full rounded-[var(--radius-sm)]"
+                  />
+                </div>
+              </div>
+            </div>
+          )
+        }
+
+        <div class="lesson-bands" set:html={entry.html} />
+
+        <section class="lesson-footer-band" data-pagefind-ignore="all">
+          <div class="lesson-band-inner flex items-center justify-between gap-4 text-sm text-[var(--ink-muted)]">
+            <a href={notesHref} class="hover:text-[var(--ink-primary)]" data-zh="返回笔记列表" data-en="Back to Notes">
+              返回笔记列表
+            </a>
+            <a
+              href={entry.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-[var(--ink-primary)] underline underline-offset-4"
+              data-zh="在 GitHub 查看源文件"
+              data-en="View source on GitHub"
+            >
+              在 GitHub 查看源文件
+            </a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </article>
+
+  <YoutubePipShell />
+</Base>

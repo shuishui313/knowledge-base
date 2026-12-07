@@ -1,31 +1,56 @@
 ---
 import '../styles/global.css'
-import '@fontsource-variable/inter/index.css'
+import '@fontsource-variable/space-grotesk'
+import '@fontsource-variable/plus-jakarta-sans'
+import '@fontsource/instrument-serif/400.css'
+import '@fontsource/instrument-serif/400-italic.css'
+import '@fontsource-variable/jetbrains-mono'
 import 'katex/dist/katex.min.css'
 import Seo from '../components/Seo.astro'
 import Nav from '../components/Nav.astro'
 import Footer from '../components/Footer.astro'
-import type { TrackId } from '../lib/paths'
+import type { ModuleId } from '../lib/paths'
 
 interface Props {
   title: string
   description: string
   path: string
-  current: 'home' | 'notes' | TrackId
+  current: 'home' | ModuleId
+  level?: 1 | 2 | 3
   ogType?: 'website' | 'article'
   robots?: string
 }
 
-const { title, description, path, current, ogType, robots } = Astro.props
-const fontHref = 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&display=swap'
+const { title, description, path, current, level = 2, ogType, robots } = Astro.props
+const fontHref = 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap'
+const showGrain = level === 1 || level === 2
 ---
 
 <!doctype html>
-<html lang="zh-Hans">
+<html lang="zh-Hans" data-surface-level={String(level)}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0c0d10" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      try {
+        var savedScheme = localStorage.getItem('color-scheme')
+        var meta = document.querySelector('meta[name="color-scheme"]')
+        if (savedScheme === 'light' || savedScheme === 'dark') {
+          if (meta) meta.setAttribute('content', savedScheme)
+          document.documentElement.classList.toggle('dark', savedScheme === 'dark')
+        } else {
+          document.documentElement.classList.toggle(
+            'dark',
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches,
+          )
+        }
+        var savedLang = localStorage.getItem('kb:v2:lang')
+        if (savedLang === 'en' || savedLang === 'zh') {
+          document.documentElement.dataset.uiLang = savedLang
+        }
+      } catch (e) {}
+    </script>
     <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`} type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -33,16 +58,26 @@ const fontHref = 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400
     <Seo title={title} description={description} path={path} ogType={ogType} robots={robots} />
     <slot name="head" />
   </head>
-  <body>
-    <a class="skip" href="#content">跳到正文</a>
+  <body class="min-h-dvh flex flex-col">
+    {
+      showGrain && (
+        <svg class="ceramic-grain" aria-hidden="true" width="100%" height="100%" focusable="false">
+          <filter id="kb-ceramic-noise">
+            <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" />
+          </filter>
+          <rect width="100%" height="100%" filter="url(#kb-ceramic-noise)" />
+        </svg>
+      )
+    }
+    <a class="skip-link" href="#content">跳到正文</a>
     <Nav current={current} />
-    <main id="content" tabindex="-1">
+    <main id="content" tabindex="-1" class="flex-1 relative z-10">
       <slot />
     </main>
     <Footer />
     <script>
-      import { boot } from '../scripts/study'
-      boot()
+      import { bootClient } from '../scripts/client'
+      bootClient()
     </script>
   </body>
 </html>

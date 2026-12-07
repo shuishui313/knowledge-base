@@ -1,5 +1,5 @@
 ---
-import { SITE_NAME, SITE_ORIGIN } from '../lib/paths'
+import { SITE_NAME, SITE_ORIGIN, sitePath } from '../lib/paths'
 
 interface Props {
   title: string
@@ -10,13 +10,19 @@ interface Props {
 }
 
 const { title, description, path, ogType = 'website', robots } = Astro.props
-const canonical = new URL(path, Astro.site ?? SITE_ORIGIN).href
-const fullTitle = title === SITE_NAME ? title : `${title} · ${SITE_NAME}`
+const origin = Astro.site ?? SITE_ORIGIN
+const canonical = new URL(path, origin).href
+const rssHref = sitePath('/rss.xml')
+const sitemapHref = sitePath('/sitemap-index.xml')
+const ogImage = new URL(sitePath('/og-cover.svg'), origin).href
+const fullTitle = title === SITE_NAME ? title : `${title} — ${SITE_NAME}`
 ---
 
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
+<link rel="sitemap" href={sitemapHref} />
+<link rel="alternate" type="application/rss+xml" title={SITE_NAME} href={rssHref} />
 {robots && <meta name="robots" content={robots} />}
 <meta property="og:site_name" content={SITE_NAME} />
 <meta property="og:title" content={fullTitle} />
@@ -24,6 +30,11 @@ const fullTitle = title === SITE_NAME ? title : `${title} · ${SITE_NAME}`
 <meta property="og:type" content={ogType} />
 <meta property="og:url" content={canonical} />
 <meta property="og:locale" content="zh_CN" />
-<meta name="twitter:card" content="summary" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={fullTitle} />
 <meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />

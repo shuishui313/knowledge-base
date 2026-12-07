@@ -1,37 +1,70 @@
 ---
 import { loadTracks } from '../lib/content'
-import { sitePath } from '../lib/paths'
+import { BRAND_MODULE, BRAND_OWNER, REPO, sitePath } from '../lib/paths'
 
 const tracks = loadTracks()
 const home = sitePath('/')
 const notes = sitePath('/notes')
+const rssHref = sitePath('/rss.xml')
 ---
 
-<footer class="footer">
-  <div class="wrap footer-grid">
-    <div>
-      <p class="footer-name"><a href={home}>Knowledge Base</a></p>
-      <p class="footer-blurb">岗位 · 科普 · 算法</p>
-    </div>
-    <div class="footer-col">
-      <p class="footer-label">路径</p>
-      {tracks.map((track) => <a href={track.href}>{track.shortName}</a>)}
-      <a href={notes}>笔记</a>
-    </div>
-    <div class="footer-col">
-      <p class="footer-label">源</p>
-      <a href="https://github.com/shuishui313/knowledge-base" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
-      {
-        tracks.map((track) => (
-          <a href={track.enHref} target="_blank" rel="noopener noreferrer">
-            {track.shortName} · 英文索引
+<footer class="text-sm text-[var(--ink-secondary)]" data-pagefind-ignore="all">
+  <div class="kb-container">
+    <div class="arch-frame py-10 px-5 sm:px-10 flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
+      <div class="space-y-1.5">
+        <a href={home} class="font-semibold text-[var(--ink-primary)]">
+          {BRAND_OWNER} / {BRAND_MODULE}
+        </a>
+        <p class="text-[var(--ink-muted)]">shuishui313 / knowledge-base</p>
+      </div>
+
+      <div class="flex flex-wrap gap-x-10 gap-y-4">
+        <div class="flex flex-col gap-2">
+          <span class="font-medium text-[var(--ink-primary)]" data-zh="模块" data-en="Modules">模块</span>
+          {
+            tracks.map((track) => (
+              <a
+                href={track.href}
+                class="hover:text-[var(--ink-primary)] whitespace-nowrap"
+                data-zh={track.shortName}
+                data-en={track.nameEn}
+              >
+                {track.shortName}
+              </a>
+            ))
+          }
+          <a href={notes} class="hover:text-[var(--ink-primary)] whitespace-nowrap" data-zh="笔记" data-en="Notes">
+            笔记
           </a>
-        ))
-      }
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <span class="font-medium text-[var(--ink-primary)]" data-zh="源码" data-en="Source">源码</span>
+          <a
+            href={`https://github.com/${REPO}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-[var(--ink-primary)] whitespace-nowrap"
+          >
+            GitHub
+          </a>
+          <a href={rssHref} class="hover:text-[var(--ink-primary)] whitespace-nowrap">
+            RSS
+          </a>
+          {
+            tracks.map((track) => (
+              <a
+                href={track.enHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-[var(--ink-primary)] whitespace-nowrap"
+              >
+                {track.nameEn}
+              </a>
+            ))
+          }
+        </div>
+      </div>
     </div>
-  </div>
-  <div class="wrap footer-bar">
-    <span><a href="https://github.com/shuishui313">shuishui313</a> · 2026</span>
-    <span>笔记以 Markdown 为源</span>
   </div>
 </footer>

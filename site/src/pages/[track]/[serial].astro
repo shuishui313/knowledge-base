@@ -1,5 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro'
+import YoutubePipShell from '../../components/YoutubePipShell.astro'
+import TocGlassPopover from '../../components/glass/TocGlassPopover'
 import { allLessons, getTrack, type Lesson } from '../../lib/content'
 import { sitePath, type TrackId } from '../../lib/paths'
 
@@ -17,106 +19,235 @@ export function getStaticPaths() {
 const { lesson } = Astro.props as Props
 const track = getTrack(lesson.track)
 const current = lesson.track as TrackId
-const title = `${lesson.serial} · ${lesson.pageTitle}`
+const title = `${lesson.serial} ${lesson.pageTitle}`
 const notesHref = sitePath('/notes')
+
+const metaParts = [lesson.difficulty, lesson.theme, lesson.term, lesson.day].filter((v): v is string => Boolean(v))
+const tocSections = lesson.sections.map((s) => ({ id: s.id, title: s.title }))
 ---
 
-<Base title={title} description={lesson.description} path={lesson.href} current={current} ogType="article">
+<Base title={title} description={lesson.description} path={lesson.href} current={current} level={3} ogType="article">
   <Fragment slot="head">
     {lesson.prev && <link rel="prev" href={lesson.prev.href} />}
     {lesson.next && <link rel="next" href={lesson.next.href} />}
   </Fragment>
-  <article class="lesson">
-    <div class="wrap">
-      <header class="lesson-head">
-        <p class="crumb">
-          <a href={track.href}>{track.shortName}</a>
-          <span aria-hidden="true">/</span>
-          <span>{lesson.serial}</span>
-        </p>
-        <p class="display-serial">{lesson.serial}</p>
-        <h1>{lesson.pageTitle}</h1>
-        <ul class="chips">
-          {lesson.difficulty && <li class:list={['chip', lesson.difficulty === '进阶' && 'chip-solid']}>{lesson.difficulty}</li>}
-          {lesson.theme && <li class="chip">{lesson.theme}</li>}
-          {lesson.term && <li class="chip">{lesson.term}</li>}
-          {lesson.day && <li class="chip">{lesson.day}</li>}
-        </ul>
-        {lesson.interviewFrequency && (
-          <p class="freq"><span>面试频率</span>{lesson.interviewFrequency}</p>
-        )}
-      </header>
-      {
-        lesson.showToc && (
-          <nav class="toc" aria-label="本篇目录">
-            <p class="toc-label">目录</p>
-            <ol>
-              {lesson.sections.map((section) => (
-                <li>
-                  <a href={`#${section.id}`}>
-                    <span>{section.index}</span>
-                    {section.title}
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </nav>
-        )
-      }
-      <div class="prose" set:html={lesson.html} />
-      {
-        lesson.related.length > 0 && (
-          <aside class="related" aria-label="相关课文">
-            <h2>相关课文</h2>
-            <ul>
-              {lesson.related.map((item) => (
-                <li>
-                  <a href={item.href}>
-                    <span>{item.serial}</span>
-                    {item.title}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </aside>
-        )
-      }
-      <nav class="pager" aria-label="系列前后篇">
+
+  <div class="reading-progress-line" data-reading-progress aria-hidden="true"></div>
+
+  <article
+    class="kb-section"
+    data-pagefind-body
+    data-pagefind-meta={`serial:${lesson.serial}`}
+    data-lesson-record
+    data-lesson-id={lesson.serial}
+    data-lesson-title={lesson.title}
+    data-lesson-href={lesson.href}
+    data-prev-href={lesson.prev?.href ?? ''}
+    data-next-href={lesson.next?.href ?? ''}
+  >
+    <div class="kb-container">
+      <div class="arch-frame">
+        <!-- Editorial Header Band: monochromatic recessed porcelain spanning 1280px architectural frame -->
+        <header class="lesson-header" data-pagefind-meta={`module:${track.shortName}`}>
+          <span class="arch-crosshair -bottom-[5px] -left-[5px]" aria-hidden="true"></span>
+          <span class="arch-crosshair -bottom-[5px] -right-[5px]" aria-hidden="true"></span>
+
+          <div class="lesson-header-inner">
+            <div class="flex items-center justify-between gap-4" data-pagefind-ignore="all">
+              <nav aria-label="面包屑" class="text-sm text-[var(--ink-muted)] flex items-center gap-2 min-w-0">
+                <a
+                  href={track.href}
+                  class="hover:text-[var(--ink-primary)] whitespace-nowrap"
+                  data-zh={track.shortName}
+                  data-en={track.nameEn}
+                >
+                  {track.shortName}
+                </a>
+                <span aria-hidden="true">/</span>
+                <span class="font-mono tabular-nums text-[var(--ink-secondary)] whitespace-nowrap">{lesson.serial}</span>
+              </nav>
+
+              {
+                tocSections.length > 0 && (
+                  <div class="shrink-0">
+                    <TocGlassPopover client:load sections={tocSections} />
+                  </div>
+                )
+              }
+            </div>
+
+            <h1
+              class="mt-6 text-3xl sm:text-4xl font-semibold text-[var(--ink-primary)] leading-[1.2]"
+              data-pagefind-meta="title"
+            >
+              {lesson.pageTitle}
+            </h1>
+
+            {lesson.titleEn && <p class="mt-2.5 text-base text-[var(--ink-muted)]">{lesson.titleEn}</p>}
+
+            {
+              metaParts.length > 0 && (
+                <p class="mt-4 text-sm text-[var(--ink-muted)] tabular-nums" data-meta-line>
+                  {metaParts.join(' · ')}
+                </p>
+              )
+            }
+
+            {
+              lesson.interviewFrequency && (
+                <p class="mt-3 text-sm text-[var(--ink-secondary)]">
+                  <span class="font-medium text-[var(--ink-primary)] mr-2">面试频率</span>
+                  {lesson.interviewFrequency}
+                </p>
+              )
+            }
+          </div>
+        </header>
+
         {
-          lesson.prev ? (
-            <a class="pager-prev" href={lesson.prev.href}>
-              <span class="pager-dir">上一篇</span>
-              <span class="pager-serial">{lesson.prev.serial}</span>
-              <span class="pager-title">{lesson.prev.title}</span>
-            </a>
-          ) : (
-            <span />
+          lesson.audio && (
+            <div class="lesson-media-band">
+              <div class="lesson-media-inner">
+                <div class="lesson-media-frame">
+                  <audio controls preload="none" src={lesson.audio} class="w-full" />
+                </div>
+              </div>
+            </div>
           )
         }
+
         {
-          lesson.next ? (
-            <a class="pager-next" href={lesson.next.href}>
-              <span class="pager-dir">下一篇</span>
-              <span class="pager-serial">{lesson.next.serial}</span>
-              <span class="pager-title">{lesson.next.title}</span>
-            </a>
-          ) : (
-            <span />
+          lesson.video && (
+            <div class="lesson-media-band">
+              <div class="lesson-media-inner">
+                <div class="lesson-media-frame">
+                  <video
+                    controls
+                    playsinline
+                    preload="metadata"
+                    poster={sitePath('/og-cover.svg')}
+                    src={lesson.video}
+                    class="w-full rounded-[var(--radius-sm)]"
+                  />
+                </div>
+              </div>
+            </div>
           )
         }
-      </nav>
-      <p class="source">
-        <a href={lesson.githubUrl} target="_blank" rel="noopener noreferrer">在 GitHub 上查看源文</a>
-      </p>
-      <section class="reflect" data-reflect={lesson.serial} hidden>
-        <h2>反思</h2>
-        <textarea aria-label="反思" placeholder={'今天记住的一点\n面试时我会怎么说\n还有什么没弄清'}></textarea>
-        <div class="reflect-actions">
-          <button type="button" class="reflect-save" data-save>保存</button>
-          <span class="reflect-status" data-saved hidden>已保存</span>
-          <a class="reflect-notes" data-notes-link href={notesHref} hidden>查看笔记</a>
-        </div>
-      </section>
+
+        <!-- Vertical Editorial Bands aligned to 1280px architectural frame -->
+        <div class="lesson-bands" set:html={lesson.html} />
+
+        {
+          lesson.related.length > 0 && (
+            <section class="lesson-footer-band" aria-label="相关内容" data-pagefind-ignore="all">
+              <div class="lesson-band-inner">
+                <h2 class="text-base font-semibold text-[var(--ink-primary)]" data-zh="相关内容" data-en="Related">
+                  相关内容
+                </h2>
+                <ul class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {
+                    lesson.related.map((item) => (
+                      <li>
+                        <a
+                          href={item.href}
+                          class="flex items-baseline gap-2.5 p-3.5 rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--surface-elevated)] hover:border-[var(--accent)] transition-colors duration-[var(--dur-fast)]"
+                        >
+                          <span class="font-mono text-xs text-[var(--accent)] tabular-nums shrink-0">
+                            {item.serial}
+                          </span>
+                          <span class="text-sm font-medium text-[var(--ink-primary)]">{item.title}</span>
+                        </a>
+                      </li>
+                    ))
+                  }
+                </ul>
+              </div>
+            </section>
+          )
+        }
+
+        <section class="lesson-footer-band is-tinted" data-reflect={lesson.serial} data-pagefind-ignore="all" hidden>
+          <div class="lesson-band-inner space-y-3">
+            <h2 class="text-base font-semibold text-[var(--ink-primary)]" data-zh="反思" data-en="Reflection">反思</h2>
+            <textarea
+              aria-label="反思"
+              rows="4"
+              placeholder={'今天记住的一点\n面试时我会怎么说\n还有什么没弄清'}
+              class="w-full p-3.5 rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--surface-elevated)] text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)]"
+            />
+            <div class="flex items-center gap-3 text-sm">
+              <button
+                type="button"
+                data-save
+                class="px-4 py-1.5 rounded-[var(--radius-sm)] bg-[var(--accent)] text-[var(--ink-on-accent)] font-medium hover:bg-[var(--accent-hover)] transition-colors duration-[var(--dur-fast)]"
+              >
+                保存
+              </button>
+              <span data-saved hidden class="text-[var(--ink-secondary)]">已保存</span>
+              <a data-notes-link href={notesHref} hidden class="text-[var(--accent)] hover:underline">
+                查看笔记
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section class="lesson-footer-band" aria-label="前后篇导航" data-pagefind-ignore="all">
+          <div class="lesson-band-inner space-y-6">
+            <nav class="grid grid-cols-1 sm:grid-cols-2 gap-4" aria-label="系列前后篇">
+              {
+                lesson.prev ? (
+                  <a
+                    href={lesson.prev.href}
+                    class="flex flex-col gap-1 p-4 rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--surface-elevated)] hover:border-[var(--accent)] transition-colors duration-[var(--dur-fast)]"
+                  >
+                    <span class="flex items-center gap-2 text-xs text-[var(--ink-muted)]">
+                      <kbd class="lesson-keycap">[</kbd>
+                      <span data-zh="上一篇" data-en="Previous">上一篇</span>
+                    </span>
+                    <span class="font-mono text-xs text-[var(--accent)] tabular-nums">{lesson.prev.serial}</span>
+                    <span class="text-sm font-medium text-[var(--ink-primary)]">{lesson.prev.title}</span>
+                  </a>
+                ) : (
+                  <span />
+                )
+              }
+              {
+                lesson.next ? (
+                  <a
+                    href={lesson.next.href}
+                    class="flex flex-col gap-1 p-4 rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--surface-elevated)] hover:border-[var(--accent)] sm:text-right transition-colors duration-[var(--dur-fast)]"
+                  >
+                    <span class="flex items-center sm:justify-end gap-2 text-xs text-[var(--ink-muted)]">
+                      <span data-zh="下一篇" data-en="Next">下一篇</span>
+                      <kbd class="lesson-keycap">]</kbd>
+                    </span>
+                    <span class="font-mono text-xs text-[var(--accent)] tabular-nums">{lesson.next.serial}</span>
+                    <span class="text-sm font-medium text-[var(--ink-primary)]">{lesson.next.title}</span>
+                  </a>
+                ) : (
+                  <span />
+                )
+              }
+            </nav>
+
+            <p class="text-sm text-[var(--ink-muted)]">
+              <a
+                href={lesson.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:text-[var(--ink-primary)] underline underline-offset-4"
+                data-zh="在 GitHub 查看源文件"
+                data-en="View source on GitHub"
+              >
+                在 GitHub 查看源文件
+              </a>
+            </p>
+          </div>
+        </section>
+      </div>
     </div>
   </article>
+
+  <YoutubePipShell />
 </Base>

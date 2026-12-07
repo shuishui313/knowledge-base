@@ -4,7 +4,7 @@
 
 **中文** | [English](README.en.md)
 
-[作品](#labs) · [笔记](#sections) · [相关项目](#related)
+[作品](#labs) · [笔记](#sections) · [阅读站](#site) · [相关项目](#related)
 
 在线阅读：[Knowledge Base](https://shuishui313.github.io/knowledge-base/)
 
@@ -28,6 +28,22 @@
 | Prompt 模板 | 代码审查、PRD、测试用例等 8 个常用模板 | [prompt-templates](prompt-templates/README.md) |
 
 FDE 课程表：[docs/fde-syllabus.md](docs/fde-syllabus.md)
+
+<a id="site"></a>
+
+## 阅读站
+
+公开阅读站位于 `site/`，基于 **Astro 5 + Tailwind CSS v4** 构建静态页面（配置 `base: '/knowledge-base'`，对应 GitHub Pages 路径 `/knowledge-base/`），构建期自动扫描 `notes/` 与 `prompt-templates/`，零侵入兼容无 Frontmatter 的历史笔记、YouTube 延伸观看链接与 Prompt `{variable}` 占位符。
+
+```bash
+cd site
+npm install
+npm run dev      # 本地开发：http://localhost:4321/knowledge-base/
+npm run build    # 构建静态站点至 site/dist 并运行校验
+npm run preview  # 本地预览构建产物
+```
+
+站点视觉与工程规范见 [design.md](design.md)、[GEMINI.md](GEMINI.md) 与 [HANDOFF.md](HANDOFF.md)。
 
 <a id="related"></a>
 

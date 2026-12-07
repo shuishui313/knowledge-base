@@ -1,70 +1,383 @@
 ---
 import Base from '../layouts/Base.astro'
-import { loadTracks } from '../lib/content'
-import { sitePath } from '../lib/paths'
+import HeroGlassCta from '../components/glass/HeroGlassCta'
+import { allArticleNotes, allPrompts, allVideoNotes, loadTracks, recentUpdates } from '../lib/content'
+import { SITE_NAME, sitePath } from '../lib/paths'
 
 const tracks = loadTracks()
-const first = tracks[0]?.lessons[0]
+const fdeTrack = tracks.find((t) => t.id === 'fde')!
+const aiTrack = tracks.find((t) => t.id === 'ai')!
+const algTrack = tracks.find((t) => t.id === 'algorithms')!
+const firstLesson = fdeTrack.lessons[0]
+
+const prompts = allPrompts()
+const videos = allVideoNotes()
+const articles = allArticleNotes()
+const recent = recentUpdates(5)
+
 const home = sitePath('/')
-const description = 'Knowledge Base. 岗位、科普与算法，按编号阅读。'
+const notesHref = sitePath('/notes')
+const description = '面向工程交付、AI 技术原理与机器学习算法的个人知识库。'
+
+// Real glossary items for the 3D fan-out frosted card scene
+const fanTerms = [
+  aiTrack.lessons.find((l) => l.serial === 'AI-01') ?? aiTrack.lessons[0],
+  aiTrack.lessons.find((l) => l.serial === 'AI-02') ?? aiTrack.lessons[1],
+  aiTrack.lessons.find((l) => l.serial === 'AI-12') ?? aiTrack.lessons[2],
+].filter(Boolean)
+
+// Real prompt snippet sample for the Notes dual-layer parallax scene
+const samplePrompt = prompts[0]
+const sampleVars = samplePrompt?.variables.slice(0, 2) ?? []
+
+const fdeNodes = [
+  { cx: 36, label: '场景', cls: 'fde-node-1' },
+  { cx: 132, label: '类比', cls: 'fde-node-2' },
+  { cx: 228, label: '原理', cls: 'fde-node-3' },
+  { cx: 324, label: '面试', cls: 'fde-node-4' },
+  { cx: 420, label: '自测', cls: 'fde-node-5' },
+]
 ---
 
-<Base title="Knowledge Base" description={description} path={home} current="home">
-  <section class="hero">
-    <svg class="hero-instrument" viewBox="0 0 640 640" aria-hidden="true" focusable="false">
-      <circle cx="430" cy="250" r="210" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1"></circle>
-      <circle cx="430" cy="250" r="148" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1"></circle>
-      <circle cx="430" cy="250" r="3.5" fill="rgba(255,255,255,0.7)"></circle>
-      <path d="M40 250 H620" stroke="rgba(255,255,255,0.16)" stroke-width="1"></path>
-      <g stroke="rgba(255,255,255,0.32)" stroke-width="1">
-        <path d="M150 242 v16 M230 238 v24 M310 242 v16 M390 238 v24 M470 242 v16 M550 238 v24"></path>
-      </g>
-    </svg>
-    <div class="wrap hero-copy">
-      <p class="eyebrow"><span class="eyebrow-en">shuishui313</span></p>
-      <h1>Knowledge Base</h1>
-      <p class="promise">岗位 · 科普 · 算法</p>
-      <div class="actions">
-        {first && <a class="btn btn-primary" href={first.href}>从 {first.serial} 开始</a>}
-        <a class="btn btn-ghost" href="#tracks">三条路径</a>
+<Base title={SITE_NAME} description={description} path={home} current="home" level={1}>
+  <!-- Compact 2-Column Hero ("左文右动") with Interior 12%-15% Cyan/Peach Refraction Veil -->
+  <section class="kb-hero">
+    <div class="kb-container">
+      <div class="kb-hero-grid">
+        <div class="kb-hero-veil" aria-hidden="true"></div>
+        <span class="arch-crosshair -bottom-[5px] -left-[5px]" aria-hidden="true"></span>
+        <span class="arch-crosshair -bottom-[5px] -right-[5px]" aria-hidden="true"></span>
+
+        <div class="kb-hero-inner">
+          <div class="min-w-0 max-w-2xl">
+            <h1 class="kb-hero-title">
+              Knowledge <span class="kb-hero-serif">Base</span>
+            </h1>
+            <p
+              class="mt-3 text-base sm:text-lg text-[var(--ink-secondary)] max-w-[46ch] leading-relaxed"
+              data-zh="面向工程交付、AI 技术原理与机器学习算法的个人知识库。"
+              data-en="Personal engineering notes on FDE delivery, AI systems, and algorithms."
+            >
+              面向工程交付、AI 技术原理与机器学习算法的个人知识库。
+            </p>
+          </div>
+
+          {
+            firstLesson && (
+              <div class="shrink-0">
+                <HeroGlassCta client:load defaultHref={firstLesson.href} defaultSerial={firstLesson.serial} />
+              </div>
+            )
+          }
+        </div>
       </div>
-      <p class="hero-range">
-        {
-          tracks.map((track, index) => (
-            <>
-              {index > 0 && <span aria-hidden="true"> · </span>}
-              <a href={track.href}>{track.rangeLabel}</a>
-            </>
-          ))
-        }
-      </p>
     </div>
   </section>
 
-  <section class="section" id="tracks">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="kicker"><span>01</span>路径</p>
-        <h2>三条路径</h2>
-      </div>
-      <div class="track-grid">
-        {
-          tracks.map((track) => (
-            <a class="track-card" href={track.href}>
-              <span class="track-index">{track.index}</span>
-              <h3>{track.shortName}</h3>
-              <p class="track-foot">
-                <span>{track.count} 篇</span>
-                <span>{track.rangeLabel}</span>
+  <!-- 4 Staggered Editorial Magazine "Living Micro-Scene" Cards (First row visible above the fold at 1440px) -->
+  <section id="modules" class="kb-section">
+    <div class="kb-container">
+      <div class="kb-section-inner">
+        <span class="arch-crosshair -bottom-[5px] -left-[5px]" aria-hidden="true"></span>
+        <span class="arch-crosshair -bottom-[5px] -right-[5px]" aria-hidden="true"></span>
+
+        <h2 class="sr-only" data-zh="知识模块" data-en="Modules">知识模块</h2>
+
+        <div class="kb-magazine-grid">
+          <!-- Card 1: FDE 短课 (Primary focal wide slot, 5-node delivery orbit) -->
+          <a href={fdeTrack.href} class="kb-living-card kb-card-wide" data-prism-card>
+            <div>
+              <div class="flex items-baseline justify-between gap-4">
+                <h3
+                  class="text-xl font-semibold text-[var(--ink-primary)]"
+                  data-zh={fdeTrack.shortName}
+                  data-en={fdeTrack.nameEn}
+                >
+                  {fdeTrack.shortName}
+                </h3>
+                <span class="font-mono text-xs text-[var(--ink-muted)] tabular-nums shrink-0">
+                  {fdeTrack.count}
+                </span>
+              </div>
+              <p
+                class="mt-2 text-sm text-[var(--ink-secondary)] max-w-[48ch]"
+                data-zh={fdeTrack.promise}
+                data-en={fdeTrack.promiseEn}
+              >
+                {fdeTrack.promise}
               </p>
-            </a>
-          ))
-        }
+            </div>
+
+            <div class="kb-living-stage" aria-hidden="true">
+              <svg class="fde-orbit-svg" viewBox="0 0 456 108" fill="none" role="presentation">
+                <defs>
+                  <linearGradient id="orbit-prism-stroke" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="var(--prism-cyan)"></stop>
+                    <stop offset="52%" stop-color="var(--accent)"></stop>
+                    <stop offset="100%" stop-color="var(--prism-peach)"></stop>
+                  </linearGradient>
+                </defs>
+                <path class="fde-orbit-rail" d="M 36 44 C 110 22, 160 66, 228 44 C 296 22, 346 66, 420 44"></path>
+                <path class="fde-orbit-pulse" d="M 36 44 C 110 22, 160 66, 228 44 C 296 22, 346 66, 420 44"></path>
+                {
+                  fdeNodes.map((node) => (
+                    <g>
+                      <circle class:list={['fde-orbit-node', node.cls]} cx={node.cx} cy="44" r="6"></circle>
+                      <text class:list={['fde-orbit-label', node.cls]} x={node.cx} y="78" text-anchor="middle">
+                        {node.label}
+                      </text>
+                    </g>
+                  ))
+                }
+              </svg>
+            </div>
+
+            <div class="pt-3.5 border-t border-[var(--border-hairline)] flex items-center justify-between text-xs text-[var(--ink-muted)] tabular-nums">
+              <span data-zh={`${fdeTrack.count} 篇`} data-en={`${fdeTrack.count} lessons`}>{fdeTrack.count} 篇</span>
+              <span class="font-mono">{fdeTrack.rangeLabel}</span>
+            </div>
+          </a>
+
+          <!-- Card 2: AI 科普 (3D fan-out frosted term cards with real glossary terms) -->
+          <a href={aiTrack.href} class="kb-living-card kb-card-narrow" data-prism-card>
+            <div>
+              <div class="flex items-baseline justify-between gap-4">
+                <h3
+                  class="text-xl font-semibold text-[var(--ink-primary)]"
+                  data-zh={aiTrack.shortName}
+                  data-en={aiTrack.nameEn}
+                >
+                  {aiTrack.shortName}
+                </h3>
+                <span class="font-mono text-xs text-[var(--ink-muted)] tabular-nums shrink-0">
+                  {aiTrack.count}
+                </span>
+              </div>
+              <p
+                class="mt-2 text-sm text-[var(--ink-secondary)] max-w-[38ch]"
+                data-zh={aiTrack.promise}
+                data-en={aiTrack.promiseEn}
+              >
+                {aiTrack.promise}
+              </p>
+            </div>
+
+            <div class="kb-living-stage" aria-hidden="true">
+              <div class="glossary-fan-stage">
+                {
+                  fanTerms.map((term, idx) => (
+                    <div
+                      class:list={[
+                        'glossary-mini-card',
+                        idx === 0 && 'glossary-card-back',
+                        idx === 1 && 'glossary-card-mid',
+                        idx === 2 && 'glossary-card-front',
+                      ]}
+                    >
+                      <div class="font-mono text-xs text-[var(--accent)] tabular-nums">{term.serial}</div>
+                      <div class="mt-1 text-sm font-medium text-[var(--ink-primary)] truncate">
+                        {term.term ?? term.title}
+                      </div>
+                    </div>
+                  ))
+                }
+              </div>
+            </div>
+
+            <div class="pt-3.5 border-t border-[var(--border-hairline)] flex items-center justify-between text-xs text-[var(--ink-muted)] tabular-nums">
+              <span data-zh={`${aiTrack.count} 篇`} data-en={`${aiTrack.count} entries`}>{aiTrack.count} 篇</span>
+              <span class="font-mono">{aiTrack.rangeLabel}</span>
+            </div>
+          </a>
+
+          <!-- Card 3: AI 算法 (Self-drawing monochrome geometric decision tree) -->
+          <a href={algTrack.href} class="kb-living-card kb-card-narrow" data-prism-card>
+            <div>
+              <div class="flex items-baseline justify-between gap-4">
+                <h3
+                  class="text-xl font-semibold text-[var(--ink-primary)]"
+                  data-zh={algTrack.shortName}
+                  data-en={algTrack.nameEn}
+                >
+                  {algTrack.shortName}
+                </h3>
+                <span class="font-mono text-xs text-[var(--ink-muted)] tabular-nums shrink-0">
+                  {algTrack.count}
+                </span>
+              </div>
+              <p
+                class="mt-2 text-sm text-[var(--ink-secondary)] max-w-[38ch]"
+                data-zh={algTrack.promise}
+                data-en={algTrack.promiseEn}
+              >
+                {algTrack.promise}
+              </p>
+            </div>
+
+            <div class="kb-living-stage" aria-hidden="true">
+              <svg class="alg-tree-svg" viewBox="0 0 280 120" fill="none" role="presentation">
+                <defs>
+                  <linearGradient id="alg-prism-stroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="var(--prism-cyan)"></stop>
+                    <stop offset="65%" stop-color="var(--accent)"></stop>
+                    <stop offset="100%" stop-color="var(--prism-peach)"></stop>
+                  </linearGradient>
+                </defs>
+                <path class="alg-edge-base" d="M 140 18 L 76 58 M 140 18 L 204 58 M 76 58 L 42 100 M 76 58 L 110 100 M 204 58 L 170 100 M 204 58 L 238 100"></path>
+                <path class="alg-edge-opt" d="M 140 18 L 204 58 L 170 100"></path>
+                <circle class="alg-node alg-node-opt" cx="140" cy="18" r="6"></circle>
+                <circle class="alg-node" cx="76" cy="58" r="5"></circle>
+                <circle class="alg-node alg-node-opt" cx="204" cy="58" r="5.5"></circle>
+                <circle class="alg-node" cx="42" cy="100" r="4.5"></circle>
+                <circle class="alg-node" cx="110" cy="100" r="4.5"></circle>
+                <circle class="alg-node alg-node-leaf" cx="170" cy="100" r="5.5"></circle>
+                <circle class="alg-node" cx="238" cy="100" r="4.5"></circle>
+              </svg>
+            </div>
+
+            <div class="pt-3.5 border-t border-[var(--border-hairline)] flex items-center justify-between text-xs text-[var(--ink-muted)] tabular-nums">
+              <span data-zh={`${algTrack.count} 篇`} data-en={`${algTrack.count} lessons`}>{algTrack.count} 篇</span>
+              <span class="font-mono">{algTrack.rangeLabel}</span>
+            </div>
+          </a>
+
+          <!-- Card 4: 笔记 (Dual counter-parallax mini video frame + prompt code layer) -->
+          <a href={notesHref} class="kb-living-card kb-card-wide" data-prism-card data-parallax-card>
+            <div>
+              <div class="flex items-baseline justify-between gap-4">
+                <h3 class="text-xl font-semibold text-[var(--ink-primary)]" data-zh="笔记" data-en="Notes">笔记</h3>
+                <span class="font-mono text-xs text-[var(--ink-muted)] tabular-nums shrink-0">
+                  {videos.length + prompts.length + articles.length}
+                </span>
+              </div>
+              <p
+                class="mt-2 text-sm text-[var(--ink-secondary)] max-w-[48ch]"
+                data-zh="聚合延伸观看视频索引、可复用 Prompt 模板与课程阅读反思。"
+                data-en="Curated YouTube watching index, reusable prompt templates, and reading reflections."
+              >
+                聚合延伸观看视频索引、可复用 Prompt 模板与课程阅读反思。
+              </p>
+            </div>
+
+            <div class="kb-living-stage" aria-hidden="true">
+              <div class="notes-parallax-stage">
+                <div class="notes-plane-video" data-parallax-back>
+                  <div class="flex items-center justify-between gap-2">
+                    <span
+                      class="text-xs font-medium text-[var(--ink-secondary)] tabular-nums"
+                      data-zh={`${videos.length} 条视频`}
+                      data-en={`${videos.length} videos`}
+                    >
+                      {videos.length} 条视频
+                    </span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.75">
+                      <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                    </svg>
+                  </div>
+                  <div class="mt-2.5 h-1.5 w-full rounded-full bg-[var(--surface-subtle)] overflow-hidden">
+                    <div class="h-full w-2/5 bg-[var(--accent)]"></div>
+                  </div>
+                </div>
+
+                <div class="notes-plane-prompt" data-parallax-front>
+                  <div class="text-xs font-medium text-[var(--ink-primary)] truncate">
+                    {samplePrompt?.title ?? 'Prompt'}
+                  </div>
+                  <div class="mt-2 font-mono text-[0.72rem] text-[var(--ink-secondary)] flex flex-col gap-0.5 min-w-0">
+                    {sampleVars.map((v) => <span class="text-[var(--accent)] truncate">{v.token}</span>)}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-3.5 border-t border-[var(--border-hairline)] flex items-center justify-between text-xs text-[var(--ink-muted)] tabular-nums">
+              <span
+                data-zh={`${videos.length} 视频 / ${prompts.length} Prompt`}
+                data-en={`${videos.length} videos / ${prompts.length} prompts`}
+              >
+                {videos.length} 视频 / {prompts.length} Prompt
+              </span>
+              <span class="tabular-nums" data-zh={`${prompts.length} 个模板`} data-en={`${prompts.length} templates`}>
+                {prompts.length} 个模板
+              </span>
+            </div>
+          </a>
+        </div>
       </div>
     </div>
   </section>
-  <script>
-    import { bootHome } from '../scripts/home-motion'
-    bootHome()
-  </script>
+
+  <!-- Recent Updates: 5 Real Git Entries with Continuous Mercury Row Highlight -->
+  <section class="kb-section">
+    <div class="kb-container">
+      <div class="kb-section-inner">
+        <span class="arch-crosshair -bottom-[5px] -left-[5px]" aria-hidden="true"></span>
+        <span class="arch-crosshair -bottom-[5px] -right-[5px]" aria-hidden="true"></span>
+
+        <h2 class="kb-section-title" data-zh="最近更新" data-en="Recent updates">最近更新</h2>
+
+        <ul class="kb-recent-list" data-recent-list>
+          <div class="kb-recent-mercury" data-recent-mercury aria-hidden="true"></div>
+          {
+            recent.map((item) => (
+              <li>
+                <a href={item.href} class="kb-recent-row" data-recent-row>
+                  <span class="font-mono text-xs font-medium text-[var(--accent)] tabular-nums">{item.id}</span>
+                  <span class="text-sm sm:text-base font-medium text-[var(--ink-primary)] truncate">{item.title}</span>
+                  <span class="flex items-center gap-4 text-xs text-[var(--ink-muted)] tabular-nums shrink-0">
+                    <span>{item.moduleName}</span>
+                    <time datetime={item.updatedAt}>{item.updatedAt.slice(0, 10)}</time>
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full-Width Interactive Next Strip (Zero Fake Email Forms) -->
+  {
+    firstLesson && (
+      <a
+        href={firstLesson.href}
+        data-continue-cta
+        data-default-zh={`从 ${firstLesson.serial} 开始阅读`}
+        data-default-en={`Start reading ${firstLesson.serial}`}
+        class="kb-next-strip"
+      >
+        <div class="kb-container">
+          <div class="arch-frame py-10 sm:py-14 px-5 sm:px-10 flex items-center justify-between gap-6">
+            <div class="min-w-0">
+              <p class="text-sm text-[var(--ink-muted)]" data-zh="继续探索" data-en="Next">继续探索</p>
+              <p
+                class="mt-2 font-[var(--font-display)] text-2xl sm:text-3xl font-semibold text-[var(--ink-primary)] tracking-tight truncate"
+                data-cta-label
+              >
+                从 {firstLesson.serial} 开始阅读
+              </p>
+            </div>
+
+            <span class="kb-next-arrow-badge" aria-hidden="true">
+              <svg
+                class="kb-next-arrow-icon"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </span>
+          </div>
+        </div>
+      </a>
+    )
+  }
 </Base>

@@ -4,7 +4,7 @@ Study notes and hands-on projects from my preparation for Forward Deployed Engin
 
 [中文](README.md) | **English**
 
-[Projects](#labs) · [Notes](#sections) · [Related](#related)
+[Projects](#labs) · [Notes](#sections) · [Site](#site) · [Related](#related)
 
 Read online: [Knowledge Base](https://shuishui313.github.io/knowledge-base/)
 
@@ -28,6 +28,22 @@ Read online: [Knowledge Base](https://shuishui313.github.io/knowledge-base/)
 | Prompt templates | 8 reusable templates: code review, PRD, test cases and more | [prompt-templates](prompt-templates/README.en.md) |
 
 Note bodies are in Simplified Chinese.
+
+<a id="site"></a>
+
+## Site
+
+The public reading site lives in `site/` and builds static HTML with **Astro 5 + Tailwind CSS v4** (`base: '/knowledge-base'` for GitHub Pages subpath deployment). Its build-time loader reads `notes/` and `prompt-templates/` without modifying source files, supporting legacy frontmatter-free Markdown, YouTube related-watching links, and `{variable}` prompt placeholders.
+
+```bash
+cd site
+npm install
+npm run dev      # Local dev server: http://localhost:4321/knowledge-base/
+npm run build    # Build static output into site/dist and run verification
+npm run preview  # Preview the built site locally
+```
+
+Site design and engineering specs: [design.md](design.md) (in Chinese), [GEMINI.md](GEMINI.md) (in Chinese), and [HANDOFF.md](HANDOFF.md) (in Chinese).
 
 <a id="related"></a>
 

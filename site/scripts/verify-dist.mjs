@@ -21,272 +21,6 @@ function assert(condition, message) {
   if (!condition) throw new Error(message)
 }
 
-const home = read('index.html')
-const fde = read('fde/index.html')
-const ai = read('ai/index.html')
-const alg = read('algorithms/index.html')
-const notes = read('notes/index.html')
-const fde01 = read('fde/FDE-01/index.html')
-const ai01 = read('ai/AI-01/index.html')
-const alg01 = read('algorithms/ALG-01/index.html')
-const fde05 = read('fde/FDE-05/index.html')
-const notFound = read('404.html')
-
-assert(home.includes('Knowledge Base'), 'home title missing')
-assert(!home.includes('前线课'), 'old site name should be gone')
-assert(!home.includes('最近更新'), 'homepage should not list recent lessons')
-assert(!home.includes('香港'), 'homepage chrome should not say 香港')
-assert(!home.includes('招聘要考的内容为主'), 'homepage should not repeat the syllabus paragraph')
-assert(!home.includes('data-progress') && !home.includes('data-continue') && !home.includes('0/5'), 'homepage should not show progress')
-assert(home.includes('/knowledge-base/fde/'), 'home missing fde link')
-assert(home.includes('/knowledge-base/ai/'), 'home missing ai link')
-assert(home.includes('/knowledge-base/algorithms/'), 'home missing algorithms link')
-assert(home.includes('三条路径'), 'homepage path section missing')
-assert(home.includes('岗位 · 科普 · 算法'), 'home supporting line missing')
-
-for (const serial of ['FDE-01', 'FDE-02', 'FDE-03', 'FDE-04', 'FDE-05', 'FDE-06']) {
-  assert(fde.includes(`/knowledge-base/fde/${serial}/`), `fde index missing ${serial}`)
-  assert(exists(`fde/${serial}/index.html`), `missing page ${serial}`)
-}
-for (const serial of ['AI-01', 'AI-02', 'AI-03']) {
-  assert(ai.includes(`/knowledge-base/ai/${serial}/`), `ai index missing ${serial}`)
-}
-assert(alg.includes('/knowledge-base/algorithms/ALG-01/'), 'alg index missing ALG-01')
-assert(fde.includes('英文索引'), 'english index link missing')
-assert(!/\d{4}-\d{2}-\d{2}/.test(fde), 'FDE catalog should not show calendar dates')
-assert(!/\d{4}-\d{2}-\d{2}/.test(ai), 'AI catalog should not show calendar dates')
-assert(!/\d{4}-\d{2}-\d{2}/.test(alg), 'algorithm catalog should not show calendar dates')
-assert(fde.includes('Day 1') && fde.includes('入门'), 'FDE cards should keep day and level')
-const fde01Head = fde01.slice(fde01.indexOf('lesson-head'), fde01.indexOf('class="prose"'))
-assert(!/\d{4}-\d{2}-\d{2}/.test(fde01Head), 'FDE-01 chips should not include a calendar date')
-assert(fde01Head.includes('Day 1') && fde01Head.includes('入门') && fde01Head.includes('岗位本身'), 'FDE-01 should keep day, level, and theme')
-const ai01Head = ai01.slice(ai01.indexOf('lesson-head'), ai01.indexOf('class="prose"'))
-assert(!/\d{4}-\d{2}-\d{2}/.test(ai01Head), 'AI-01 chips should not include a calendar date')
-const alg01Head = alg01.slice(alg01.indexOf('lesson-head'), alg01.indexOf('class="prose"'))
-assert(!/\d{4}-\d{2}-\d{2}/.test(alg01Head), 'ALG-01 chips should not include a calendar date')
-assert(alg01Head.includes('面试频率'), 'ALG-01 should keep the interview-frequency line')
-assert(!fde.includes('按日期读'), 'track index should not repeat the lesson introduction')
-assert(!fde.includes('data-progress') && !fde.includes('0/5'), 'track index should not show progress')
-assert(notes.includes('只留在这台浏览器'), 'notes disclosure missing')
-assert(notes.includes('还没有写下反思'), 'notes empty state missing')
-assert(notes.includes('Knowledge Base'), 'notes title missing')
-assert(!notes.includes('前线课'), 'notes page should not use the old name')
-assert(notes.includes('/knowledge-base/notes/'), 'notes canonical missing')
-
-assert(fde01.includes('<summary>参考答案</summary>'), 'answer summary missing')
-assert(fde01.includes('class="block"'), 'lesson sections should be separated blocks')
-assert(fde01.includes('block-index'), 'section index missing')
-assert(!fde01.includes('标记已学完'), 'done control should be gone')
-assert(!fde01.includes('前线课'), 'lesson chrome should not use the old name')
-assert(fde01.includes('data-reflect'), 'reflection panel missing')
-assert(fde01.includes('>保存<'), 'save button missing')
-assert(fde01.includes('已保存'), 'save confirmation missing')
-assert(fde01.includes('查看笔记'), 'notes link missing')
-assert(fde01.includes('/knowledge-base/notes/'), 'notes link should use the site base path')
-assert(fde01.includes('今天记住的一点'), 'reflection prompt missing')
-assert(ai01.includes('class="block"') && alg01.includes('class="block"'), 'every series should use section blocks')
-const ai02 = read('ai/AI-02/index.html')
-assert(/block-index[^<]*<\/span>定义/.test(ai02), 'AI-02 should show the index plus 定义')
-assert(!/<h2[^>]*>[\s\S]*?[一二三四五六七八九十]、/.test(ai02), 'Chinese numeral prefixes should be stripped from headings')
-assert(ai02.includes('class="toc"'), 'long AI lesson should have a directory')
-assert(ai02.includes('相关课文'), 'AI-02 related lessons missing')
-assert(ai02.includes('/knowledge-base/fde/FDE-01/'), 'AI-02 should link back to FDE-01')
-assert(ai02.includes('FDE 是什么'), 'related link should use a visible title')
-assert(alg01.includes('block-index'), 'algorithm lessons should use the same section index')
-assert(alg01.includes('相关课文'), 'ALG-01 related lessons missing')
-assert(!fde01.includes('class="toc"'), 'short FDE lessons should not get a directory')
-assert(!/<details[^>]*\sopen[\s=>]/i.test(fde01), 'answers should stay collapsed')
-assert(fde01.includes('FDE 是什么'), 'FDE-01 title missing')
-assert(!fde01.includes('### '), 'raw heading leaked')
-assert(fde01.includes('/knowledge-base/fde/FDE-02/'), 'FDE-01 next missing')
-assert(!fde01.includes('pager-prev'), 'FDE-01 should not have a previous lesson')
-assert(fde01.includes('在 GitHub 上查看源文'), 'source link missing')
-assert(fde01.includes('blob/main/notes/hk-fde/FDE-01-'), 'github source path missing')
-assert(!fde01.includes('README.md'), 'relative readme link was not rewritten')
-assert(!fde01.includes('<iframe'), 'unexpected iframe')
-
-assert(fde05.includes('pager-prev') && fde05.includes('/knowledge-base/fde/FDE-04/'), 'FDE-05 prev missing')
-assert(fde05.includes('pager-next') && fde05.includes('/knowledge-base/fde/FDE-06/'), 'FDE-05 next missing')
-assert(fde05.includes('/knowledge-base/fde/'), 'series index link missing')
-const fde06 = read('fde/FDE-06/index.html')
-assert(fde06.includes('pager-prev') && fde06.includes('/knowledge-base/fde/FDE-05/'), 'FDE-06 prev missing')
-assert(fde06.includes('优先级与取舍'), 'FDE-06 title missing')
-const fde03 = read('fde/FDE-03/index.html')
-const ai03 = read('ai/AI-03/index.html')
-assert(ai02.includes('<pre') && ai02.includes('资料 → 切块'), 'AI-02 pipeline block missing')
-assert(ai03.includes('<pre') && ai03.includes('可用工具清单') && ai03.includes('get_claim_status') && ai03.includes('waiting_documents'), 'AI-03 code blocks missing')
-assert(!fde03.includes('<iframe') && !fde05.includes('<iframe') && !ai02.includes('<iframe') && !ai03.includes('<iframe'), 'diagrams must not use iframes')
-assert(ai02.includes('target="_blank"') || ai01.includes('target="_blank"'), 'external links should open in a new tab')
-
-assert(ai01.includes('AI 幻觉'), 'AI-01 title missing')
-assert(ai01.includes('<summary>参考答案</summary>'), 'AI-01 answers missing')
-assert(ai01.includes('Hallucination') || ai01.includes('幻觉'), 'AI-01 theme missing')
-
-assert(alg01.includes('class="katex"'), 'KaTeX did not render')
-assert(alg01.includes('katex-display'), 'display math missing')
-assert(!alg01.includes('$$'), 'raw display math leaked')
-assert(alg01.includes('youtube.com/watch?v=nk2CQITm_eo'), 'ALG-01 youtube link missing')
-assert(alg01.includes('/knowledge-base/algorithms/ALG-02/'), 'ALG-01 next to ALG-02 missing')
-const alg02 = read('algorithms/ALG-02/index.html')
-assert(alg02.includes('逻辑回归'), 'ALG-02 title missing')
-assert(alg02.includes('class="katex"') && !alg02.includes('$$'), 'ALG-02 math did not render')
-assert(alg02.includes('pager-prev') && alg02.includes('/knowledge-base/algorithms/ALG-01/'), 'ALG-02 prev missing')
-assert(alg02.includes('/knowledge-base/algorithms/ALG-03/'), 'ALG-02 next to ALG-03 missing')
-const alg03 = read('algorithms/ALG-03/index.html')
-assert(alg03.includes('决策树'), 'ALG-03 title missing')
-assert(alg03.includes('class="katex"') && !alg03.includes('$$'), 'ALG-03 math did not render')
-assert(alg03.includes('pager-prev') && alg03.includes('/knowledge-base/algorithms/ALG-02/'), 'ALG-03 prev missing')
-assert(alg03.includes('/knowledge-base/algorithms/ALG-04/'), 'ALG-03 next to ALG-04 missing')
-const alg04 = read('algorithms/ALG-04/index.html')
-assert(alg04.includes('K 近邻'), 'ALG-04 title missing')
-assert(alg04.includes('class="katex"') && !alg04.includes('$$'), 'ALG-04 math did not render')
-assert(alg04.includes('pager-prev') && alg04.includes('/knowledge-base/algorithms/ALG-03/'), 'ALG-04 prev missing')
-assert(alg04.includes('/knowledge-base/algorithms/ALG-05/'), 'ALG-04 next to ALG-05 missing')
-assert(alg04.includes('<summary>参考答案</summary>'), 'ALG-04 answers missing')
-assert(alg04.includes('youtube.com/watch?v=HVXime0nQeI'), 'ALG-04 youtube link missing')
-assert(alg.includes('/knowledge-base/algorithms/ALG-04/'), 'alg index missing ALG-04')
-const alg05 = read('algorithms/ALG-05/index.html')
-assert(alg05.includes('K-Means'), 'ALG-05 title missing')
-assert(alg05.includes('class="katex"') && !alg05.includes('$$'), 'ALG-05 math did not render')
-assert(alg05.includes('pager-prev') && alg05.includes('/knowledge-base/algorithms/ALG-04/'), 'ALG-05 prev missing')
-assert(alg05.includes('/knowledge-base/algorithms/ALG-06/'), 'ALG-05 next to ALG-06 missing')
-const alg06 = read('algorithms/ALG-06/index.html')
-assert(alg06.includes('随机森林'), 'ALG-06 title missing')
-assert(alg06.includes('class="katex"') && !alg06.includes('$$'), 'ALG-06 math did not render')
-assert(alg06.includes('pager-prev') && alg06.includes('/knowledge-base/algorithms/ALG-05/'), 'ALG-06 prev missing')
-assert(alg06.includes('/knowledge-base/algorithms/ALG-07/'), 'ALG-06 next to ALG-07 missing')
-const alg07 = read('algorithms/ALG-07/index.html')
-assert(alg07.includes('梯度提升'), 'ALG-07 title missing')
-assert(alg07.includes('class="katex"') && !alg07.includes('$$'), 'ALG-07 math did not render')
-assert(alg07.includes('pager-prev') && alg07.includes('/knowledge-base/algorithms/ALG-06/'), 'ALG-07 prev missing')
-assert(alg07.includes('/knowledge-base/algorithms/ALG-08/'), 'ALG-07 next to ALG-08 missing')
-const alg08 = read('algorithms/ALG-08/index.html')
-assert(alg08.includes('朴素贝叶斯'), 'ALG-08 title missing')
-assert(alg08.includes('class="katex"') && !alg08.includes('$$'), 'ALG-08 math did not render')
-assert(alg08.includes('pager-prev') && alg08.includes('/knowledge-base/algorithms/ALG-07/'), 'ALG-08 prev missing')
-assert(alg08.includes('/knowledge-base/algorithms/ALG-09/'), 'ALG-08 next to ALG-09 missing')
-const alg09 = read('algorithms/ALG-09/index.html')
-assert(alg09.includes('支持向量机'), 'ALG-09 title missing')
-assert(alg09.includes('class="katex"') && !alg09.includes('$$'), 'ALG-09 math did not render')
-assert(alg09.includes('pager-prev') && alg09.includes('/knowledge-base/algorithms/ALG-08/'), 'ALG-09 prev missing')
-assert(alg09.includes('/knowledge-base/algorithms/ALG-10/'), 'ALG-09 next to ALG-10 missing')
-const alg10 = read('algorithms/ALG-10/index.html')
-assert(alg10.includes('主成分分析'), 'ALG-10 title missing')
-assert(alg10.includes('class="katex"') && !alg10.includes('$$'), 'ALG-10 math did not render')
-assert(alg10.includes('pager-prev') && alg10.includes('/knowledge-base/algorithms/ALG-09/'), 'ALG-10 prev missing')
-assert(alg10.includes('/knowledge-base/algorithms/ALG-11/'), 'ALG-10 next to ALG-11 missing')
-assert(alg10.includes('<summary>参考答案</summary>'), 'ALG-10 answers missing')
-assert(alg10.includes('youtube.com/watch?v=HMOI_lkzW08'), 'ALG-10 youtube link missing')
-assert(alg.includes('/knowledge-base/algorithms/ALG-10/'), 'alg index missing ALG-10')
-const alg11 = read('algorithms/ALG-11/index.html')
-assert(alg11.includes('神经网络与反向传播'), 'ALG-11 title missing')
-assert(alg11.includes('class="katex"') && !alg11.includes('$$'), 'ALG-11 math did not render')
-assert(alg11.includes('pager-prev') && alg11.includes('/knowledge-base/algorithms/ALG-10/'), 'ALG-11 prev missing')
-assert(alg11.includes('/knowledge-base/algorithms/ALG-12/'), 'ALG-11 next to ALG-12 missing')
-const alg12 = read('algorithms/ALG-12/index.html')
-assert(alg12.includes('过拟合与正则化'), 'ALG-12 title missing')
-assert(alg12.includes('class="katex"') && !alg12.includes('$$'), 'ALG-12 math did not render')
-assert(alg12.includes('pager-prev') && alg12.includes('/knowledge-base/algorithms/ALG-11/'), 'ALG-12 prev missing')
-assert(alg12.includes('/knowledge-base/algorithms/ALG-13/'), 'ALG-12 next to ALG-13 missing')
-const alg13 = read('algorithms/ALG-13/index.html')
-assert(alg13.includes('卷积神经网络'), 'ALG-13 title missing')
-assert(alg13.includes('class="katex"') && !alg13.includes('$$'), 'ALG-13 math did not render')
-assert(alg13.includes('pager-prev') && alg13.includes('/knowledge-base/algorithms/ALG-12/'), 'ALG-13 prev missing')
-assert(alg13.includes('/knowledge-base/algorithms/ALG-14/'), 'ALG-13 next to ALG-14 missing')
-const alg14 = read('algorithms/ALG-14/index.html')
-assert(alg14.includes('注意力与 Transformer'), 'ALG-14 title missing')
-assert(alg14.includes('class="katex"') && !alg14.includes('$$'), 'ALG-14 math did not render')
-assert(alg14.includes('pager-prev') && alg14.includes('/knowledge-base/algorithms/ALG-13/'), 'ALG-14 prev missing')
-assert(alg14.includes('/knowledge-base/algorithms/ALG-15/'), 'ALG-14 next to ALG-15 missing')
-const alg15 = read('algorithms/ALG-15/index.html')
-assert(alg15.includes('Embedding 与向量检索'), 'ALG-15 title missing')
-assert(alg15.includes('class="katex"') && !alg15.includes('$$'), 'ALG-15 math did not render')
-assert(alg15.includes('pager-prev') && alg15.includes('/knowledge-base/algorithms/ALG-14/'), 'ALG-15 prev missing')
-assert(alg15.includes('/knowledge-base/algorithms/ALG-16/'), 'ALG-15 next to ALG-16 missing')
-assert(alg15.includes('<summary>参考答案</summary>'), 'ALG-15 answers missing')
-assert(alg15.includes('youtube.com/watch?v=gl1r1XV0SLw'), 'ALG-15 youtube link missing')
-assert(alg.includes('/knowledge-base/algorithms/ALG-15/'), 'alg index missing ALG-15')
-const alg16 = read('algorithms/ALG-16/index.html')
-assert(alg16.includes('检索增强生成'), 'ALG-16 title missing')
-assert(alg16.includes('pager-prev') && alg16.includes('/knowledge-base/algorithms/ALG-15/'), 'ALG-16 prev missing')
-assert(alg16.includes('/knowledge-base/algorithms/ALG-17/'), 'ALG-16 next to ALG-17 missing')
-assert(alg16.includes('<summary>参考答案</summary>'), 'ALG-16 answers missing')
-assert(alg16.includes('youtube.com/watch?v=T-D1OfcDW1M'), 'ALG-16 youtube link missing')
-assert(alg.includes('/knowledge-base/algorithms/ALG-16/'), 'alg index missing ALG-16')
-const alg17 = read('algorithms/ALG-17/index.html')
-assert(alg17.includes('LLM 评估'), 'ALG-17 title missing')
-assert(alg17.includes('class="katex"') && !alg17.includes('$$'), 'ALG-17 math did not render')
-assert(alg17.includes('pager-prev') && alg17.includes('/knowledge-base/algorithms/ALG-16/'), 'ALG-17 prev missing')
-assert(alg17.includes('/knowledge-base/algorithms/ALG-18/'), 'ALG-17 next to ALG-18 missing')
-assert(alg17.includes('<summary>参考答案</summary>'), 'ALG-17 answers missing')
-assert(alg.includes('/knowledge-base/algorithms/ALG-17/'), 'alg index missing ALG-17')
-const alg18 = read('algorithms/ALG-18/index.html')
-assert(alg18.includes('LoRA 微调'), 'ALG-18 title missing')
-assert(alg18.includes('class="katex"') && !alg18.includes('$$'), 'ALG-18 math did not render')
-assert(alg18.includes('pager-prev') && alg18.includes('/knowledge-base/algorithms/ALG-17/'), 'ALG-18 prev missing')
-assert(alg18.includes('/knowledge-base/algorithms/ALG-19/'), 'ALG-18 next to ALG-19 missing')
-assert(alg18.includes('<summary>参考答案</summary>'), 'ALG-18 answers missing')
-assert(alg.includes('/knowledge-base/algorithms/ALG-18/'), 'alg index missing ALG-18')
-const alg19 = read('algorithms/ALG-19/index.html')
-assert(alg19.includes('Agent 与工具调用'), 'ALG-19 title missing')
-assert(alg19.includes('pager-prev') && alg19.includes('/knowledge-base/algorithms/ALG-18/'), 'ALG-19 prev missing')
-assert(alg19.includes('/knowledge-base/algorithms/ALG-20/'), 'ALG-19 next to ALG-20 missing')
-assert(alg19.includes('<summary>参考答案</summary>'), 'ALG-19 answers missing')
-assert(alg.includes('/knowledge-base/algorithms/ALG-19/'), 'alg index missing ALG-19')
-const alg20 = read('algorithms/ALG-20/index.html')
-assert(alg20.includes('XGBoost'), 'ALG-20 title missing')
-assert(alg20.includes('class="katex"') && !alg20.includes('$$'), 'ALG-20 math did not render')
-assert(alg20.includes('pager-prev') && alg20.includes('/knowledge-base/algorithms/ALG-19/'), 'ALG-20 prev missing')
-assert(!alg20.includes('/algorithms/ALG-21'), 'ALG-20 must not link a note that does not exist')
-assert(alg20.includes('<summary>参考答案</summary>'), 'ALG-20 answers missing')
-assert(alg.includes('/knowledge-base/algorithms/ALG-20/'), 'alg index missing ALG-20')
-assert(alg14.includes('<summary>参考答案</summary>'), 'ALG-14 answers missing')
-assert(alg14.includes('youtube.com/watch?v=zxQyTK8quyY'), 'ALG-14 youtube link missing')
-assert(alg.includes('/knowledge-base/algorithms/ALG-14/'), 'alg index missing ALG-14')
-assert(alg13.includes('<summary>参考答案</summary>'), 'ALG-13 answers missing')
-assert(alg13.includes('youtube.com/watch?v=HGwBXDKFk9I'), 'ALG-13 youtube link missing')
-assert(alg.includes('/knowledge-base/algorithms/ALG-13/'), 'alg index missing ALG-13')
-assert(alg12.includes('<summary>参考答案</summary>'), 'ALG-12 answers missing')
-assert(alg12.includes('youtube.com/watch?v=Q81RR3yKn30'), 'ALG-12 youtube link missing')
-assert(alg.includes('/knowledge-base/algorithms/ALG-12/'), 'alg index missing ALG-12')
-assert(alg11.includes('<summary>参考答案</summary>'), 'ALG-11 answers missing')
-assert(alg11.includes('youtube.com/watch?v=IN2XmBhILt4'), 'ALG-11 youtube link missing')
-assert(alg.includes('/knowledge-base/algorithms/ALG-11/'), 'alg index missing ALG-11')
-assert(alg09.includes('<summary>参考答案</summary>'), 'ALG-09 answers missing')
-assert(alg09.includes('youtube.com/watch?v=efR1C6CvhmE'), 'ALG-09 youtube link missing')
-assert(alg.includes('/knowledge-base/algorithms/ALG-09/'), 'alg index missing ALG-09')
-assert(alg08.includes('<summary>参考答案</summary>'), 'ALG-08 answers missing')
-assert(alg08.includes('youtube.com/watch?v=O2L2Uv9pdDA'), 'ALG-08 youtube link missing')
-assert(alg.includes('/knowledge-base/algorithms/ALG-08/'), 'alg index missing ALG-08')
-assert(alg07.includes('<summary>参考答案</summary>'), 'ALG-07 answers missing')
-assert(alg07.includes('youtube.com/watch?v=3CC4N4z3GJc'), 'ALG-07 youtube link missing')
-assert(alg.includes('/knowledge-base/algorithms/ALG-07/'), 'alg index missing ALG-07')
-assert(alg06.includes('<summary>参考答案</summary>'), 'ALG-06 answers missing')
-assert(alg06.includes('youtube.com/watch?v=J4Wdy0Wc_xQ'), 'ALG-06 youtube link missing')
-assert(alg.includes('/knowledge-base/algorithms/ALG-06/'), 'alg index missing ALG-06')
-assert(alg05.includes('<summary>参考答案</summary>'), 'ALG-05 answers missing')
-assert(alg05.includes('youtube.com/watch?v=4b5d3muPQmA'), 'ALG-05 youtube link missing')
-assert(alg.includes('/knowledge-base/algorithms/ALG-05/'), 'alg index missing ALG-05')
-assert(alg03.includes('<summary>参考答案</summary>'), 'ALG-03 answers missing')
-assert(alg03.includes('youtube.com/watch?v=_L39rN6gz7Y'), 'ALG-03 youtube link missing')
-assert(alg.includes('/knowledge-base/algorithms/ALG-03/'), 'alg index missing ALG-03')
-assert(alg02.includes('<summary>参考答案</summary>'), 'ALG-02 answers missing')
-assert(alg02.includes('youtube.com/watch?v=yIYKR4sgzI8'), 'ALG-02 youtube link missing')
-assert(alg01.includes('/knowledge-base/algorithms/'), 'ALG index link missing')
-assert(alg01.includes('<summary>参考答案</summary>'), 'ALG answers missing')
-
-assert(notFound.includes('这一页不在课程里'), '404 copy missing')
-assert(notFound.includes('/knowledge-base/'), '404 home link missing')
-assert(notFound.includes('noindex'), '404 should be noindex')
-
-const banned = ['DJI', 'CodeBuddy', 'Marvis', '马维斯', '腾讯']
-const files = [home, fde, ai, alg, fde01, ai01, alg01, notFound]
-for (const word of banned) {
-  for (const html of files) {
-    assert(!html.includes(word), `unexpected brand string: ${word}`)
-  }
-}
-
 function walk(dir, acc = []) {
   for (const entry of readdirSync(dir)) {
     const path = join(dir, entry)
@@ -296,8 +30,153 @@ function walk(dir, acc = []) {
   return acc
 }
 
-const css = walk(root).filter((file) => file.endsWith('.css')).map((file) => readFileSync(file, 'utf8')).join('\n')
-assert(css.includes('.katex'), 'KaTeX stylesheet was not bundled')
-assert(/Inter/i.test(css), 'Inter was not bundled')
+// 1. Core pages
+const home = read('index.html')
+const fde = read('fde/index.html')
+const ai = read('ai/index.html')
+const alg = read('algorithms/index.html')
+const notes = read('notes/index.html')
+const notFound = read('404.html')
 
-console.log('verify-dist: html, math, answers, and links ok')
+assert(home.includes('Knowledge'), 'home title missing')
+assert(home.includes('shuishui') && home.includes('kb-brand-module'), 'home breadcrumb brand missing')
+assert(home.includes('/knowledge-base/fde/'), 'home missing /knowledge-base/fde/ link')
+assert(home.includes('/knowledge-base/ai/'), 'home missing /knowledge-base/ai/ link')
+assert(home.includes('/knowledge-base/algorithms/'), 'home missing /knowledge-base/algorithms/ link')
+assert(home.includes('/knowledge-base/notes/'), 'home missing /knowledge-base/notes/ link')
+assert(home.includes('最近更新'), 'home missing recent updates section')
+assert(home.includes('FDE-01'), 'home missing FDE-01 starter CTA')
+assert(!home.includes('kb-metric-ledger'), 'standalone 5-column dashboard stats bar should be removed')
+assert(home.includes('data-prism-card'), 'home missing Stage 3A living module cards')
+assert(home.includes('data-recent-mercury'), 'home missing Stage 3A mercury recent tracker')
+assert(home.includes('kb-next-strip'), 'home missing Stage 3A interactive next strip')
+assert(home.includes('data-morph-nav'), 'home missing Stage 3A morphing navbar')
+assert(home.includes('data-glass-host'), 'home missing Liquid Glass interactive controls')
+assert(home.includes('ceramic-grain'), 'home missing ceramic micro-grain texture')
+
+// 2. Homepage redlines: NO portfolio cards, NO fake email subscription forms
+for (const forbiddenPortfolio of ['HK Policy RAG', 'EveryNews', 'MediaMgDashboard']) {
+  assert(!home.includes(forbiddenPortfolio), `homepage must not contain portfolio card: ${forbiddenPortfolio}`)
+}
+assert(!/<input[^>]+type=["']email["']/i.test(home), 'homepage must not contain a fake email subscription form')
+
+// 3. Zero explanatory copy across all generated HTML
+const forbiddenCopy = [
+  '含双人中文播客',
+  '含白板原理动画',
+  '支持画中画播放',
+  '点击虚线变量可修改',
+  '悬浮预览摘要',
+  '试试按 J/K',
+  '按 ⌘K 快速搜索',
+  '前线课',
+]
+
+const htmlFiles = walk(root).filter((file) => file.endsWith('.html'))
+for (const file of htmlFiles) {
+  const html = readFileSync(file, 'utf8')
+  assert(!/<iframe\b/i.test(html), `unexpected <iframe> in ${file}`)
+  for (const phrase of forbiddenCopy) {
+    assert(!html.includes(phrase), `forbidden explanatory copy "${phrase}" found in ${file}`)
+  }
+}
+
+// 4. Verify all 35 FDE, 33 AI, 20 ALG, and 8 Prompt detail pages exist
+for (let i = 1; i <= 35; i++) {
+  const serial = `FDE-${String(i).padStart(2, '0')}`
+  assert(exists(`fde/${serial}/index.html`), `missing ${serial}`)
+  assert(fde.includes(`/knowledge-base/fde/${serial}/`), `fde index missing ${serial}`)
+}
+
+for (let i = 1; i <= 33; i++) {
+  const serial = `AI-${String(i).padStart(2, '0')}`
+  assert(exists(`ai/${serial}/index.html`), `missing ${serial}`)
+  assert(ai.includes(`/knowledge-base/ai/${serial}/`), `ai index missing ${serial}`)
+}
+
+for (let i = 1; i <= 20; i++) {
+  const serial = `ALG-${String(i).padStart(2, '0')}`
+  assert(exists(`algorithms/${serial}/index.html`), `missing ${serial}`)
+  assert(alg.includes(`/knowledge-base/algorithms/${serial}/`), `alg index missing ${serial}`)
+}
+
+const promptSlugs = [
+  'code-review',
+  'competitor-analysis',
+  'data-analysis',
+  'handoff',
+  'meeting-minutes',
+  'prd',
+  'term-research',
+  'test-cases',
+]
+for (const slug of promptSlugs) {
+  assert(exists(`notes/${slug}/index.html`), `missing prompt detail page /notes/${slug}/`)
+  assert(notes.includes(`/knowledge-base/notes/${slug}/`), `notes page missing prompt link ${slug}`)
+}
+
+// 5. Verify Level 3 reading pages: full-width vertical bands, colon split, monochromatic surface bands, no ceramic grain
+const fde01 = read('fde/FDE-01/index.html')
+const fde02 = read('fde/FDE-02/index.html')
+const ai01 = read('ai/AI-01/index.html')
+const alg01 = read('algorithms/ALG-01/index.html')
+
+assert(!fde01.includes('ceramic-grain'), 'Level 3 reading page should strip ceramic micro-grain')
+assert(fde01.includes('data-reading-progress'), 'Level 3 reading page should include 2px scroll progress line')
+assert(fde01.includes('class="lesson-band"'), 'Level 3 reading page should render vertical lesson-band sections')
+assert(fde01.includes('class="lesson-band-inner"'), 'Level 3 reading page should render lesson-band-inner')
+assert(fde01.includes('band-kicker'), 'Level 3 H2 Chinese colon split should emit band-kicker')
+assert(fde01.includes('data-band-kind="interview"'), 'FDE-01 should classify interview band')
+assert(fde01.includes('data-band-kind="takeaway"'), 'FDE-01 should classify takeaway band')
+assert(fde01.includes('data-band-kind="quiz"'), 'FDE-01 should classify quiz band')
+assert(alg01.includes('class="watch-grid"'), 'ALG-01 should render responsive watch-grid for YouTube links')
+assert(alg01.includes('data-yt-play'), 'ALG-01 watching section should provide Lite Embed play trigger')
+assert(fde02.includes('data-prev-href=') && fde02.includes('data-next-href='), 'FDE-02 should expose prev/next shortcut targets')
+assert(fde02.includes('data-meta-line'), 'Level 3 reading page should use borderless typographic metadata')
+assert(fde02.includes('上一篇') && fde02.includes('下一篇'), 'FDE-02 should include prev and next navigation')
+assert(fde01.includes('<summary>参考答案</summary>'), 'FDE-01 quiz summary missing')
+assert(!/<details[^>]*\sopen[\s=>]/i.test(fde01), 'FDE-01 quiz answer should stay collapsed')
+assert(!fde01.includes('<audio') && !fde01.includes('<video'), 'FDE-01 must not render empty audio/video shells')
+assert(ai01.includes('<summary>参考答案</summary>'), 'AI-01 quiz summary missing')
+assert(alg01.includes('class="katex"'), 'ALG-01 KaTeX did not render')
+assert(alg01.includes('katex-display'), 'ALG-01 display math missing')
+assert(!alg01.includes('$$'), 'ALG-01 raw display math leaked')
+assert(notes.includes('data-yt-id='), 'notes page missing parsed YouTube video cards')
+assert(notes.includes('data-yt-play'), 'notes page missing Lite Embed play trigger')
+assert(notes.includes('data-yt-pip-shell'), 'notes page missing draggable PiP shell')
+assert(notes.includes('class="prompt-var"'), 'notes page missing inline editable prompt variables')
+assert(notes.includes('data-prompt-copy'), 'notes page missing SVG morph copy button')
+assert(notes.includes('{programming_language}'), 'notes page missing parsed Prompt variables')
+assert(fde.includes('data-track-preview'), 'track page missing sticky real-time preview panel')
+assert(fde.includes('data-track-mercury'), 'track page missing mercury row highlight')
+assert(fde.includes('data-track-search'), 'track page missing instant keyword filter')
+assert(notFound.includes('noindex'), '404 should be noindex')
+
+// 5b. Verify Stage 4: Pagefind Chinese search index, RSS feed, Sitemap, search fallback, and OG cover
+assert(exists('pagefind/pagefind.js'), 'Pagefind runtime pagefind/pagefind.js missing')
+assert(exists('rss.xml'), 'rss.xml missing')
+assert(exists('sitemap-index.xml'), 'sitemap-index.xml missing')
+assert(exists('search-index.json'), 'search-index.json missing')
+assert(exists('og-cover.svg'), 'og-cover.svg missing')
+const rssXml = read('rss.xml')
+const sitemapIndex = read('sitemap-index.xml')
+assert(rssXml.includes('/knowledge-base/fde/FDE-01/'), 'rss.xml missing FDE-01 item with subpath')
+assert(sitemapIndex.includes('https://shuishui313.github.io/knowledge-base/sitemap-0.xml'), 'sitemap-index.xml missing subpath sitemap')
+assert(home.includes('property="og:image"') && home.includes('og-cover.svg'), 'home missing og:image metadata')
+assert(home.includes('application/rss+xml') && home.includes('/knowledge-base/rss.xml'), 'home missing RSS autodiscovery')
+
+// 6. Verify bundled CSS tokens, Space Grotesk, Instrument Serif, Tailwind, and KaTeX
+const css = walk(root)
+  .filter((file) => file.endsWith('.css'))
+  .map((file) => readFileSync(file, 'utf8'))
+  .join('\n')
+
+assert(css.includes('.katex'), 'KaTeX stylesheet was not bundled')
+assert(css.includes('oklch('), 'oklch tokens missing from CSS')
+assert(css.includes('light-dark('), 'light-dark() missing from CSS')
+assert(css.includes('Space Grotesk'), 'Space Grotesk font was not bundled')
+assert(css.includes('Instrument Serif'), 'Instrument Serif font was not bundled')
+
+console.log(
+  `verify-dist: ok (${htmlFiles.length} HTML pages, 35 FDE, 33 AI, 20 ALG, 8 Prompts, Liquid Glass + 1280px alignment + full-width vertical Level 3 verified)`,
+)

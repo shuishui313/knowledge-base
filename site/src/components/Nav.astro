@@ -1,29 +1,106 @@
 ---
 import { loadTracks } from '../lib/content'
-import { sitePath, type TrackId } from '../lib/paths'
+import { BRAND_MODULE, BRAND_OWNER, mainSitePath, sitePath, type ModuleId } from '../lib/paths'
+import NavGlassTabs from './glass/NavGlassTabs'
+import CommandGlassDialog from './glass/CommandGlassDialog'
 
 interface Props {
-  current: 'home' | 'notes' | TrackId
+  current: 'home' | ModuleId
 }
 
 const { current } = Astro.props
 const tracks = loadTracks()
 const home = sitePath('/')
+const mainRoot = mainSitePath()
 const notes = sitePath('/notes')
+
+const navItems = [
+  { id: 'home', label: '总览', labelEn: 'Index', href: home },
+  ...tracks.map((track) => ({
+    id: track.id,
+    label: track.navLabel,
+    labelEn: track.navLabelEn,
+    href: track.href,
+  })),
+  { id: 'notes', label: '笔记', labelEn: 'Notes', href: notes },
+]
 ---
 
-<header class="nav">
-  <div class="wrap nav-inner">
-    <a class="wordmark" href={home} aria-current={current === 'home' ? 'page' : undefined}>Knowledge Base</a>
-    <nav class="nav-links" aria-label="路径">
-      {
-        tracks.map((track) => (
-          <a href={track.href} aria-current={current === track.id ? 'page' : undefined}>
-            {track.navLabel}
-          </a>
-        ))
-      }
-      <a href={notes} aria-current={current === 'notes' ? 'page' : undefined}>笔记</a>
-    </nav>
+<header class="kb-nav-header" data-morph-nav data-pagefind-ignore="all">
+  <div class="kb-nav-shell">
+    <div class="kb-brand">
+      <a href={mainRoot} class="kb-brand-owner">{BRAND_OWNER}</a>
+      <span class="kb-brand-sep" aria-hidden="true">/</span>
+      <a href={home} class="kb-brand-module" aria-current={current === 'home' ? 'page' : undefined}>
+        {BRAND_MODULE}
+      </a>
+    </div>
+
+    <div class="kb-nav-center">
+      <NavGlassTabs client:load items={navItems} current={current} />
+    </div>
+
+    <div class="kb-nav-tools">
+      <CommandGlassDialog client:load items={navItems} baseUrl={import.meta.env.BASE_URL} />
+
+      <button
+        type="button"
+        class="kb-tool-btn tabular-nums"
+        data-lang-toggle
+        aria-label="切换中英文界面"
+      >
+        <span data-lang-label>EN</span>
+      </button>
+
+      <button
+        type="button"
+        class="kb-tool-btn"
+        data-theme-toggle
+        aria-label="切换明暗主题"
+      >
+        <svg class="theme-morph-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <defs>
+            <mask id="kb-theme-mask">
+              <rect x="0" y="0" width="24" height="24" fill="white"></rect>
+              <circle class="theme-morph-cutout" cx="19" cy="6" r="6.5" fill="black"></circle>
+            </mask>
+          </defs>
+          <circle class="theme-morph-core" cx="12" cy="12" r="6.5" fill="currentColor" mask="url(#kb-theme-mask)"></circle>
+          <g class="theme-morph-rays" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="12" y1="2.2" x2="12" y2="4.2"></line>
+            <line x1="12" y1="19.8" x2="12" y2="21.8"></line>
+            <line x1="2.2" y1="12" x2="4.2" y2="12"></line>
+            <line x1="19.8" y1="12" x2="21.8" y2="12"></line>
+            <line x1="5.07" y1="5.07" x2="6.49" y2="6.49"></line>
+            <line x1="17.51" y1="17.51" x2="18.93" y2="18.93"></line>
+            <line x1="17.51" y1="6.49" x2="18.93" y2="5.07"></line>
+            <line x1="5.07" y1="18.93" x2="6.49" y2="17.51"></line>
+          </g>
+        </svg>
+      </button>
+
+      <span class="kb-nav-ring" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+          <defs>
+            <linearGradient id="kb-ring-prism" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="var(--prism-cyan)"></stop>
+              <stop offset="55%" stop-color="var(--accent)"></stop>
+              <stop offset="100%" stop-color="var(--prism-peach)"></stop>
+            </linearGradient>
+          </defs>
+          <circle cx="11" cy="11" r="9" stroke="var(--border-hairline)" stroke-width="1.5"></circle>
+          <circle
+            class="kb-nav-ring-arc"
+            data-nav-ring-arc
+            cx="11"
+            cy="11"
+            r="9"
+            stroke="url(#kb-ring-prism)"
+            stroke-width="1.75"
+            stroke-linecap="round"
+          ></circle>
+        </svg>
+      </span>
+    </div>
   </div>
 </header>

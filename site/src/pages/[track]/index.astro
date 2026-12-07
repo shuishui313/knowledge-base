@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro'
-import LessonCard from '../../components/LessonCard.astro'
-import { getTrack, type Track } from '../../lib/content'
+import { getTrack, type Lesson, type Track } from '../../lib/content'
 import type { TrackId } from '../../lib/paths'
 
 interface Props {
@@ -17,28 +16,332 @@ export function getStaticPaths() {
 
 const { track } = Astro.props as Props
 const current = track.id as TrackId
-const description = `${track.shortName}。${track.count} 篇。${track.rangeLabel}。`
+const description = `${track.shortName}，共 ${track.count} 篇（${track.rangeLabel}）。`
+
+interface FilterOption {
+  value: string
+  label: string
+  count: number
+}
+
+function getFilterTag(lesson: Lesson, trackId: TrackId): string {
+  if (trackId === 'fde') return lesson.theme ?? ''
+  if (trackId === 'algorithms') return lesson.difficulty ?? ''
+  return lesson.youtube.length > 0 ? 'has-video' : 'text-only'
+}
+
+const filterCounts = new Map<string, number>()
+for (const lesson of track.lessons) {
+  const tag = getFilterTag(lesson, track.id)
+  if (!tag) continue
+  filterCounts.set(tag, (filterCounts.get(tag) ?? 0) + 1)
+}
+
+const filterOptions: FilterOption[] = [{ value: 'all', label: '全部', count: track.count }]
+if (track.id === 'ai') {
+  const withVideo = filterCounts.get('has-video') ?? 0
+  if (withVideo > 0) {
+    filterOptions.push({ value: 'has-video', label: '含延伸观看', count: withVideo })
+  }
+} else {
+  for (const [value, count] of filterCounts.entries()) {
+    filterOptions.push({ value, label: value, count })
+  }
+}
+
+const firstLesson = track.lessons[0] ?? null
+const firstTitle = firstLesson?.title ?? ''
+
+const previewMap = Object.fromEntries(
+  track.lessons.map((lesson) => [
+    lesson.serial,
+    {
+      serial: lesson.serial,
+      title: lesson.title,
+      titleEn: lesson.titleEn,
+      href: lesson.href,
+      summary: lesson.scenario || lesson.description,
+      meta: [lesson.difficulty, lesson.theme, lesson.term, lesson.day].filter((v): v is string => Boolean(v)),
+      sections: lesson.sections.slice(0, 7).map((s) => ({ id: s.id, title: s.title })),
+      related: lesson.related.slice(0, 4).map((r) => ({ serial: r.serial, title: r.title, href: r.href })),
+      youtubeCount: lesson.youtube.length,
+    },
+  ]),
+)
+
+const firstMeta = firstLesson
+  ? [firstLesson.difficulty, firstLesson.theme, firstLesson.term, firstLesson.day].filter((v): v is string => Boolean(v))
+  : []
 ---
 
-<Base title={track.shortName} description={description} path={track.href} current={current}>
-  <header class="mast">
-    <div class="wrap">
-      <p class="kicker"><span>{track.index}</span>路径</p>
-      <h1>{track.shortName}</h1>
-      <p class="mast-meta">
-        <span>{track.count} 篇</span>
-        <span aria-hidden="true">·</span>
-        <span>{track.rangeLabel}</span>
-        <span aria-hidden="true">·</span>
-        <a href={track.enHref} target="_blank" rel="noopener noreferrer">英文索引</a>
-      </p>
-    </div>
-  </header>
-  <section class="catalog">
-    <div class="wrap">
-      <div class="lesson-grid">
-        {track.lessons.map((lesson) => <LessonCard lesson={lesson} />)}
+<Base title={track.shortName} description={description} path={track.href} current={current} level={2}>
+  <div class="kb-section" data-track-workspace={track.id}>
+    <div class="kb-container">
+      <div class="arch-frame">
+        <!-- Module Header Band: aligned to 1280px architectural rails -->
+        <header class="module-header">
+          <span class="arch-crosshair -bottom-[5px] -left-[5px]" aria-hidden="true"></span>
+          <span class="arch-crosshair -bottom-[5px] -right-[5px]" aria-hidden="true"></span>
+
+          <div class="flex flex-wrap items-baseline justify-between gap-4">
+            <h1
+              class="text-3xl sm:text-4xl font-semibold text-[var(--ink-primary)]"
+              data-zh={track.shortName}
+              data-en={track.nameEn}
+            >
+              {track.shortName}
+            </h1>
+            <div class="flex flex-wrap items-center gap-4 text-sm text-[var(--ink-muted)] tabular-nums">
+              <span>{track.count} 篇</span>
+              <span class="font-mono">{track.rangeLabel}</span>
+              <a
+                href={track.enHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-[var(--accent)] hover:underline underline-offset-4"
+              >
+                English Index
+              </a>
+            </div>
+          </div>
+
+          <p
+            class="mt-3 text-base text-[var(--ink-secondary)] max-w-2xl"
+            data-zh={track.promise}
+            data-en={track.promiseEn}
+          >
+            {track.promise}
+          </p>
+
+          <!-- Restrained typographic search + hairline tag filter -->
+          <div class="module-filter-bar">
+            <label class="module-search-field">
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                class="text-[var(--ink-muted)] shrink-0"
+              >
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m20 20-3.5-3.5"></path>
+              </svg>
+              <input
+                type="search"
+                data-track-search
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="筛选编号、标题或主题"
+                aria-label="筛选篇目"
+                class="module-search-input"
+              />
+            </label>
+
+            {
+              filterOptions.length > 1 && (
+                <div class="module-filter-tabs" role="tablist" aria-label="分类筛选">
+                  {filterOptions.map((opt, idx) => (
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={idx === 0 ? 'true' : 'false'}
+                      data-track-filter={opt.value}
+                      class:list={['module-filter-tab', idx === 0 && 'is-active']}
+                    >
+                      <span>{opt.label}</span>
+                      <span class="module-filter-count tabular-nums">{opt.count}</span>
+                    </button>
+                  ))}
+                </div>
+              )
+            }
+
+            <span class="module-result-count tabular-nums" data-track-count>
+              {track.count} / {track.count}
+            </span>
+          </div>
+        </header>
+
+        <!-- Architectural Split-Pane: Left Directory + 1px Hairline + Right Sticky Real-Time Preview -->
+        <div class="track-split-grid">
+          <div class="track-list-col">
+            <div class="track-list-wrap" data-track-list>
+              <div class="track-mercury" data-track-mercury aria-hidden="true"></div>
+              <ul class="track-list" role="list">
+                {
+                  track.lessons.map((lesson, idx) => {
+                    const filterTag = getFilterTag(lesson, track.id)
+                    const searchHaystack = [
+                      lesson.serial,
+                      lesson.title,
+                      lesson.titleEn ?? '',
+                      lesson.theme ?? '',
+                      lesson.term ?? '',
+                      lesson.difficulty ?? '',
+                      lesson.description,
+                      ...lesson.sections.map((s) => s.title),
+                    ]
+                      .join(' ')
+                      .toLowerCase()
+                    const rowMeta = [lesson.theme, lesson.difficulty, lesson.day].filter((v): v is string => Boolean(v))
+
+                    return (
+                      <li
+                        class="track-row-item"
+                        data-lesson-row
+                        data-serial={lesson.serial}
+                        data-href={lesson.href}
+                        data-filter-tag={filterTag}
+                        data-search={searchHaystack}
+                        data-active={idx === 0 ? 'true' : 'false'}
+                      >
+                        <a href={lesson.href} class="track-row-link">
+                          <span class="track-row-serial font-mono tabular-nums">{lesson.serial}</span>
+                          <span class="track-row-main">
+                            <span class="track-row-title">{lesson.title}</span>
+                            <span class="track-row-desc">{lesson.description}</span>
+                          </span>
+                          <span class="track-row-meta tabular-nums">
+                            {rowMeta.join(' · ')}
+                          </span>
+                        </a>
+                      </li>
+                    )
+                  })
+                }
+              </ul>
+            </div>
+
+            <div class="track-empty-state" data-track-empty hidden>
+              <p class="text-sm text-[var(--ink-secondary)]">没有匹配的篇目</p>
+              <button type="button" data-track-reset class="track-reset-btn">
+                重置筛选
+              </button>
+            </div>
+          </div>
+
+          {
+            firstLesson && (
+              <aside class="track-preview-col" aria-label="篇目预览">
+                <div class="track-preview-sticky" data-track-preview>
+                  <div class="track-preview-top">
+                    <span class="font-mono text-xs font-medium text-[var(--accent)] tabular-nums" data-preview-serial>
+                      {firstLesson.serial}
+                    </span>
+                    <span
+                      class="text-xs text-[var(--ink-muted)] tabular-nums"
+                      data-preview-meta
+                      hidden={firstMeta.length === 0}
+                    >
+                      {firstMeta.join(' · ')}
+                    </span>
+                  </div>
+
+                  <h2 class="track-preview-title min-w-0" data-preview-title>
+                    {firstTitle}
+                  </h2>
+
+                  <p
+                    class="track-preview-title-en"
+                    data-preview-title-en
+                    hidden={!firstLesson.titleEn}
+                  >
+                    {firstLesson.titleEn ?? ''}
+                  </p>
+
+                  <p class="track-preview-summary" data-preview-summary>
+                    {firstLesson.scenario || firstLesson.description}
+                  </p>
+
+                  <div
+                    class="track-preview-block"
+                    data-preview-sections-wrap
+                    hidden={firstLesson.sections.length === 0}
+                  >
+                    <h3 class="track-preview-label">章节脉络</h3>
+                    <ol class="track-preview-outline" data-preview-sections>
+                      {firstLesson.sections.slice(0, 7).map((sec) => (
+                        <li>
+                          <a href={`${firstLesson.href}#${sec.id}`} class="track-preview-outline-link">
+                            {sec.title}
+                          </a>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+
+                  <div
+                    class="track-preview-block"
+                    data-preview-related-wrap
+                    hidden={firstLesson.related.length === 0}
+                  >
+                    <h3 class="track-preview-label">关联课节</h3>
+                    <ul class="track-preview-related" data-preview-related>
+                      {firstLesson.related.slice(0, 4).map((rel) => (
+                        <li>
+                          <a href={rel.href} class="track-preview-related-link">
+                            <span class="font-mono text-xs text-[var(--accent)] tabular-nums shrink-0">{rel.serial}</span>
+                            <span class="truncate">{rel.title}</span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div
+                    class="track-preview-video-meta tabular-nums"
+                    data-preview-video-wrap
+                    hidden={firstLesson.youtube.length === 0}
+                  >
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      class="text-[var(--ink-muted)] shrink-0"
+                    >
+                      <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                    </svg>
+                    <span data-preview-video-count>延伸观看 · {firstLesson.youtube.length} 条视频</span>
+                  </div>
+
+                  <div class="track-preview-footer">
+                    <a href={firstLesson.href} class="track-preview-cta" data-preview-link>
+                      <span>阅读全文</span>
+                      <svg
+                        width="15"
+                        height="15"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M5 12h14"></path>
+                        <path d="m13 6 6 6-6 6"></path>
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </aside>
+            )
+          }
+        </div>
       </div>
     </div>
-  </section>
+  </div>
+
+  <script is:inline id="kb-track-preview-data" type="application/json" set:html={JSON.stringify(previewMap)}></script>
 </Base>

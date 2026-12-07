@@ -55,6 +55,15 @@
 - [MediaMgDashboard](https://github.com/shuishui313/MediaMgDashboard)（也称 MediaMg）
 - [ruflo](https://github.com/ruvnet/ruflo)：只在那个仓库以贡献者身份参与。维护本知识库时不改它
 
+## 前端站点与设计规范
+
+`site/` 正在 `feat/astro-site` 分支升级为 Astro + Tailwind CSS 架构，并规划为未来个人简历主站（`shuishui313.github.io`）下的 Knowledge 子模块。涉及站点界面、信息架构、动效、内容扫描层或 GitHub Pages 工作流的任务，在阅读本文件后请继续阅读并遵守：
+
+- 视觉体系、三层信息架构、Hallmark 反 AI-slop 门禁与「零注释文案」禁令：[design.md](design.md)
+- 代理执行流、只读内容区保护红线与技能调用顺序：[GEMINI.md](GEMINI.md)
+- 当前重构进度与跨会话续跑上下文：[HANDOFF.md](HANDOFF.md)
+- 向后兼容 Frontmatter 约定：新笔记可按 [GEMINI.md](GEMINI.md) 可选声明 `title / id / date / updated / category / subType / tags / summary / lang / related / youtube / audio / video / featured / draft`；历史无 Frontmatter 文件保持只读，由构建期扫描层自动推断元数据、Git 提交时间、YouTube 延伸观看链接与 Prompt `{variable}` 占位符，不得为了网页改写 `notes/`、`prompt-templates/` 或 `labs/` 下的原有正文。
+
 ## English
 
 The body above is Simplified Chinese. Use separate `README.md` and `README.en.md` files. Switch them with the top-bar links, never with a details widget. FDE lessons go scenario, analogy, how it works, FDE view, interview question, one-line takeaway, then two quiz questions, with answers inside `<details><summary>参考答案</summary>`; they follow docs/fde-syllabus.md. Algorithm notes open with hiring, then applicable and not-applicable scenarios, then the same lesson shape. Glossary notes keep their own headings and still lead with hiring, plus 「面试怎么说」 and exactly two quiz questions. All three lead with Hong Kong FDE hiring and differ by company type (AI-native product companies, big-tech cloud platforms, consulting and system integrators, in-house teams); use a comparison table only when it helps. Label public interview patterns 「公开面经里的常见问法」; do not invent a quote, candidate story, or verbatim question from a named bank or insurer. One quiz question switches company type. Do not create or link an unwritten next lesson. Filenames include the serial from the start: `FDE-NN-YYYY-MM-DD-主题简述.md`, `AI-NN-中文名(English).md`, `ALG-NN-中文名(English).md`. Never reuse or renumber an assigned serial. Do not invent links. When the task says to push `main`, fetch `origin main` first and push that branch. When you add a note, lesson, algorithm, or template, update both README indexes. Do not change EveryNews, MediaMgDashboard, or ruflo from this repo. The public site is Knowledge Base at https://shuishui313.github.io/knowledge-base/; do not rewrite notes for the web, do not add a latest-updates module or progress UI, do not animate the hero title on entrance, do not show publish dates in chrome, and leave Day labels and reading time as they are for now; the full interface rules are in skills/knowledge-base/SKILL.md.
