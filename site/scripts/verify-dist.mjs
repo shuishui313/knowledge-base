@@ -152,7 +152,13 @@ assert(fde.includes('data-track-mercury'), 'track page missing mercury row highl
 assert(fde.includes('data-track-search'), 'track page missing instant keyword filter')
 assert(notFound.includes('noindex'), '404 should be noindex')
 
-// 5b. Verify Stage 4: Pagefind Chinese search index, RSS feed, Sitemap, search fallback, and OG cover
+// 5b. Verify Stage 4+: Pagefind Chinese search index, RSS feed, Sitemap, search fallback, OG cover, and /glossary/ redirect
+assert(exists('glossary/index.html'), 'static redirect /glossary/index.html missing')
+const glossaryRedirect = read('glossary/index.html')
+assert(
+  glossaryRedirect.includes('url=/knowledge-base/ai/') && !glossaryRedirect.includes('/knowledge-base/knowledge-base/'),
+  `unexpected /glossary/ redirect target in: ${glossaryRedirect}`,
+)
 assert(exists('pagefind/pagefind.js'), 'Pagefind runtime pagefind/pagefind.js missing')
 assert(exists('rss.xml'), 'rss.xml missing')
 assert(exists('sitemap-index.xml'), 'sitemap-index.xml missing')

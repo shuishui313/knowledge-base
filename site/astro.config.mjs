@@ -8,6 +8,9 @@ export default defineConfig({
   site: 'https://shuishui313.github.io',
   base: '/knowledge-base',
   trailingSlash: 'always',
+  redirects: {
+    '/glossary/': '/knowledge-base/ai/',
+  },
   integrations: [react(), sitemap()],
   build: {
     format: 'directory',

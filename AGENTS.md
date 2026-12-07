@@ -57,11 +57,12 @@
 
 ## 前端站点与设计规范
 
-`site/` 正在 `feat/astro-site` 分支升级为 Astro + Tailwind CSS 架构，并规划为未来个人简历主站（`shuishui313.github.io`）下的 Knowledge 子模块。涉及站点界面、信息架构、动效、内容扫描层或 GitHub Pages 工作流的任务，在阅读本文件后请继续阅读并遵守：
+`site/` 已升级为 Astro + Tailwind CSS 架构，并规划为未来个人简历主站（`shuishui313.github.io`）下的 Knowledge 子模块。
 
+- **分支约定**：以后所有前端 UI、组件、样式或构建层（`site/`、`.github/workflows/`）的改动，**一律切独立 `feat/*` 分支开发**，本地执行 `npm run build` 验证通过后再合并回 `main`；`main` 保持干净，专用于日常直接推送 Markdown 笔记。
 - 视觉体系、三层信息架构、Hallmark 反 AI-slop 门禁与「零注释文案」禁令：[design.md](design.md)
 - 代理执行流、只读内容区保护红线与技能调用顺序：[GEMINI.md](GEMINI.md)
-- 当前重构进度与跨会话续跑上下文：[HANDOFF.md](HANDOFF.md)
+- 线上维护态总览与日常新增笔记/播客/视频备忘：[HANDOFF.md](HANDOFF.md)
 - 向后兼容 Frontmatter 约定：新笔记可按 [GEMINI.md](GEMINI.md) 可选声明 `title / id / date / updated / category / subType / tags / summary / lang / related / youtube / audio / video / featured / draft`；历史无 Frontmatter 文件保持只读，由构建期扫描层自动推断元数据、Git 提交时间、YouTube 延伸观看链接与 Prompt `{variable}` 占位符，不得为了网页改写 `notes/`、`prompt-templates/` 或 `labs/` 下的原有正文。
 
 ## English

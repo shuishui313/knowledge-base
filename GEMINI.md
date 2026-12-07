@@ -88,8 +88,9 @@
 
 ---
 
-## 5. 验证与诚实汇报原则
+## 5. 分支策略、验证与诚实汇报原则
 
+- **前端改动走独立 `feat/*` 分支**：所有前端站点 UI、组件、样式、扫描层或工作流改动必须新建独立 `feat/*` 分支开发，通过 `cd site && npm run build` 完整构建与 `verify-dist.mjs` 校验后再合并回 `main`；`main` 分支保持干净，仅用于日常直接推送 Markdown 笔记。
 - 每次宣称构建或检查通过前，必须实际执行对应命令并如实报告「跑了什么、没跑什么」。
-- GitHub Actions 获取真实最近更新依赖完整 Git 提交历史，阶段 5 更新工作流时需为 `actions/checkout@v4` 配置 `fetch-depth: 0`。
+- GitHub Actions 获取真实最近更新依赖完整 Git 提交历史，工作流中 `actions/checkout@v4` 必须保持 `fetch-depth: 0`。
 - 不在未获明确指令时推送 `main` 分支。
