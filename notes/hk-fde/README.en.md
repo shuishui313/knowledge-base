@@ -49,6 +49,7 @@ Each lesson takes 5–8 minutes and explains one idea properly. Examples are fic
 | FDE-33 | 2026-12-05 | 33 | Deployment | Beginner | [Cloud platform basics: IAM, VPC, S3, Lambda, and managed LLMs (AWS as the example)](FDE-33-2026-12-05-部署-云平台基础IAM-VPC-S3-Lambda与托管LLM.md) (in Chinese) |
 | FDE-34 | 2026-12-06 | 34 | Deployment | Intro to intermediate | [Deploying in the client's environment: tradeoffs among private, intranet, and VPC deployments](FDE-34-2026-12-06-部署-客户环境私有化内网与VPC部署取舍.md) (in Chinese) |
 | FDE-35 | 2026-12-07 | 35 | Deployment | Intro to intermediate | [Production troubleshooting: the latency, cost, and reliability triangle](FDE-35-2026-12-07-部署-生产问题排查延迟成本与可靠性三角.md) (in Chinese) |
+| FDE-36 | 2026-12-08 | 36 | Security and compliance | Intro to intermediate | [Secrets management and least privilege](FDE-36-2026-12-08-安全合规-Secrets管理与最小权限.md) (in Chinese) |
 
 <a id="conventions"></a>
 
