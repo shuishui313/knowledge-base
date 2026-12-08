@@ -45,6 +45,7 @@ Short notes on AI terms and techniques. Each note is written in Simplified Chine
 | AI-31 | LLM gateway | LLM Gateway | 2026-12-05 | [大模型网关（LLM Gateway）](AI-31-大模型网关(LLM-Gateway).md) (in Chinese) |
 | AI-32 | Fallback and graceful degradation | Fallback / Graceful Degradation | 2026-12-06 | [降级与兜底（Fallback / Graceful Degradation）](AI-32-降级与兜底(Fallback-and-Graceful-Degradation).md) (in Chinese) |
 | AI-33 | Streaming | Streaming | 2026-12-07 | [流式输出（Streaming）](AI-33-流式输出(Streaming).md) (in Chinese) |
+| AI-34 | Multimodal | Multimodal | 2026-12-08 | [多模态（Multimodal）](AI-34-多模态(Multimodal).md) (in Chinese) |
 
 <a id="conventions"></a>
 
