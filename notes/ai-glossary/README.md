@@ -46,6 +46,7 @@
 | AI-32 | 降级与兜底 | Fallback / Graceful Degradation | 2026-12-06 | [降级与兜底（Fallback / Graceful Degradation）](AI-32-降级与兜底(Fallback-and-Graceful-Degradation).md) |
 | AI-33 | 流式输出 | Streaming | 2026-12-07 | [流式输出（Streaming）](AI-33-流式输出(Streaming).md) |
 | AI-34 | 多模态 | Multimodal | 2026-12-08 | [多模态（Multimodal）](AI-34-多模态(Multimodal).md) |
+| AI-35 | 记忆 | Memory | 2026-12-09 | [记忆（Memory）](AI-35-记忆(Memory).md) |
 
 <a id="conventions"></a>
 
