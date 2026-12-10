@@ -47,6 +47,7 @@
 | AI-33 | 流式输出 | Streaming | 2026-12-07 | [流式输出（Streaming）](AI-33-流式输出(Streaming).md) |
 | AI-34 | 多模态 | Multimodal | 2026-12-08 | [多模态（Multimodal）](AI-34-多模态(Multimodal).md) |
 | AI-35 | 记忆 | Memory | 2026-12-09 | [记忆（Memory）](AI-35-记忆(Memory).md) |
+| AI-36 | 过度代理 | Excessive Agency | 2026-12-10 | [过度代理（Excessive Agency）](AI-36-过度代理(Excessive-Agency).md) |
 
 <a id="conventions"></a>
 

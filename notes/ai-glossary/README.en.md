@@ -47,6 +47,7 @@ Short notes on AI terms and techniques. Each note is written in Simplified Chine
 | AI-33 | Streaming | Streaming | 2026-12-07 | [流式输出（Streaming）](AI-33-流式输出(Streaming).md) (in Chinese) |
 | AI-34 | Multimodal | Multimodal | 2026-12-08 | [多模态（Multimodal）](AI-34-多模态(Multimodal).md) (in Chinese) |
 | AI-35 | Memory | Memory | 2026-12-09 | [记忆（Memory）](AI-35-记忆(Memory).md) (in Chinese) |
+| AI-36 | Excessive agency | Excessive Agency | 2026-12-10 | [过度代理（Excessive Agency）](AI-36-过度代理(Excessive-Agency).md) (in Chinese) |
 
 <a id="conventions"></a>
 
