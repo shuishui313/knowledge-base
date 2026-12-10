@@ -51,6 +51,7 @@ Each lesson takes 5–8 minutes and explains one idea properly. Examples are fic
 | FDE-35 | 2026-12-07 | 35 | Deployment | Intro to intermediate | [Production troubleshooting: the latency, cost, and reliability triangle](FDE-35-2026-12-07-部署-生产问题排查延迟成本与可靠性三角.md) (in Chinese) |
 | FDE-36 | 2026-12-08 | 36 | Security and compliance | Intro to intermediate | [Secrets management and least privilege](FDE-36-2026-12-08-安全合规-Secrets管理与最小权限.md) (in Chinese) |
 | FDE-37 | 2026-12-09 | 37 | Security and compliance | Intro to intermediate | [Data privacy: Hong Kong PDPO, and what financial clients (HKMA/SFC) expect on data and AI](FDE-37-2026-12-09-安全合规-数据隐私PDPO与金融客户要求.md) (in Chinese) |
+| FDE-38 | 2026-12-10 | 38 | Security and compliance | Intro to intermediate | [Enterprise AI security review: what the client's IT and security teams ask](FDE-38-2026-12-10-安全合规-企业AI落地的安全审查.md) (in Chinese) |
 
 <a id="conventions"></a>
 
