@@ -134,4 +134,4 @@
 - [XGBoost Part 1 (of 4): Regression](https://www.youtube.com/watch?v=OtD8wVaFm6E)（StatQuest，英文）：从一个小例子看树怎么一棵棵加上去
 - [XGBoost Part 3 (of 4): Mathematical Details](https://www.youtube.com/watch?v=ZVFeW798-2I)（StatQuest，英文）：想弄懂目标函数和增益公式时再看
 
-上一篇：[Agent 与工具调用（ALG-19）](ALG-19-Agent与工具调用(Agents-and-Tool-Calling).md) · 这是第二批的最后一篇 · [回到索引](README.md)
+上一篇：[Agent 与工具调用（ALG-19）](ALG-19-Agent与工具调用(Agents-and-Tool-Calling).md) · 下一篇：[模型量化（ALG-21）](ALG-21-模型量化(Model-Quantization).md) · [回到索引](README.md)
