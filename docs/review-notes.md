@@ -109,6 +109,37 @@ FDE-46 用 STAR 讲项目；FDE-47 作品集小项目；FDE-48 总复习与查�
 
 ---
 
+## 对照 Anthropic FDE 官方课程（2026-12-11）的缺口
+
+不足：对照 Anthropic 公开的 FDE 官方课程（11 门，约 9.5 小时，来源 X @wquguru），
+现有 39 课覆盖了通用部分，但缺 Claude 专属的动手部分和交付收尾部分：
+
+- 已覆盖的通用部分：LLM 基础、Prompt、Embedding 与向量检索、RAG 全流程与失败模式、
+  Tool calling、Agent、MCP（FDE-24）、评测（FDE-25）、Guardrails、可观测性、
+  Docker/K8s、CI/CD、云平台、私有化部署、Secrets、PDPO/HKMA/SFC、安全审查、项目管理。
+- 缺 Claude 专属动手：Claude Platform 101、Claude Code 101、Claude Code 实战、
+  怎么挑 Claude 模型、写给开发者的 AI Fluency、Agent Skills 入门（Anthropic 的 Agent Skills 格式，
+  不是通用 Agent 概念）。现有笔记是模型无关的，没有一处是按 Claude 平台实际跑过的。
+- 缺交付方法论的落地：Anthropic FDE 团队「5 个阶段 13 步，从挑场景到上线后维护」
+  和「企业部署 Claude 的五个决定」，现有大纲里只有 FDE-02 的生命周期总述，
+  对应的 FDE-40 到 FDE-48（UAT、采用与交接、反馈变需求、行业场景、面试、系统设计演练、
+  STAR、作品集小项目、总复习）还没写。
+- 缺评测的动手：FDE-25 只讲了评测概念，HK Policy RAG 的评测集只有 20 道手写题，
+  Anthropic 的评估入门要求的是能复现的离线测试集和上线前证明够好的方法，现有 Lab 达不到。
+
+建议：
+- 先补三门动手课的笔记加实操：MCP 入门、Agent Skills 入门、评估入门，
+  每篇都要有在 Claude 平台上实际跑过的步骤和截图/输出，不要只转述课程目录。
+- 再补 Claude Code 101 和 Claude Code 实战：用 HK Policy RAG 做载体，
+  写清用 Claude Code 改了哪几处、评测数字前后怎么变。
+- 把 Anthropic「5 个阶段 13 步」和「企业部署五个决定」写进 FDE-40 到 FDE-42，
+  不要另起新模块；「平台与模型基础」那门仅合作伙伴可看，写清「无法访问，未学」，
+  不要按猜测写。
+- 评测动手先扩 HK Policy RAG 的评测集：从 20 道手写题扩到可复现的离线集，
+  并把「只能当 sanity check」的限定写进主 README。
+
+---
+
 ## 还可以补的三个小方向
 
 1. 不足：PDPO、HKMA、SFC、IANG、GEP、QMAS 这些词散在 FDE-37、FDE-38 和 RAG 语料里，
