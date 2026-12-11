@@ -28,6 +28,8 @@
 | Prompt 模板 | 代码审查、PRD、测试用例等 8 个常用模板 | [prompt-templates](prompt-templates/README.md) |
 
 FDE 课程表：[docs/fde-syllabus.md](docs/fde-syllabus.md)
+审阅笔记：[Review notes](docs/review-notes.md) —  独立审阅建议，含待补的 FDE-40 到 FDE-48、RAG 下一步。
+FDE 短课进度：39/48，求职实战模块待补。
 
 <a id="site"></a>
 
