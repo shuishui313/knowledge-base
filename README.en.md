@@ -28,6 +28,8 @@ Read online: [Knowledge Base](https://shuishui313.github.io/knowledge-base/)
 | Prompt templates | 8 reusable templates: code review, PRD, test cases and more | [prompt-templates](prompt-templates/README.en.md) |
 
 Note bodies are in Simplified Chinese.
+Review notes: [Review notes](docs/review-notes.md) (in Chinese) — independent review suggestions, including the missing FDE-40 to FDE-48 and RAG next steps.
+FDE short-course progress: 39/48; the job-hunting module is still to be added.
 
 <a id="site"></a>
 
