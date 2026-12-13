@@ -50,6 +50,7 @@ Short notes on AI terms and techniques. Each note is written in Simplified Chine
 | AI-36 | Excessive agency | Excessive Agency | 2026-12-10 | [过度代理（Excessive Agency）](AI-36-过度代理(Excessive-Agency).md) (in Chinese) |
 | AI-37 | Multi-agent | Multi-Agent | 2026-12-11 | [多智能体（Multi-Agent）](AI-37-多智能体(Multi-Agent).md) (in Chinese) |
 | AI-38 | Inference serving and batching | Inference Serving / Batching | 2026-12-12 | [推理服务与批处理（Inference Serving and Batching）](AI-38-推理服务与批处理(Inference-Serving-and-Batching).md) (in Chinese) |
+| AI-39 | Inference frameworks | Inference Frameworks / Inference Engines | 2026-12-13 | [推理框架（Inference Frameworks）](AI-39-推理框架(Inference-Frameworks).md) (in Chinese) |
 
 <a id="conventions"></a>
 

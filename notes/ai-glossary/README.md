@@ -50,6 +50,7 @@
 | AI-36 | 过度代理 | Excessive Agency | 2026-12-10 | [过度代理（Excessive Agency）](AI-36-过度代理(Excessive-Agency).md) |
 | AI-37 | 多智能体 | Multi-Agent | 2026-12-11 | [多智能体（Multi-Agent）](AI-37-多智能体(Multi-Agent).md) |
 | AI-38 | 推理服务与批处理 | Inference Serving / Batching | 2026-12-12 | [推理服务与批处理（Inference Serving and Batching）](AI-38-推理服务与批处理(Inference-Serving-and-Batching).md) |
+| AI-39 | 推理框架 | Inference Frameworks / Inference Engines | 2026-12-13 | [推理框架（Inference Frameworks）](AI-39-推理框架(Inference-Frameworks).md) |
 
 <a id="conventions"></a>
 
