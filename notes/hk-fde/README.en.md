@@ -54,6 +54,7 @@ Each lesson takes 5–8 minutes and explains one idea properly. Examples are fic
 | FDE-38 | 2026-12-10 | 38 | Security and compliance | Intro to intermediate | [Enterprise AI security review: what the client's IT and security teams ask](FDE-38-2026-12-10-安全合规-企业AI落地的安全审查.md) (in Chinese) |
 | FDE-39 | 2026-12-11 | 39 | Delivery and growth | Intro to intermediate | [Project management: schedule, risks, and change requests (scope creep)](FDE-39-2026-12-11-交付成长-项目管理进度风险变更请求.md) (in Chinese) |
 | FDE-40 | 2026-12-12 | 40 | Delivery and growth | Intro to intermediate | [UAT, defect severity, and go-live](FDE-40-2026-12-12-交付成长-UAT缺陷分级与上线.md) (in Chinese) |
+| FDE-41 | 2026-12-14 | 41 | Delivery and growth | Intro to intermediate | [User adoption, training, documentation, and handover](FDE-41-2026-12-14-交付成长-用户采用培训文档交接.md) (in Chinese) |
 
 <a id="conventions"></a>
 
