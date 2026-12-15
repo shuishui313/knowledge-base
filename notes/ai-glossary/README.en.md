@@ -52,6 +52,7 @@ Short notes on AI terms and techniques. Each note is written in Simplified Chine
 | AI-38 | Inference serving and batching | Inference Serving / Batching | 2026-12-12 | [推理服务与批处理（Inference Serving and Batching）](AI-38-推理服务与批处理(Inference-Serving-and-Batching).md) (in Chinese) |
 | AI-39 | Inference frameworks | Inference Frameworks / Inference Engines | 2026-12-13 | [推理框架（Inference Frameworks）](AI-39-推理框架(Inference-Frameworks).md) (in Chinese) |
 | AI-40 | MLOps and model lifecycle | MLOps / Model Lifecycle | 2026-12-14 | [MLOps 与模型生命周期（MLOps and Model Lifecycle）](AI-40-MLOps与模型生命周期(MLOps-Model-Lifecycle).md) (in Chinese) |
+| AI-41 | Inference capacity planning and autoscaling | Inference Capacity Planning / Autoscaling | 2026-12-15 | [推理容量规划与自动扩缩容（Inference Capacity Planning and Autoscaling）](AI-41-推理容量规划与自动扩缩容(Inference-Capacity-Planning-and-Autoscaling).md) (in Chinese) |
 
 <a id="conventions"></a>
 
