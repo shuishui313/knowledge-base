@@ -56,6 +56,7 @@ Each lesson takes 5–8 minutes and explains one idea properly. Examples are fic
 | FDE-40 | 2026-12-12 | 40 | Delivery and growth | Intro to intermediate | [UAT, defect severity, and go-live](FDE-40-2026-12-12-交付成长-UAT缺陷分级与上线.md) (in Chinese) |
 | FDE-41 | 2026-12-14 | 41 | Delivery and growth | Intro to intermediate | [User adoption, training, documentation, and handover](FDE-41-2026-12-14-交付成长-用户采用培训文档交接.md) (in Chinese) |
 | FDE-42 | 2026-12-15 | 42 | Delivery and growth | Intro to intermediate | [Turning customer feedback into product requirements](FDE-42-2026-12-15-交付成长-客户反馈变成产品需求.md) (in Chinese) |
+| FDE-43 | 2026-12-16 | 43 | Delivery and growth | Intro to intermediate | [Industry scenarios: how banking, insurance, retail, and property use AI in Hong Kong](FDE-43-2026-12-16-行业场景-银行保险零售地产香港怎么用AI.md) (in Chinese) |
 
 <a id="conventions"></a>
 
