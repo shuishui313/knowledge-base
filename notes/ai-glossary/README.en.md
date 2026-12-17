@@ -54,6 +54,7 @@ Short notes on AI terms and techniques. Each note is written in Simplified Chine
 | AI-40 | MLOps and model lifecycle | MLOps / Model Lifecycle | 2026-12-14 | [MLOps 与模型生命周期（MLOps and Model Lifecycle）](AI-40-MLOps与模型生命周期(MLOps-Model-Lifecycle).md) (in Chinese) |
 | AI-41 | Inference capacity planning and autoscaling | Inference Capacity Planning / Autoscaling | 2026-12-15 | [推理容量规划与自动扩缩容（Inference Capacity Planning and Autoscaling）](AI-41-推理容量规划与自动扩缩容(Inference-Capacity-Planning-and-Autoscaling).md) (in Chinese) |
 | AI-42 | Speculative decoding | Speculative Decoding | 2026-12-16 | [推测解码（Speculative Decoding）](AI-42-推测解码(Speculative-Decoding).md) (in Chinese) |
+| AI-43 | KV cache | KV Cache | 2026-12-17 | [KV 缓存（KV Cache）](AI-43-KV缓存(KV-Cache).md) (in Chinese) |
 
 <a id="conventions"></a>
 
