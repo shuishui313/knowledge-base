@@ -58,6 +58,7 @@ Each lesson takes 5–8 minutes and explains one idea properly. Examples are fic
 | FDE-42 | 2026-12-15 | 42 | Delivery and growth | Intro to intermediate | [Turning customer feedback into product requirements](FDE-42-2026-12-15-交付成长-客户反馈变成产品需求.md) (in Chinese) |
 | FDE-43 | 2026-12-16 | 43 | Delivery and growth | Intro to intermediate | [Industry scenarios: how banking, insurance, retail, and property use AI in Hong Kong](FDE-43-2026-12-16-行业场景-银行保险零售地产香港怎么用AI.md) (in Chinese) |
 | FDE-44 | 2026-12-17 | 44 | Job search | Beginner | [What an FDE interview looks like: case interview, system design, coding, and behavioral rounds](FDE-44-2026-12-17-求职实战-FDE面试长什么样-caseinterview系统设计编码行为面.md) (in Chinese) |
+| FDE-45 | 2026-12-18 | 45 | Job search | Intro to intermediate | [FDE system design drill: designing a customer-service RAG system for a Hong Kong bank](FDE-45-2026-12-18-求职实战-FDE系统设计题演练-香港银行客服RAG.md) (in Chinese) |
 
 <a id="conventions"></a>
 
