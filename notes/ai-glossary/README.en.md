@@ -55,6 +55,7 @@ Short notes on AI terms and techniques. Each note is written in Simplified Chine
 | AI-41 | Inference capacity planning and autoscaling | Inference Capacity Planning / Autoscaling | 2026-12-15 | [推理容量规划与自动扩缩容（Inference Capacity Planning and Autoscaling）](AI-41-推理容量规划与自动扩缩容(Inference-Capacity-Planning-and-Autoscaling).md) (in Chinese) |
 | AI-42 | Speculative decoding | Speculative Decoding | 2026-12-16 | [推测解码（Speculative Decoding）](AI-42-推测解码(Speculative-Decoding).md) (in Chinese) |
 | AI-43 | KV cache | KV Cache | 2026-12-17 | [KV 缓存（KV Cache）](AI-43-KV缓存(KV-Cache).md) (in Chinese) |
+| AI-44 | Multi-LoRA serving | Multi-LoRA Serving | 2026-12-18 | [多 LoRA 服务（Multi-LoRA Serving）](AI-44-多LoRA服务(Multi-LoRA-Serving).md) (in Chinese) |
 
 <a id="conventions"></a>
 
