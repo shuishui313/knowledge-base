@@ -56,6 +56,7 @@
 | AI-42 | 推测解码 | Speculative Decoding | 2026-12-16 | [推测解码（Speculative Decoding）](AI-42-推测解码(Speculative-Decoding).md) |
 | AI-43 | KV 缓存 | KV Cache | 2026-12-17 | [KV 缓存（KV Cache）](AI-43-KV缓存(KV-Cache).md) |
 | AI-44 | 多 LoRA 服务 | Multi-LoRA Serving | 2026-12-18 | [多 LoRA 服务（Multi-LoRA Serving）](AI-44-多LoRA服务(Multi-LoRA-Serving).md) |
+| AI-45 | 预填与解码分离 | Prefill-Decode Disaggregation | 2026-12-19 | [预填与解码分离（Prefill-Decode Disaggregation）](AI-45-预填与解码分离(Prefill-Decode-Disaggregation).md) |
 
 <a id="conventions"></a>
 
