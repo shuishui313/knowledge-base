@@ -58,6 +58,7 @@ Short notes on AI terms and techniques. Each note is written in Simplified Chine
 | AI-44 | Multi-LoRA serving | Multi-LoRA Serving | 2026-12-18 | [多 LoRA 服务（Multi-LoRA Serving）](AI-44-多LoRA服务(Multi-LoRA-Serving).md) (in Chinese) |
 | AI-45 | Prefill-decode disaggregation | Prefill-Decode Disaggregation | 2026-12-19 | [预填与解码分离（Prefill-Decode Disaggregation）](AI-45-预填与解码分离(Prefill-Decode-Disaggregation).md) (in Chinese) |
 | AI-46 | Mixture of experts | Mixture of Experts | 2026-12-20 | [专家混合（Mixture of Experts）](AI-46-专家混合(Mixture-of-Experts).md) (in Chinese) |
+| AI-47 | Model parallelism | Model Parallelism / Tensor & Pipeline Parallelism | 2026-12-21 | [模型并行（Model Parallelism）](AI-47-模型并行(Model-Parallelism).md) (in Chinese) |
 
 <a id="conventions"></a>
 

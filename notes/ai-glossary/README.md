@@ -58,6 +58,7 @@
 | AI-44 | 多 LoRA 服务 | Multi-LoRA Serving | 2026-12-18 | [多 LoRA 服务（Multi-LoRA Serving）](AI-44-多LoRA服务(Multi-LoRA-Serving).md) |
 | AI-45 | 预填与解码分离 | Prefill-Decode Disaggregation | 2026-12-19 | [预填与解码分离（Prefill-Decode Disaggregation）](AI-45-预填与解码分离(Prefill-Decode-Disaggregation).md) |
 | AI-46 | 专家混合 | Mixture of Experts | 2026-12-20 | [专家混合（Mixture of Experts）](AI-46-专家混合(Mixture-of-Experts).md) |
+| AI-47 | 模型并行 | Model Parallelism / Tensor & Pipeline Parallelism | 2026-12-21 | [模型并行（Model Parallelism）](AI-47-模型并行(Model-Parallelism).md) |
 
 <a id="conventions"></a>
 
