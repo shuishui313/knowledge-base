@@ -61,6 +61,7 @@ Each lesson takes 5–8 minutes and explains one idea properly. Examples are fic
 | FDE-45 | 2026-12-18 | 45 | Job search | Intro to intermediate | [FDE system design drill: designing a customer-service RAG system for a Hong Kong bank](FDE-45-2026-12-18-求职实战-FDE系统设计题演练-香港银行客服RAG.md) (in Chinese) |
 | FDE-46 | 2026-12-19 | 46 | Job search | Intermediate | [Telling your own project with STAR: from backend architecture to FDE](FDE-46-2026-12-19-求职实战-用STAR讲自己的项目-从后端架构到FDE.md) (in Chinese) |
 | FDE-47 | 2026-12-20 | 47 | Job search | Intro to intermediate | [A small FDE project for your portfolio](FDE-47-2026-12-20-求职实战-一个可以放进作品集的FDE小项目.md) (in Chinese) |
+| FDE-48 | 2026-12-21 | 48 | Job search | Intro to intermediate | [Full review and gap check](FDE-48-2026-12-21-求职实战-总复习与查漏.md) (in Chinese) |
 
 <a id="conventions"></a>
 
