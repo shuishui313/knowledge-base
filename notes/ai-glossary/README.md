@@ -59,6 +59,7 @@
 | AI-45 | 预填与解码分离 | Prefill-Decode Disaggregation | 2026-12-19 | [预填与解码分离（Prefill-Decode Disaggregation）](AI-45-预填与解码分离(Prefill-Decode-Disaggregation).md) |
 | AI-46 | 专家混合 | Mixture of Experts | 2026-12-20 | [专家混合（Mixture of Experts）](AI-46-专家混合(Mixture-of-Experts).md) |
 | AI-47 | 模型并行 | Model Parallelism / Tensor & Pipeline Parallelism | 2026-12-21 | [模型并行（Model Parallelism）](AI-47-模型并行(Model-Parallelism).md) |
+| AI-48 | GPU 共享与切分 | GPU Sharing and Partitioning / MIG & MPS | 2026-12-22 | [GPU 共享与切分（GPU Sharing and Partitioning）](AI-48-GPU共享与切分(GPU-Sharing-and-Partitioning).md) |
 
 <a id="conventions"></a>
 
