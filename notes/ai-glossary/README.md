@@ -61,6 +61,7 @@
 | AI-47 | 模型并行 | Model Parallelism / Tensor & Pipeline Parallelism | 2026-12-21 | [模型并行（Model Parallelism）](AI-47-模型并行(Model-Parallelism).md) |
 | AI-48 | GPU 共享与切分 | GPU Sharing and Partitioning / MIG & MPS | 2026-12-22 | [GPU 共享与切分（GPU Sharing and Partitioning）](AI-48-GPU共享与切分(GPU-Sharing-and-Partitioning).md) |
 | AI-49 | GPU 集群调度与编排 | GPU Cluster Scheduling / Gang & Topology-Aware Scheduling | 2026-12-23 | [GPU 集群调度与编排（GPU Cluster Scheduling and Orchestration）](AI-49-GPU集群调度与编排(GPU-Cluster-Scheduling-and-Orchestration).md) |
+| AI-50 | GPU 互联与集合通信 | GPU Interconnect & Collective Communication / NVLink, RDMA & NCCL | 2026-12-24 | [GPU 互联与集合通信（GPU Interconnect and Collective Communication）](AI-50-GPU互联与集合通信(GPU-Interconnect-and-Collective-Communication).md) |
 
 <a id="conventions"></a>
 

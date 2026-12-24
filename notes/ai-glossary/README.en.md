@@ -61,6 +61,7 @@ Short notes on AI terms and techniques. Each note is written in Simplified Chine
 | AI-47 | Model parallelism | Model Parallelism / Tensor & Pipeline Parallelism | 2026-12-21 | [模型并行（Model Parallelism）](AI-47-模型并行(Model-Parallelism).md) (in Chinese) |
 | AI-48 | GPU sharing and partitioning | GPU Sharing and Partitioning / MIG & MPS | 2026-12-22 | [GPU 共享与切分（GPU Sharing and Partitioning）](AI-48-GPU共享与切分(GPU-Sharing-and-Partitioning).md) (in Chinese) |
 | AI-49 | GPU cluster scheduling and orchestration | GPU Cluster Scheduling / Gang & Topology-Aware Scheduling | 2026-12-23 | [GPU 集群调度与编排（GPU Cluster Scheduling and Orchestration）](AI-49-GPU集群调度与编排(GPU-Cluster-Scheduling-and-Orchestration).md) (in Chinese) |
+| AI-50 | GPU interconnect and collective communication | GPU Interconnect & Collective Communication / NVLink, RDMA & NCCL | 2026-12-24 | [GPU 互联与集合通信（GPU Interconnect and Collective Communication）](AI-50-GPU互联与集合通信(GPU-Interconnect-and-Collective-Communication).md) (in Chinese) |
 
 <a id="conventions"></a>
 
