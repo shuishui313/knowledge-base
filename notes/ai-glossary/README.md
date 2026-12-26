@@ -63,6 +63,7 @@
 | AI-49 | GPU 集群调度与编排 | GPU Cluster Scheduling / Gang & Topology-Aware Scheduling | 2026-12-23 | [GPU 集群调度与编排（GPU Cluster Scheduling and Orchestration）](AI-49-GPU集群调度与编排(GPU-Cluster-Scheduling-and-Orchestration).md) |
 | AI-50 | GPU 互联与集合通信 | GPU Interconnect & Collective Communication / NVLink, RDMA & NCCL | 2026-12-24 | [GPU 互联与集合通信（GPU Interconnect and Collective Communication）](AI-50-GPU互联与集合通信(GPU-Interconnect-and-Collective-Communication).md) |
 | AI-51 | 模型编译与算子优化 | Model Compilation & Kernel Optimization / Operator Fusion, FlashAttention & CUDA Graph | 2026-12-25 | [模型编译与算子优化（Model Compilation and Kernel Optimization）](AI-51-模型编译与算子优化(Model-Compilation-and-Kernel-Optimization).md) |
+| AI-52 | 推理基准测试与性能剖析 | Inference Benchmarking & Profiling / Goodput, Roofline & Nsight | 2026-12-26 | [推理基准测试与性能剖析（Inference Benchmarking and Profiling）](AI-52-推理基准测试与性能剖析(Inference-Benchmarking-and-Profiling).md) |
 
 <a id="conventions"></a>
 

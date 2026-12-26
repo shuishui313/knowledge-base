@@ -63,6 +63,7 @@ Short notes on AI terms and techniques. Each note is written in Simplified Chine
 | AI-49 | GPU cluster scheduling and orchestration | GPU Cluster Scheduling / Gang & Topology-Aware Scheduling | 2026-12-23 | [GPU 集群调度与编排（GPU Cluster Scheduling and Orchestration）](AI-49-GPU集群调度与编排(GPU-Cluster-Scheduling-and-Orchestration).md) (in Chinese) |
 | AI-50 | GPU interconnect and collective communication | GPU Interconnect & Collective Communication / NVLink, RDMA & NCCL | 2026-12-24 | [GPU 互联与集合通信（GPU Interconnect and Collective Communication）](AI-50-GPU互联与集合通信(GPU-Interconnect-and-Collective-Communication).md) (in Chinese) |
 | AI-51 | Model compilation and kernel optimization | Model Compilation & Kernel Optimization / Operator Fusion, FlashAttention & CUDA Graph | 2026-12-25 | [模型编译与算子优化（Model Compilation and Kernel Optimization）](AI-51-模型编译与算子优化(Model-Compilation-and-Kernel-Optimization).md) (in Chinese) |
+| AI-52 | Inference benchmarking and profiling | Inference Benchmarking & Profiling / Goodput, Roofline & Nsight | 2026-12-26 | [推理基准测试与性能剖析（Inference Benchmarking and Profiling）](AI-52-推理基准测试与性能剖析(Inference-Benchmarking-and-Profiling).md) (in Chinese) |
 
 <a id="conventions"></a>
 
