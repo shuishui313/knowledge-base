@@ -64,6 +64,7 @@
 | AI-50 | GPU 互联与集合通信 | GPU Interconnect & Collective Communication / NVLink, RDMA & NCCL | 2026-12-24 | [GPU 互联与集合通信（GPU Interconnect and Collective Communication）](AI-50-GPU互联与集合通信(GPU-Interconnect-and-Collective-Communication).md) |
 | AI-51 | 模型编译与算子优化 | Model Compilation & Kernel Optimization / Operator Fusion, FlashAttention & CUDA Graph | 2026-12-25 | [模型编译与算子优化（Model Compilation and Kernel Optimization）](AI-51-模型编译与算子优化(Model-Compilation-and-Kernel-Optimization).md) |
 | AI-52 | 推理基准测试与性能剖析 | Inference Benchmarking & Profiling / Goodput, Roofline & Nsight | 2026-12-26 | [推理基准测试与性能剖析（Inference Benchmarking and Profiling）](AI-52-推理基准测试与性能剖析(Inference-Benchmarking-and-Profiling).md) |
+| AI-53 | 分布式训练与容错 | Distributed Training & Fault Tolerance / DDP, ZeRO/FSDP & Checkpointing | 2026-12-27 | [分布式训练与容错（Distributed Training and Fault Tolerance）](AI-53-分布式训练与容错(Distributed-Training-and-Fault-Tolerance).md) |
 
 <a id="conventions"></a>
 
