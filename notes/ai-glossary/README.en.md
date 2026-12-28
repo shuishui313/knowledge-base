@@ -65,6 +65,7 @@ Short notes on AI terms and techniques. Each note is written in Simplified Chine
 | AI-51 | Model compilation and kernel optimization | Model Compilation & Kernel Optimization / Operator Fusion, FlashAttention & CUDA Graph | 2026-12-25 | [模型编译与算子优化（Model Compilation and Kernel Optimization）](AI-51-模型编译与算子优化(Model-Compilation-and-Kernel-Optimization).md) (in Chinese) |
 | AI-52 | Inference benchmarking and profiling | Inference Benchmarking & Profiling / Goodput, Roofline & Nsight | 2026-12-26 | [推理基准测试与性能剖析（Inference Benchmarking and Profiling）](AI-52-推理基准测试与性能剖析(Inference-Benchmarking-and-Profiling).md) (in Chinese) |
 | AI-53 | Distributed training and fault tolerance | Distributed Training & Fault Tolerance / DDP, ZeRO/FSDP & Checkpointing | 2026-12-27 | [分布式训练与容错（Distributed Training and Fault Tolerance）](AI-53-分布式训练与容错(Distributed-Training-and-Fault-Tolerance).md) (in Chinese) |
+| AI-54 | AI storage and data pipelines | AI Storage & Data Pipelines / Object Storage, Parallel FS, WebDataset & Model Loading | 2026-12-28 | [AI 存储与数据管线（AI Storage and Data Pipelines）](AI-54-AI存储与数据管线(AI-Storage-and-Data-Pipelines).md) (in Chinese) |
 
 <a id="conventions"></a>
 
