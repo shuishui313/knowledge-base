@@ -44,11 +44,10 @@ assert(home.includes('/knowledge-base/fde/'), 'home missing /knowledge-base/fde/
 assert(home.includes('/knowledge-base/ai/'), 'home missing /knowledge-base/ai/ link')
 assert(home.includes('/knowledge-base/algorithms/'), 'home missing /knowledge-base/algorithms/ link')
 assert(home.includes('/knowledge-base/notes/'), 'home missing /knowledge-base/notes/ link')
-assert(home.includes('最近更新'), 'home missing recent updates section')
+// docs/declined.md forbids a latest-updates module on the homepage; do not require it here
 assert(home.includes('FDE-01'), 'home missing FDE-01 starter CTA')
 assert(!home.includes('kb-metric-ledger'), 'standalone 5-column dashboard stats bar should be removed')
 assert(home.includes('data-prism-card'), 'home missing Stage 3A living module cards')
-assert(home.includes('data-recent-mercury'), 'home missing Stage 3A mercury recent tracker')
 assert(home.includes('kb-next-strip'), 'home missing Stage 3A interactive next strip')
 assert(home.includes('data-morph-nav'), 'home missing Stage 3A morphing navbar')
 assert(home.includes('data-glass-host'), 'home missing Liquid Glass interactive controls')

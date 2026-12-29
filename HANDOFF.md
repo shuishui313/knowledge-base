@@ -21,7 +21,7 @@
 
 - **GitHub Actions 部署**：Run `#47777448135`（提交 `94a3c6b`，`Deploy GitHub Pages`）已 `completed / success` 发布上线；并在 `feat/glossary-redirect` 补充 `/knowledge-base/glossary/` → `/knowledge-base/ai/` 静态重定向兼容路由。
 - **线上全路由与静态资源实测（Chrome DevTools 实测 `https://shuishui313.github.io/knowledge-base/`）**：
-  - 首页 `/knowledge-base/`：HTTP `200`（变形浮岛顶栏、阅读记忆 CTA、4 张活体微缩交互卡片、最近更新 5 条、交互收尾带均正常加载）。
+  - 首页 `/knowledge-base/`：HTTP `200`（变形浮岛顶栏、阅读记忆 CTA、4 张活体微缩交互卡片、交互收尾带均正常加载。按 [docs/declined.md](docs/declined.md)，首页不要「最近更新」模块；当时验收记录里的这一块与该规则冲突，此处按规则改正）。
   - 二级模块页 `/fde/`、`/ai/`（及 `/glossary/` 静态重定向）、`/algorithms/`、`/notes/`：全部 HTTP `200`（双栏悬浮预览、`J/K` 键盘切换、Liquid Glass 分段筛选、71 条 YouTube Lite Embed + 可拖拽 PiP、8 份 Prompt 行内变量编辑与 SVG 形变复制均正常）。
   - 三级沉浸阅读页（抽检 `/fde/FDE-01/`、`/ai/AI-01/`、`/algorithms/ALG-01/`、`/notes/code-review/`）：全部 HTTP `200`（`1280px` 全宽竖屏单色瓷面分层、顶部 2px 进度线、Scroll-Spy `TocGlassPopover`、KaTeX 公式字体、`[/]` 快捷键切篇与延伸观看 Lite 播放全部正常，零静态资源 `404`，零控制台报错）。
   - **Pagefind `⌘K` 中文静态检索**：`/knowledge-base/pagefind/pagefind.js`、WASM 与 `zh-hans` 索引分片在线全部 HTTP `200`（索引 96 篇正文 / 44,725 词），线上实测检索「幻觉」实时返回命中条目与 `<mark>` 高亮摘要。
