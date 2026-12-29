@@ -66,6 +66,7 @@ Short notes on AI terms and techniques. Each note is written in Simplified Chine
 | AI-52 | Inference benchmarking and profiling | Inference Benchmarking & Profiling / Goodput, Roofline & Nsight | 2026-12-26 | [推理基准测试与性能剖析（Inference Benchmarking and Profiling）](AI-52-推理基准测试与性能剖析(Inference-Benchmarking-and-Profiling).md) (in Chinese) |
 | AI-53 | Distributed training and fault tolerance | Distributed Training & Fault Tolerance / DDP, ZeRO/FSDP & Checkpointing | 2026-12-27 | [分布式训练与容错（Distributed Training and Fault Tolerance）](AI-53-分布式训练与容错(Distributed-Training-and-Fault-Tolerance).md) (in Chinese) |
 | AI-54 | AI storage and data pipelines | AI Storage & Data Pipelines / Object Storage, Parallel FS, WebDataset & Model Loading | 2026-12-28 | [AI 存储与数据管线（AI Storage and Data Pipelines）](AI-54-AI存储与数据管线(AI-Storage-and-Data-Pipelines).md) (in Chinese) |
+| AI-55 | GPU cluster monitoring and fault management | GPU Telemetry & Hardware Fault Management / DCGM, ECC, Xid & Self-Healing | 2026-12-29 | [GPU 集群监控与故障治理（GPU Telemetry and Hardware Fault Management）](AI-55-GPU集群监控与故障治理(GPU-Telemetry-and-Hardware-Fault-Management).md) (in Chinese) |
 
 <a id="conventions"></a>
 
