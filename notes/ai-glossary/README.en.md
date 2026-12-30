@@ -67,6 +67,7 @@ Short notes on AI terms and techniques. Each note is written in Simplified Chine
 | AI-53 | Distributed training and fault tolerance | Distributed Training & Fault Tolerance / DDP, ZeRO/FSDP & Checkpointing | 2026-12-27 | [分布式训练与容错（Distributed Training and Fault Tolerance）](AI-53-分布式训练与容错(Distributed-Training-and-Fault-Tolerance).md) (in Chinese) |
 | AI-54 | AI storage and data pipelines | AI Storage & Data Pipelines / Object Storage, Parallel FS, WebDataset & Model Loading | 2026-12-28 | [AI 存储与数据管线（AI Storage and Data Pipelines）](AI-54-AI存储与数据管线(AI-Storage-and-Data-Pipelines).md) (in Chinese) |
 | AI-55 | GPU cluster monitoring and fault management | GPU Telemetry & Hardware Fault Management / DCGM, ECC, Xid & Self-Healing | 2026-12-29 | [GPU 集群监控与故障治理（GPU Telemetry and Hardware Fault Management）](AI-55-GPU集群监控与故障治理(GPU-Telemetry-and-Hardware-Fault-Management).md) (in Chinese) |
+| AI-56 | GPU container runtime and cold-start optimization | GPU Container Runtime & Cold-Start Optimization / CDI, Lazy Pulling & Warmup | 2026-12-30 | [GPU 容器运行时与冷启动优化（GPU Container Runtime and Cold-Start Optimization）](AI-56-GPU容器运行时与冷启动优化(GPU-Container-Runtime-and-Cold-Start-Optimization).md) (in Chinese) |
 
 <a id="conventions"></a>
 
