@@ -2,7 +2,7 @@
 
 ## 解决什么
 
-把每天 9:00 推送的那一课整理进 `notes/hk-fde/`，并让中英索引都能点到。课程顺序见 [docs/fde-syllabus.md](../../../docs/fde-syllabus.md)。
+FDE 48 课已写完。若以后再补一课，仍按本页整理进 `notes/hk-fde/`，并让中英索引都能点到。课程顺序见 [docs/fde-syllabus.md](../../../docs/fde-syllabus.md)。日常更新先看 [docs/fde-job-plan.md](../../../docs/fde-job-plan.md)。
 
 ## 怎么用
 

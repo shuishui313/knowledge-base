@@ -1,10 +1,10 @@
 # 维护步骤
 
-四份短说明，对应这个库最常加的四种内容。
+短说明，对应这个库最常加的内容和每日更新。
 
 **中文** | [English](README.en.md)
 
-[短课](#lessons) · [笔记](#notes) · [算法](#algorithms) · [模板](#templates)
+[短课](#lessons) · [笔记](#notes) · [算法](#algorithms) · [模板](#templates) · [每日更新](#daily)
 
 <a id="lessons"></a>
 
@@ -29,5 +29,11 @@
 ## 模板
 
 [Prompt 模板](prompt-template/README.md)：按 Role / Task / Requirements / Output Format 加一个模板，并更新 `prompt-templates/` 的两份索引。
+
+<a id="daily"></a>
+
+## 每日更新
+
+[每日更新](daily-update/README.md)：按 [docs/fde-job-plan.md](../../docs/fde-job-plan.md) 的队列，每天只做一件事。
 
 总入口：[README.md](../../README.md)。

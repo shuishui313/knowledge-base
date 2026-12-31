@@ -7,6 +7,7 @@
 1. [docs/decisions.md](docs/decisions.md)
 2. [docs/declined.md](docs/declined.md)
 3. 本文件
+4. 若任务是每日更新或求职准备，再读 [docs/fde-job-plan.md](docs/fde-job-plan.md)
 
 ## 双语 README
 
@@ -24,7 +25,7 @@
 
 路径：`notes/hk-fde/`。一课一个文件：`FDE-NN-YYYY-MM-DD-主题简述.md`（`NN` 与 Day 相同，两位数字）。编号不复用、不重排。课程顺序按 [docs/fde-syllabus.md](docs/fde-syllabus.md)。
 
-每课的原稿来自每天 9:00 的 FDE 学习推送，入库时只做格式整理：文首元数据行，去掉「回顾」，复述题变成「自测」，补第二题和参考答案。
+FDE 48 课已写完。若再补课，原稿仍按短课格式整理：文首元数据行，去掉「回顾」，复述题变成「自测」，补第二题和参考答案。不要在课程表未改之前新开 FDE-49。
 
 顺序：场景 → 类比 → 原理（解决什么问题、怎么工作、会在哪里坏）→ FDE 视角 → 面试怎么问 → 一句话带走 → 自测两题，答案收在 `<details><summary>参考答案</summary>`。第 2 题换一类雇主（AI 原生 / 产品公司、大厂云与平台、咨询与系统集成、甲方企业内部）再问。
 
@@ -67,4 +68,4 @@
 
 ## English
 
-The body above is Simplified Chinese. Use separate `README.md` and `README.en.md` files. Switch them with the top-bar links, never with a details widget. FDE lessons go scenario, analogy, how it works, FDE view, interview question, one-line takeaway, then two quiz questions, with answers inside `<details><summary>参考答案</summary>`; they follow docs/fde-syllabus.md. Algorithm notes open with hiring, then applicable and not-applicable scenarios, then the same lesson shape. Glossary notes keep their own headings and still lead with hiring, plus 「面试怎么说」 and exactly two quiz questions. All three lead with Hong Kong FDE hiring and differ by company type (AI-native product companies, big-tech cloud platforms, consulting and system integrators, in-house teams); use a comparison table only when it helps. Label public interview patterns 「公开面经里的常见问法」; do not invent a quote, candidate story, or verbatim question from a named bank or insurer. One quiz question switches company type. Do not create or link an unwritten next lesson. Filenames include the serial from the start: `FDE-NN-YYYY-MM-DD-主题简述.md`, `AI-NN-中文名(English).md`, `ALG-NN-中文名(English).md`. Never reuse or renumber an assigned serial. Do not invent links. When the task says to push `main`, fetch `origin main` first and push that branch. When you add a note, lesson, algorithm, or template, update both README indexes. Do not change EveryNews, MediaMgDashboard, or ruflo from this repo. The public site is Knowledge Base at https://shuishui313.github.io/knowledge-base/; do not rewrite notes for the web, do not add a latest-updates module or progress UI, do not animate the hero title on entrance, do not show publish dates in chrome, and leave Day labels and reading time as they are for now; the full interface rules are in skills/knowledge-base/SKILL.md.
+The body above is Simplified Chinese. Use separate `README.md` and `README.en.md` files. Switch them with the top-bar links, never with a details widget. FDE lessons go scenario, analogy, how it works, FDE view, interview question, one-line takeaway, then two quiz questions, with answers inside `<details><summary>参考答案</summary>`; they follow docs/fde-syllabus.md. Algorithm notes open with hiring, then applicable and not-applicable scenarios, then the same lesson shape. Glossary notes keep their own headings and still lead with hiring, plus 「面试怎么说」 and exactly two quiz questions. All three lead with Hong Kong FDE and related AI hiring and differ by company type (AI-native product companies, big-tech cloud platforms, consulting and system integrators, in-house teams); use a comparison table only when it helps. Label public interview patterns 「公开面经里的常见问法」; do not invent a quote, candidate story, or verbatim question from a named bank or insurer. One quiz question switches company type. The 48 FDE lessons are written; do not open FDE-49 unless the syllabus changes. Daily updates follow docs/fde-job-plan.md. Do not create or link an unwritten next lesson. Filenames include the serial from the start: `FDE-NN-YYYY-MM-DD-主题简述.md`, `AI-NN-中文名(English).md`, `ALG-NN-中文名(English).md`. Never reuse or renumber an assigned serial. Do not invent links. When the task says to push `main`, fetch `origin main` first and push that branch. When you add a note, lesson, algorithm, or template, update both README indexes. Do not change EveryNews, MediaMgDashboard, or ruflo from this repo. The public site is Knowledge Base at https://shuishui313.github.io/knowledge-base/; do not rewrite notes for the web, do not add a latest-updates module or progress UI, do not animate the hero title on entrance, do not show publish dates in chrome, and leave Day labels and reading time as they are for now; the full interface rules are in skills/knowledge-base/SKILL.md.

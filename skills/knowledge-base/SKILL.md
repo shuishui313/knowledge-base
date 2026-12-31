@@ -27,7 +27,7 @@ description: Maintain shuishui313/knowledge-base and its public Knowledge Base s
 
 需要改的索引：仓库根、`notes/hk-fde/`、`notes/ai-glossary/`、`notes/ai-algorithms/`、`prompt-templates/`。
 
-## 四种内容
+## 内容类型
 
 | 内容 | 放哪 | 步骤 |
 |------|------|------|
@@ -35,6 +35,7 @@ description: Maintain shuishui313/knowledge-base and its public Knowledge Base s
 | AI 科普笔记 | `notes/ai-glossary/` | [examples/recipes/ai-glossary-note](../../examples/recipes/ai-glossary-note/README.md) |
 | AI 算法笔记 | `notes/ai-algorithms/` | [examples/recipes/ai-algorithm-note](../../examples/recipes/ai-algorithm-note/README.md) |
 | Prompt 模板 | `prompt-templates/` | [examples/recipes/prompt-template](../../examples/recipes/prompt-template/README.md) |
+| 每日更新 | 按求职计划队列 | [examples/recipes/daily-update](../../examples/recipes/daily-update/README.md) |
 
 源文件小标题只写名称（场景、定义、适合什么），不要写「一、」「二、」或「1. 场景」。页面会统一加 01、02、03。已带中文序号的标题不要再叠一层编号。
 
@@ -44,7 +45,7 @@ AI 算法笔记先写招聘切入，再写适用场景和不适用场景，然�
 
 AI 科普笔记保持自己的分节，但同样先写招聘要考的那一层，并加上「面试怎么说」和恰好两道自测。
 
-三类笔记都以香港 FDE 招聘要考的内容为主。雇主类型按香港真实在招的四类：AI 原生 / 产品公司、大厂云与平台、咨询与系统集成、甲方企业内部（银行保险、地产、基金）。只在真正有帮助时放一张对照表。公开面经只标明「公开面经里的常见问法」，不编造具名银行或保险公司的原话、候选人故事或逐字题。可以有短的拓展补充。「面试怎么说」是一段 45–60 秒的英文口语回答，加一句中文提示；跟客户用对方习惯的语言（粤语或普通话）讲清楚，用英文把结论写下来。自测两题，其中一题换成另一类公司。还没写的算法下一篇只预告题目，不建文件、不放链接。
+三类笔记都以香港 FDE 和相关 AI 岗招聘要考的内容为主。雇主类型按香港真实在招的四类：AI 原生 / 产品公司、大厂云与平台、咨询与系统集成、甲方企业内部（银行保险、地产、基金）。只在真正有帮助时放一张对照表。公开面经只标明「公开面经里的常见问法」，不编造具名银行或保险公司的原话、候选人故事或逐字题。可以有短的拓展补充。「面试怎么说」是一段 45–60 秒的英文口语回答，加一句中文提示；跟客户用对方习惯的语言（粤语或普通话）讲清楚，用英文把结论写下来。自测两题，其中一题换成另一类公司。还没写的算法下一篇只预告题目，不建文件、不放链接。
 
 新模板沿用 `Role / Task / Requirements / Output Format`，对照 `prompt-templates/code-review.md`。
 
@@ -112,6 +113,6 @@ FDE 短课和 AI 算法笔记放在参考答案之后、系列导航之前。AI 
 
 ## English
 
-Read `docs/decisions.md` and `docs/declined.md` first; both are in Chinese. Keep bilingual indexes as two files with the top-bar switcher above, including `notes/ai-algorithms/`. FDE lessons go scene, concept, Hong Kong example, 「面试怎么说」, drill, then two quiz questions, with answers inside `<details><summary>参考答案</summary>`. Algorithm notes open with a hiring section, then applicable and not-applicable scenarios, then the same lesson shape, and the index keeps an applicable-scenarios column. Glossary notes keep their own headings and still lead with hiring, plus 「面试怎么说」 and exactly two quiz questions. All three lead with Hong Kong FDE hiring. Answers differ by company type (virtual bank or insurer, logistics, public counter, AI product or solutions company): one type in depth, the others in one comparison table. Label public interview patterns 「公开面经里的常见问法」; do not invent a quote, candidate story, or verbatim question from a named bank or insurer. 「面试怎么说」 is about one minute of English a candidate can say, plus Cantonese on site and English for the written confirmation. One quiz question switches company type. Do not create or link an algorithm lesson that has no file yet. Filenames include the serial from the start: `FDE-NN-YYYY-MM-DD-主题简述.md` (NN matches Day), `AI-NN-中文名(English).md` (NN follows the index date), `ALG-NN-中文名(English).md` (NN is the lesson order). Never reuse or renumber an assigned serial. Optional YouTube links go in `延伸观看` (Related watching): at most 2 per series per day, only a relatively popular explainer, one short lesson, or an insightful take; skip ordinary long or generic courses; omit the section if none qualify; do not write view counts. Update both indexes when you add a file. Do not invent links. Do not edit EveryNews, MediaMgDashboard, or ruflo from this repo. Push `main` only when the task says to, after fetching `origin main`.
+Read `docs/decisions.md` and `docs/declined.md` first; both are in Chinese. Keep bilingual indexes as two files with the top-bar switcher above, including `notes/ai-algorithms/`. FDE lessons go scene, concept, Hong Kong example, 「面试怎么说」, drill, then two quiz questions, with answers inside `<details><summary>参考答案</summary>`. Algorithm notes open with a hiring section, then applicable and not-applicable scenarios, then the same lesson shape, and the index keeps an applicable-scenarios column. Glossary notes keep their own headings and still lead with hiring, plus 「面试怎么说」 and exactly two quiz questions. All three lead with Hong Kong FDE hiring. Answers differ by company type (virtual bank or insurer, logistics, public counter, AI product or solutions company): one type in depth, the others in one comparison table. Label public interview patterns 「公开面经里的常见问法」; do not invent a quote, candidate story, or verbatim question from a named bank or insurer. 「面试怎么说」 is about one minute of English a candidate can say, plus Cantonese or Mandarin when the client uses that language, and English for the written confirmation. One quiz question switches company type. Do not create or link an algorithm lesson that has no file yet. Filenames include the serial from the start: `FDE-NN-YYYY-MM-DD-主题简述.md` (NN matches Day), `AI-NN-中文名(English).md` (NN follows the index date), `ALG-NN-中文名(English).md` (NN is the lesson order). Never reuse or renumber an assigned serial. Optional YouTube links go in `延伸观看` (Related watching): at most 2 per series per day, only a relatively popular explainer, one short lesson, or an insightful take; skip ordinary long or generic courses; omit the section if none qualify; do not write view counts. Update both indexes when you add a file. Do not invent links. Do not edit EveryNews, MediaMgDashboard, or ruflo from this repo. Push `main` only when the task says to, after fetching `origin main`.
 
 The public site is named Knowledge Base. Do not add a 「最近更新」 module or progress UI, and do not animate the hero title on entrance. Do not show publish dates in UI chrome. Homepage motion is scheme B only: the instrument recedes on scroll, and the three track cards reveal when that section enters; catalog chips are pinned to the card bottom. Desktop track cards are 248px minimum and lesson cards are 220px. Source headings stay unnumbered words such as 场景 or 定义; do not write 一、二、三, because the site adds 01, 02, 03.

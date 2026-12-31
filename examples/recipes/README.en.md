@@ -1,10 +1,10 @@
 # Maintenance recipes
 
-Four short guides for the content this repo adds most often. Each guide is in Chinese.
+Short guides for the content this repo adds most often, plus the daily update. Each guide is in Chinese.
 
 [中文](README.md) | **English**
 
-[Lesson](#lesson) · [Glossary](#glossary) · [Algorithm](#algorithm) · [Template](#template)
+[Lesson](#lesson) · [Glossary](#glossary) · [Algorithm](#algorithm) · [Template](#template) · [Daily](#daily)
 
 <a id="lesson"></a>
 
@@ -29,5 +29,11 @@ Four short guides for the content this repo adds most often. Each guide is in Ch
 ## Template
 
 [Prompt template](prompt-template/README.md) (in Chinese): add a Role / Task / Requirements / Output Format template and update both `prompt-templates/` indexes.
+
+<a id="daily"></a>
+
+## Daily
+
+[Daily update](daily-update/README.md) (in Chinese): follow the queue in [docs/fde-job-plan.md](../../docs/fde-job-plan.md) (in Chinese) and do one item a day.
 
 Hub: [README.md](../../README.md) · [English](../../README.en.md).

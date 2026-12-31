@@ -2,7 +2,7 @@
 
 ## 解决什么
 
-加一篇 AI 名词或技术笔记，并让 `notes/ai-glossary/` 的中英索引都能点到它。学习节奏大约每天 9:30 一篇，那不是本仓库里的定时脚本。见 [docs/decisions.md](../../../docs/decisions.md)。
+加一篇 AI 名词或技术笔记，并让 `notes/ai-glossary/` 的中英索引都能点到它。每日是否写新篇，看 [docs/fde-job-plan.md](../../../docs/fde-job-plan.md) 的队列，不要再按「每天 9:30 一篇」自行加更。
 
 ## 怎么用
 

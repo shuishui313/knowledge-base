@@ -1,6 +1,6 @@
 # Hong Kong FDE short lessons
 
-One lesson a day, following the order of a real FDE engagement: the role and market, discovery, integration, LLM applications, deployment, security, delivery, and interviews. Full syllabus: [docs/fde-syllabus.md](../../docs/fde-syllabus.md) (in Chinese).
+All 48 lessons are written, following the order of a real FDE engagement: the role and market, discovery, integration, LLM applications, deployment, security, delivery, and interviews. Full syllabus: [docs/fde-syllabus.md](../../docs/fde-syllabus.md) (in Chinese). Later daily updates follow [docs/fde-job-plan.md](../../docs/fde-job-plan.md) (in Chinese).
 
 [中文](README.md) | **English**
 

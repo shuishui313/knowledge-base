@@ -1,6 +1,6 @@
 # Gss 知识库
 
-我准备香港 Forward Deployed Engineer（FDE）岗位时的学习笔记和练手项目。背景是大厂后端 / 架构，现在补需求发现、LLM 应用和客户交付这几块。
+香港 FDE 和相关 AI 岗位的学习笔记和练手项目。相关岗位包括 AI Engineer、MLOps 和 AI infra。内容覆盖需求发现、LLM 应用、客户交付，以及推理和 MLOps。
 
 **中文** | [English](README.en.md)
 
@@ -14,7 +14,7 @@
 
 | 项目 | 做了什么 | 路径 |
 |------|----------|------|
-| HK Policy RAG | 基于香港政府公开指引的问答服务：混合检索、带引用回答、证据不足时拒答、按角色过滤、评测集和 Docker 部署，附一页 FDE 式的 scope 文档 | [labs/hk-policy-rag](labs/hk-policy-rag/README.zh.md) |
+| HK Policy RAG | 基于香港政府公开指引的问答服务：混合检索、带引用回答、证据不足时拒答、按角色过滤、评测集和 Docker 部署，附一页 FDE 式的 scope 文档。这是仓库里能跑的练习，不是当前的旗舰作品 | [labs/hk-policy-rag](labs/hk-policy-rag/README.zh.md) |
 
 <a id="sections"></a>
 
@@ -22,14 +22,16 @@
 
 | 分区 | 内容 | 路径 |
 |------|------|------|
-| 香港 FDE 短课 | 每天一课，按真实 FDE 项目的顺序讲：场景→类比→原理→面试→自测 | [notes/hk-fde](notes/hk-fde/README.md) |
+| 香港 FDE 短课 | 48 课，按真实 FDE 项目的顺序讲：场景→类比→原理→面试→自测 | [notes/hk-fde](notes/hk-fde/README.md) |
 | AI 科普 | 常见 AI 名词，讲清原理、坑和面试怎么答 | [notes/ai-glossary](notes/ai-glossary/README.md) |
 | AI 算法 | 从易到难的算法，讲清什么时候用、什么时候别用 | [notes/ai-algorithms](notes/ai-algorithms/README.md) |
 | Prompt 模板 | 代码审查、PRD、测试用例等 8 个常用模板 | [prompt-templates](prompt-templates/README.md) |
 
 FDE 课程表：[docs/fde-syllabus.md](docs/fde-syllabus.md)
-审阅笔记：[Review notes](docs/review-notes.md) —  独立审阅建议，含待补的 FDE-40 到 FDE-48、RAG 下一步。
-FDE 短课进度：39/48，求职实战模块待补。
+求职计划：[docs/fde-job-plan.md](docs/fde-job-plan.md)
+AI infra 阅读路径：[docs/ai-infra-path.md](docs/ai-infra-path.md)
+审阅笔记：[Review notes](docs/review-notes.md)
+FDE 短课进度：48/48。求职实战课已写入，市场课见 FDE-03 的最后核实日期。
 
 <a id="site"></a>
 

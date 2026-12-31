@@ -1,7 +1,7 @@
 # 香港 FDE 课程表
-来源岗位：KBQuest、Fano Labs、ByteDance BytePlus、Retell AI、Deloitte Digital、Nan Fung、NeuroBrain、Schonfeld、OptiMax AI 等香港 FDE JD。
+来源岗位：KBQuest、Fano Labs、ByteDance BytePlus、Retell AI、Deloitte Digital、Nan Fung、NeuroBrain、Schonfeld、OptiMax AI 等香港 FDE JD。这份名单是写课时的来源，不是 2026-12-31 仍在招的名单。当天核对过的岗位见 FDE-03。
 共同要求：客户需求挖掘与范围定义 → 原型 → 生产级交付（Python/TypeScript/Go、REST API/webhook、SQL、云/Docker/K8s）→ LLM 应用（RAG、Agent、评测、guardrails）→ 安全合规 → 上线后采用与交接；强沟通、能面对模糊。
-顺序：先建立「FDE 到底做什么」的全景，再按一个真实项目的生命周期往下走。每天一课，按编号推进。
+顺序：先建立「FDE 到底做什么」的全景，再按一个真实项目的生命周期往下走。48 课已在 2026-12-21 写完。之后不要按「每天一课」新开编号，每日更新见 [fde-job-plan.md](fde-job-plan.md)。
 
 ## 模块 A：FDE 是什么（全景）
 1. FDE 是什么：和 SWE、Solutions Engineer、售前、咨询的区别（Palantir 起源，为何 AI 公司都在招）

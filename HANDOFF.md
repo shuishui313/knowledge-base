@@ -6,7 +6,7 @@
 
 ## 1. 分支与内容保护约定
 
-- **仓库路径**：`/Users/shuishui/knowledge-base`
+- **仓库路径**：以当前工作区为准。本机常见路径是 `/Users/shuishui/Downloads/gsspai/knowledge-base`。旧交接稿里的 `/Users/shuishui/knowledge-base` 不要再用。
 - **日常分支策略**：
   - **`main` 分支保持干净**：日常新增或修订 Markdown 笔记（`notes/`、`prompt-templates/`）按 [AGENTS.md](AGENTS.md) 直接在最新 `main` 提交推送，GitHub Actions 自动增量构建上线。
   - **前端 UI 改动一律走 `feat/*` 分支**：凡涉及 `site/`（界面、样式、组件、扫描器、路由）或 `.github/workflows/` 的改动，必须从最新 `origin/main` 切出独立 `feat/*` 分支开发，本地执行 `cd site && npm run build`（含 Pagefind 与 `verify-dist.mjs`）验证通过后再合并回 `main`。
@@ -21,10 +21,10 @@
 
 - **GitHub Actions 部署**：Run `#47777448135`（提交 `94a3c6b`，`Deploy GitHub Pages`）已 `completed / success` 发布上线；并在 `feat/glossary-redirect` 补充 `/knowledge-base/glossary/` → `/knowledge-base/ai/` 静态重定向兼容路由。
 - **线上全路由与静态资源实测（Chrome DevTools 实测 `https://shuishui313.github.io/knowledge-base/`）**：
-  - 首页 `/knowledge-base/`：HTTP `200`（变形浮岛顶栏、阅读记忆 CTA、4 张活体微缩交互卡片、交互收尾带均正常加载。按 [docs/declined.md](docs/declined.md)，首页不要「最近更新」模块；当时验收记录里的这一块与该规则冲突，此处按规则改正）。
+  - 首页 `/knowledge-base/`：HTTP `200`（变形浮岛顶栏、阅读记忆 CTA、4 张活体微缩交互卡片、交互收尾带均正常加载。按 [docs/declined.md](docs/declined.md)，首页不要「最近更新」模块。2026-12-31 核对 `site/src/pages/index.astro` 时，页面里仍有「最近更新」区块。去掉它属于 `site/` 改动，要走 `feat/*` 分支，这次没有改站点代码）。
   - 二级模块页 `/fde/`、`/ai/`（及 `/glossary/` 静态重定向）、`/algorithms/`、`/notes/`：全部 HTTP `200`（双栏悬浮预览、`J/K` 键盘切换、Liquid Glass 分段筛选、71 条 YouTube Lite Embed + 可拖拽 PiP、8 份 Prompt 行内变量编辑与 SVG 形变复制均正常）。
   - 三级沉浸阅读页（抽检 `/fde/FDE-01/`、`/ai/AI-01/`、`/algorithms/ALG-01/`、`/notes/code-review/`）：全部 HTTP `200`（`1280px` 全宽竖屏单色瓷面分层、顶部 2px 进度线、Scroll-Spy `TocGlassPopover`、KaTeX 公式字体、`[/]` 快捷键切篇与延伸观看 Lite 播放全部正常，零静态资源 `404`，零控制台报错）。
-  - **Pagefind `⌘K` 中文静态检索**：`/knowledge-base/pagefind/pagefind.js`、WASM 与 `zh-hans` 索引分片在线全部 HTTP `200`（索引 96 篇正文 / 44,725 词），线上实测检索「幻觉」实时返回命中条目与 `<mark>` 高亮摘要。
+  - **Pagefind `⌘K` 中文静态检索**：`/knowledge-base/pagefind/pagefind.js`、WASM 与 `zh-hans` 索引分片在线全部 HTTP `200`（当时索引 96 篇正文 / 44,725 词；这是上线验收快照，不是 2026-12-31 的篇数），线上实测检索「幻觉」实时返回命中条目与 `<mark>` 高亮摘要。
   - **分发与 SEO 元信息**：`/knowledge-base/rss.xml`、`sitemap-index.xml`、`sitemap-0.xml`、`og-cover.svg`、`favicon.svg` 全部 HTTP `200`。
 - **代码质检基线**：
   - `modern-web-guidance legacy-scan`：**0 findings**
@@ -92,7 +92,7 @@
 ## 5. 本地常用命令
 
 ```bash
-cd /Users/shuishui/knowledge-base/site
+cd site
 npm run dev      # 开发预览（http://localhost:4321/knowledge-base/，⌘K 自动使用回退索引）
 npm run build    # 完整生产构建（Astro + Pagefind 中文索引 + verify-dist.mjs 门禁校验）
 npm run preview  # 预览完整静态产物（http://127.0.0.1:4321/knowledge-base/，含 Pagefind 全文检索）

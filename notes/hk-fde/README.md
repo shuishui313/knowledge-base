@@ -1,6 +1,6 @@
 # 香港 FDE 短课
 
-每天一课，按一个真实 FDE 项目的顺序往下讲：岗位与市场 → 需求发现 → 系统集成 → LLM 应用 → 部署 → 安全合规 → 交付 → 面试。完整课程表见 [docs/fde-syllabus.md](../../docs/fde-syllabus.md)。
+48 课已经写完，按一个真实 FDE 项目的顺序往下讲：岗位与市场 → 需求发现 → 系统集成 → LLM 应用 → 部署 → 安全合规 → 交付 → 面试。完整课程表见 [docs/fde-syllabus.md](../../docs/fde-syllabus.md)。之后的每日更新见 [docs/fde-job-plan.md](../../docs/fde-job-plan.md)。
 
 **中文** | [English](README.en.md)
 
