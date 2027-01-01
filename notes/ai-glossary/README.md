@@ -69,6 +69,7 @@
 | AI-55 | GPU 集群监控与故障治理 | GPU Telemetry & Hardware Fault Management / DCGM, ECC, Xid & Self-Healing | 2026-12-29 | [GPU 集群监控与故障治理（GPU Telemetry and Hardware Fault Management）](AI-55-GPU集群监控与故障治理(GPU-Telemetry-and-Hardware-Fault-Management).md) |
 | AI-56 | GPU 容器运行时与冷启动优化 | GPU Container Runtime & Cold-Start Optimization / CDI, Lazy Pulling & Warmup | 2026-12-30 | [GPU 容器运行时与冷启动优化（GPU Container Runtime and Cold-Start Optimization）](AI-56-GPU容器运行时与冷启动优化(GPU-Container-Runtime-and-Cold-Start-Optimization).md) |
 | AI-57 | AI 算力成本工程与 FinOps | AI FinOps & GPU Cost Engineering / Goodput/$, TCO, Spot & Chargeback | 2026-12-31 | [AI 算力成本工程与 FinOps（AI FinOps and GPU Cost Engineering）](AI-57-AI算力成本工程与FinOps(AI-FinOps-and-GPU-Cost-Engineering).md) |
+| AI-58 | 智能体编排 | Agent Orchestration / State, Checkpointing, Interrupt-Resume & Trajectory Eval | 2027-01-01 | [智能体编排（Agent Orchestration）](AI-58-智能体编排(Agent-Orchestration).md) |
 
 <a id="conventions"></a>
 
