@@ -70,6 +70,7 @@ Short notes on AI terms and techniques. Each note is written in Simplified Chine
 | AI-56 | GPU container runtime and cold-start optimization | GPU Container Runtime & Cold-Start Optimization / CDI, Lazy Pulling & Warmup | 2026-12-30 | [GPU 容器运行时与冷启动优化（GPU Container Runtime and Cold-Start Optimization）](AI-56-GPU容器运行时与冷启动优化(GPU-Container-Runtime-and-Cold-Start-Optimization).md) (in Chinese) |
 | AI-57 | AI FinOps and GPU cost engineering | AI FinOps & GPU Cost Engineering / Goodput/$, TCO, Spot & Chargeback | 2026-12-31 | [AI 算力成本工程与 FinOps（AI FinOps and GPU Cost Engineering）](AI-57-AI算力成本工程与FinOps(AI-FinOps-and-GPU-Cost-Engineering).md) (in Chinese) |
 | AI-58 | Agent orchestration | Agent Orchestration / State, Checkpointing, Interrupt-Resume & Trajectory Eval | 2027-01-01 | [智能体编排（Agent Orchestration）](AI-58-智能体编排(Agent-Orchestration).md) (in Chinese) |
+| AI-59 | LLM tracing tools | LLM Tracing Tools / Trace Fields, Self-hosting, Redaction & Eval Loop | 2027-01-02 | [LLM 追踪工具（LLM Tracing Tools）](AI-59-LLM追踪工具(LLM-Tracing-Tools).md) (in Chinese) |
 
 <a id="conventions"></a>
 

@@ -92,7 +92,7 @@ FDE、AI Engineer、Solutions、MLOps、Platform、Infra 的职称不同，JD �
 | 顺序 | 状态 | 做什么 |
 |------|------|--------|
 | 1 | 已完成（2027-01-01） | 写 AI-58：智能体编排（Agent Orchestration）。讲清状态、循环、人工打断，以及怎样测试和扩展 agent 循环。 |
-| 2 | 待做 | 写 AI-59：LLM 追踪工具（LLM Tracing Tools）。概念仍以 AI-16 为准。 |
+| 2 | 已完成（2027-01-02） | 写 AI-59：LLM 追踪工具（LLM Tracing Tools）。概念仍以 AI-16 为准。 |
 | 3 | 待做 | 写 AI-60：检索指标（Retrieval Metrics）。 |
 | 4 | 待做 | 写 AI-61：文档抽取（Document Extraction）。 |
 | 5 | 待做 | 写 AI-62：云上托管模型对照（Managed LLM on Azure / GCP / AWS）。只写换云时要问的区域、权限、网络和配额。 |

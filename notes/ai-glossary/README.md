@@ -70,6 +70,7 @@
 | AI-56 | GPU 容器运行时与冷启动优化 | GPU Container Runtime & Cold-Start Optimization / CDI, Lazy Pulling & Warmup | 2026-12-30 | [GPU 容器运行时与冷启动优化（GPU Container Runtime and Cold-Start Optimization）](AI-56-GPU容器运行时与冷启动优化(GPU-Container-Runtime-and-Cold-Start-Optimization).md) |
 | AI-57 | AI 算力成本工程与 FinOps | AI FinOps & GPU Cost Engineering / Goodput/$, TCO, Spot & Chargeback | 2026-12-31 | [AI 算力成本工程与 FinOps（AI FinOps and GPU Cost Engineering）](AI-57-AI算力成本工程与FinOps(AI-FinOps-and-GPU-Cost-Engineering).md) |
 | AI-58 | 智能体编排 | Agent Orchestration / State, Checkpointing, Interrupt-Resume & Trajectory Eval | 2027-01-01 | [智能体编排（Agent Orchestration）](AI-58-智能体编排(Agent-Orchestration).md) |
+| AI-59 | LLM 追踪工具 | LLM Tracing Tools / Trace Fields, Self-hosting, Redaction & Eval Loop | 2027-01-02 | [LLM 追踪工具（LLM Tracing Tools）](AI-59-LLM追踪工具(LLM-Tracing-Tools).md) |
 
 <a id="conventions"></a>
 
